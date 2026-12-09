@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delta Vision — دلتا فيجن</title>
+<title>TerraX — Delta Vision</title>
 <meta name="description" content="Crop classification of the Nile Delta with Sentinel-2: shapefile upload, 11 algorithms, areas in feddan.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#c6f24e">
+<meta name="theme-color" content="#012B65">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3l7 16H5l7-16z' fill='%23151515'/%3E%3Ccircle cx='12' cy='16.5' r='2.6' fill='%23c6f24e'/%3E%3C/svg%3E">
 <meta property="og:title" content="Delta Vision — crop maps of the Nile Delta in feddan">
 <meta property="og:description" content="Upload a shapefile, pick a season and an algorithm, and read every crop area in feddan. 12 classes, 11 algorithms, Arabic-first.">
@@ -25,19 +25,17 @@
   <div class="container nav-inner">
     <a class="brand" href="#/" data-nav>
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3l7 16H5l7-16z" fill="#151515" stroke="none"></path><circle cx="12" cy="16.5" r="2.6" fill="#c6f24e" stroke="none"></circle>
-        </svg>
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#012B65"/><path d="M33 12c-7 0-12 3-14 9-1 4 1 8 4 10-1-5 2-11 8-14-4 4-6 9-6 14 1 2 4 4 7 4 6 0 9-5 9-11 0-5-3-10-8-12z" fill="#67B307"/><path d="M14 36c4-2 8-3 12-3" stroke="#0674C8" stroke-width="2.4" stroke-linecap="round"/></svg>
       </span>
-      <span class="brand-text"><b data-i18n="brand.name">Delta Vision</b><small data-i18n="brand.tagline"></small></span>
+      <span class="brand-text"><b data-i18n="brand.name">TerraX</b><small data-i18n="brand.tagline"></small><small class="brand-sub" data-i18n="tx.project"></small></span>
     </a>
     <div class="nav-drawer" id="nav-drawer">
       <nav class="nav-links" id="nav-links" aria-label="Delta Vision">
         <a href="#/" data-nav data-i18n="nav.home"></a>
         <a href="#/workspace" data-nav data-i18n="nav.workspace"></a>
-        <a href="#/algorithms" data-nav data-i18n="nav.algorithms"></a>
-        <a href="#/upload" data-nav data-i18n="nav.upload"></a>
-        <a href="#/guide" data-nav data-i18n="nav.guide"></a>
+        <a href="#/about" data-nav data-i18n="nav.about"></a>
+        <a href="#/help" data-nav data-i18n="nav.help"></a>
+        <a href="#/settings" data-nav data-i18n="nav.settings"></a>
       </nav>
       <div class="nav-auth" id="nav-auth"></div>
     </div>
@@ -154,6 +152,17 @@
       <div class="steps" id="steps"></div>
     </section>
 
+    <section class="section tx-dark reveal">
+      <span class="kicker tx-kicker" data-i18n="tx.homeHonestTitle"></span>
+      <h2 data-i18n="tx.homeHonestTitle"></h2>
+      <p data-i18n="tx.homeHonestText"></p>
+      <p class="tx-note" data-i18n="tx.homeAreaNote"></p>
+    </section>
+    <section class="section reveal">
+      <div class="split-head"><h2 data-i18n="tx.homeLevelsTitle"></h2>
+      <div class="split-head-side"><p data-i18n="tx.homeLevelsText"></p>
+      <a class="btn btn-lime" href="#/about" data-i18n="nav.about"></a></div></div>
+    </section>
     <section class="section cta-band reveal">
       <div>
         <h2 data-i18n="home.cta.title"></h2>
@@ -177,7 +186,7 @@
           <svg class="icon icon-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
           <span data-i18n="login.back"></span>
         </a>
-        <h1 data-i18n="login.title"></h1>
+        <span class="kicker" data-i18n="tx.authWelcome"></span><h1 class="serif" data-i18n="login.title"></h1>
         <p class="lead" data-i18n="login.subtitle"></p>
         <form id="login-form" novalidate>
           <div class="form-err" id="login-err" hidden></div>
@@ -191,9 +200,12 @@
             <input type="password" id="login-password" name="password" autocomplete="current-password">
             <span class="field-err" data-err="password"></span>
           </label>
+          <label class="check-row"><input type="checkbox" id="login-keep"> <span data-i18n="tx.authKeep"></span></label>
+          <p class="hint"><a href="#/help" data-i18n="tx.authForgot"></a></p>
           <div class="btn-row">
-            <button class="btn btn-lime btn-lg" type="submit" data-i18n="login.submit"></button>
+            <button class="btn btn-dark btn-lg btn-block" type="submit" data-i18n="login.submit"></button>
           </div>
+          <p class="auth-or"><span data-i18n="tx.authOr"></span></p>
         </form>
         <div class="auth-alt"><span data-i18n="login.alt"></span> <a href="#/signup" data-i18n="login.toSignup"></a></div>
         <div class="demo-box">
@@ -208,7 +220,7 @@
           <button class="btn btn-dark" id="demo-btn" data-i18n="login.demoButton"></button>
         </div>
       </section>
-      <figure class="auth-media"><img data-img="c_wheat" alt="" id="img-login"></figure>
+      <figure class="auth-media auth-logo-panel"><span class="auth-logo-big"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#012B65"/><path d="M33 12c-7 0-12 3-14 9-1 4 1 8 4 10-1-5 2-11 8-14-4 4-6 9-6 14 1 2 4 4 7 4 6 0 9-5 9-11 0-5-3-10-8-12z" fill="#67B307"/><path d="M14 36c4-2 8-3 12-3" stroke="#0674C8" stroke-width="2.4" stroke-linecap="round"/></svg></span><img data-img="c_wheat" alt="" id="img-login" hidden></figure>
     </div>
   </div>
 </div>
@@ -222,7 +234,7 @@
           <svg class="icon icon-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
           <span data-i18n="signup.back"></span>
         </a>
-        <h1 data-i18n="signup.title"></h1>
+        <span class="kicker" data-i18n="tx.authStarted"></span><h1 class="serif" data-i18n="signup.title"></h1>
         <p class="lead" data-i18n="signup.subtitle"></p>
         <form id="signup-form" novalidate>
           <div class="form-err" id="signup-err" hidden></div>
@@ -247,18 +259,23 @@
             <span class="field-err" data-err="password"></span>
           </label>
           <label class="field">
+            <span data-i18n="tx.authRole"></span>
+            <select class="select" id="su-role"><option value="student">Student / Researcher</option><option value="gis">GIS Analyst</option><option value="agri">Agricultural Engineer</option><option value="other">Other</option></select>
+          </label>
+          <label class="field">
             <span data-i18n="signup.confirm"></span>
             <input type="password" id="su-confirm" name="confirm" autocomplete="new-password" data-i18n-ph="signup.confirmPh">
             <span class="field-err" data-err="confirm"></span>
           </label>
+          <label class="check-row"><input type="checkbox" id="su-terms"> <span data-i18n="tx.authTerms"></span></label>
           <div class="btn-row">
-            <button class="btn btn-lime btn-lg" type="submit" data-i18n="signup.submit"></button>
+            <button class="btn btn-dark btn-lg btn-block" type="submit" data-i18n="signup.submit"></button>
           </div>
         </form>
         <div class="auth-alt"><span data-i18n="signup.alt"></span> <a href="#/login" data-i18n="signup.toLogin"></a></div>
         <p class="fineprint auth-note" data-i18n="signup.note"></p>
       </section>
-      <figure class="auth-media"><img data-img="c_rice" alt="" id="img-signup"></figure>
+      <figure class="auth-media auth-logo-panel"><span class="auth-logo-big"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#012B65"/><path d="M33 12c-7 0-12 3-14 9-1 4 1 8 4 10-1-5 2-11 8-14-4 4-6 9-6 14 1 2 4 4 7 4 6 0 9-5 9-11 0-5-3-10-8-12z" fill="#67B307"/><path d="M14 36c4-2 8-3 12-3" stroke="#0674C8" stroke-width="2.4" stroke-linecap="round"/></svg></span><img data-img="c_rice" alt="" id="img-signup" hidden></figure>
     </div>
   </div>
 </div>
@@ -657,6 +674,121 @@
   </div>
 </div>
 
+
+<!-- ================================================================ ABOUT -->
+<div class="view" id="view-about">
+  <div class="container">
+    <p class="crumb" data-i18n="tx.aboutCrumb"></p>
+    <section class="tx-hero">
+      <h1 class="serif" data-i18n="tx.aboutTitle"></h1>
+      <p class="tx-quote" data-i18n="tx.aboutQuote"></p>
+    </section>
+    <section class="section limits tx-cards">
+      <div class="limit"><b data-i18n="tx.aboutV1T"></b><p data-i18n="tx.aboutV1"></p></div>
+      <div class="limit"><b data-i18n="tx.aboutV2T"></b><p data-i18n="tx.aboutV2"></p></div>
+      <div class="limit"><b data-i18n="tx.aboutV3T"></b><p data-i18n="tx.aboutV3"></p></div>
+    </section>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.aboutMethodTitle"></h2>
+      <ol class="tx-timeline" id="about-steps"></ol>
+    </section>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.aboutAlgoTitle"></h2>
+      <p class="hint" data-i18n="tx.homeLevelsText"></p>
+      <div class="btn-row" style="margin-top:14px"><a class="btn btn-lime" href="#/algorithms" data-i18n="nav.algorithms"></a><a class="btn btn-ghost" href="#/workspace" data-i18n="nav.workspace"></a></div>
+    </section>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.aboutTeamTitle"></h2>
+      <p data-i18n="tx.aboutTeamText"></p>
+      <div class="tx-team" id="about-team"></div>
+      <p class="tx-note" data-i18n="tx.aboutSup"></p>
+      <div class="chip-row" style="margin-top:14px"><span class="chip">Sentinel-1 SAR</span><span class="chip">Sentinel-2</span><span class="chip">Google Earth Engine</span><span class="chip">Neon PostgreSQL</span><span class="chip" data-i18n="tx.project"></span></div>
+    </section>
+  </div>
+</div>
+
+<!-- ================================================================ HELP -->
+<div class="view" id="view-help">
+  <div class="container">
+    <div class="page-head">
+      <span class="kicker" data-i18n="tx.helpEyebrow"></span>
+      <h1 class="serif" data-i18n="tx.helpTitle"></h1>
+      <label class="field" style="margin-top:18px"><input type="search" id="help-search" data-i18n-ph="tx.helpSearchPh"></label>
+      <div class="chip-row" style="margin-top:12px"><span class="chip">455 / 340</span><span class="chip">Shapefile</span><span class="chip">GeoTIFF</span><span class="chip" data-i18n="tx.homeAreaNote"></span></div>
+    </div>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.helpStepsTitle"></h2>
+      <div class="guide-steps" id="help-steps" style="margin-top:16px"></div>
+    </section>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.helpFaqTitle"></h2>
+      <div class="faq" id="help-faq" style="margin-top:16px"></div>
+    </section>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.helpTransTitle"></h2>
+      <div class="limits">
+        <div class="limit"><b><span class="dot dot-ok"></span><span data-i18n="guide.limits.real.title"></span></b><p data-i18n="guide.limits.real.text"></p></div>
+        <div class="limit"><b><span class="dot dot-warn"></span><span data-i18n="guide.limits.preview.title"></span></b><p data-i18n="guide.limits.preview.text"></p></div>
+        <div class="limit"><b><span class="dot dot-info"></span><span data-i18n="guide.limits.demo.title"></span></b><p data-i18n="guide.limits.demo.text"></p></div>
+      </div>
+    </section>
+    <section class="section tx-dark">
+      <h2 class="serif" data-i18n="tx.helpTalkTitle"></h2>
+      <p data-i18n="tx.helpTalkText"></p>
+      <div class="btn-row" style="margin-top:14px"><a class="btn btn-lime" href="#/workspace" data-i18n="nav.workspace"></a></div>
+    </section>
+  </div>
+</div>
+
+<!-- ================================================================ SETTINGS -->
+<div class="view" id="view-settings">
+  <div class="container">
+    <div class="page-head"><h1 class="serif" data-i18n="tx.setTitle"></h1></div>
+    <div class="set-layout">
+      <nav class="set-nav" aria-label="Settings">
+        <a href="#set-profile" data-i18n="tx.setProfile"></a><a href="#set-prefs" data-i18n="tx.setPrefs"></a>
+        <a href="#set-defaults" data-i18n="tx.setDefaults"></a><a href="#set-map" data-i18n="tx.setMap"></a>
+        <a href="#set-notif" data-i18n="tx.setNotif"></a><a href="#set-data" data-i18n="tx.setData"></a>
+      </nav>
+      <div class="set-main">
+        <section class="card" id="set-profile"><h2 class="card-title" data-i18n="tx.setProfile"></h2>
+          <div class="grid-2">
+            <label class="field"><span data-i18n="tx.setName"></span><input id="set-name" type="text"></label>
+            <label class="field"><span data-i18n="tx.setRole"></span><input id="set-role" type="text"></label>
+            <label class="field"><span data-i18n="tx.setInst"></span><input id="set-inst" type="text"></label>
+            <label class="field"><span data-i18n="tx.setEmail"></span><input id="set-email" type="email"></label>
+          </div></section>
+        <section class="card" id="set-prefs"><h2 class="card-title" data-i18n="tx.setPrefs"></h2>
+          <div class="grid-2">
+            <label class="field"><span data-i18n="tx.setLang"></span><select class="select" id="set-lang"><option value="en">English</option><option value="ar">العربية</option></select></label>
+            <label class="field"><span data-i18n="tx.setUnit"></span><select class="select" id="set-unit"><option value="feddan">Feddan</option><option value="km2">km²</option><option value="ha">ha</option></select></label>
+            <label class="field"><span data-i18n="tx.setTheme"></span><select class="select" id="set-theme"><option value="light" data-i18n="tx.setThemeLight"></option><option value="dark" data-i18n="tx.setThemeDark"></option></select></label>
+          </div></section>
+        <section class="card" id="set-defaults"><h2 class="card-title" data-i18n="tx.setDefaults"></h2>
+          <div class="grid-2">
+            <label class="field"><span data-i18n="tx.setAlgo"></span><select class="select" id="set-algo"></select></label>
+            <label class="field"><span data-i18n="tx.setTrees"></span><input id="set-trees" type="number" min="10" max="500" step="10" value="300"></label>
+            <label class="field"><span data-i18n="tx.setCloud"></span><input id="set-cloud" type="number" min="0" max="90" step="5" value="60"></label>
+          </div></section>
+        <section class="card" id="set-map"><h2 class="card-title" data-i18n="tx.setMap"></h2>
+          <div class="grid-2">
+            <label class="field"><span data-i18n="tx.setBase"></span><select class="select" id="set-basemap"><option value="satellite">Satellite</option><option value="hybrid">Hybrid</option><option value="streets">Streets</option><option value="dark">Dark</option><option value="none">None</option></select></label>
+            <label class="field"><span data-i18n="tx.setOpacity"></span><input id="set-opacity" type="range" min="0" max="1" step="0.05" value="0.85"></label>
+          </div></section>
+        <section class="card" id="set-notif"><h2 class="card-title" data-i18n="tx.setNotif"></h2>
+          <label class="check-row"><input type="checkbox" id="set-n1" checked> <span data-i18n="tx.setN1"></span></label>
+          <label class="check-row"><input type="checkbox" id="set-n2"> <span data-i18n="tx.setN2"></span></label>
+          <label class="check-row"><input type="checkbox" id="set-n3"> <span data-i18n="tx.setN3"></span></label></section>
+        <section class="card" id="set-data"><h2 class="card-title" data-i18n="tx.setData"></h2>
+          <div class="btn-row"><button class="btn btn-ghost" type="button" id="set-export" data-i18n="tx.setExport"></button>
+          <button class="btn btn-danger" type="button" id="set-clear-history" data-i18n="tx.setDelete"></button>
+          <button class="btn btn-ghost" type="button" id="set-logout" data-i18n="tx.setLogout"></button></div></section>
+      </div>
+    </div>
+    <div class="set-savebar"><span class="hint" id="set-status"></span><button class="btn btn-lime" type="button" id="set-save" data-i18n="tx.setSave"></button></div>
+  </div>
+</div>
+
 <!-- ================================================================ FOOTER -->
 <footer class="footer">
   <div class="container">
@@ -664,11 +796,9 @@
       <div>
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2">
-              <path d="M12 3l7 16H5l7-16z" fill="#151515" stroke="none"></path><circle cx="12" cy="16.5" r="2.6" fill="#c6f24e" stroke="none"></circle>
-            </svg>
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#012B65"/><path d="M33 12c-7 0-12 3-14 9-1 4 1 8 4 10-1-5 2-11 8-14-4 4-6 9-6 14 1 2 4 4 7 4 6 0 9-5 9-11 0-5-3-10-8-12z" fill="#67B307"/><path d="M14 36c4-2 8-3 12-3" stroke="#0674C8" stroke-width="2.4" stroke-linecap="round"/></svg>
           </span>
-          <span class="brand-text"><b data-i18n="brand.name"></b><small data-i18n="brand.tagline"></small></span>
+          <span class="brand-text"><b data-i18n="brand.name"></b><small data-i18n="brand.tagline"></small><small class="brand-sub" data-i18n="tx.tagline"></small></span>
         </div>
         <p class="footer-about" data-i18n="footer.about"></p>
       </div>
@@ -680,6 +810,9 @@
           <li><a href="#/algorithms" data-i18n="nav.algorithms"></a></li>
           <li><a href="#/upload" data-i18n="nav.upload"></a></li>
           <li><a href="#/guide" data-i18n="nav.guide"></a></li>
+          <li><a href="#/about" data-i18n="nav.about"></a></li>
+          <li><a href="#/help" data-i18n="nav.help"></a></li>
+          <li><a href="#/settings" data-i18n="nav.settings"></a></li>
         </ul>
       </div>
       <div class="footer-credits">

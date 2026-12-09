@@ -43,7 +43,7 @@ ok(badPh.length === 0, "same {placeholders} in both languages" + (badPh.length ?
 ok(junk.length === 0, "no junk tokens in strings" + (junk.length ? ": " + junk.join(", ") : ""));
 // the only Arabic leaves that are legitimately Latin: the wordmark, the language
 // toggle (written in the OTHER language), numbers, e-mail examples, acronyms
-const LATIN_OK = ["nav.langLabel", "home.stats.0.value", "home.stats.1.value", "login.emailPh", "signup.emailPh",
+const LATIN_OK = ["brand.name", "nav.langLabel", "home.stats.0.value", "home.stats.1.value", "login.emailPh", "signup.emailPh",
   "ws.results.modeLive", "ws.results.f1", "ws.results.download", "ws.league.cols.kappa", "ws.map.scene.ndvi", "ws.map.scene.ndwi",
   "ws.map.geojson", "ws.results.run", "ws.results.kappa", "algo.labels.none"];
 const latinOnly = ar.filter(([k, v]) => !/[\u0600-\u06FF]/.test(v)).map(([k, v]) => k + "=" + JSON.stringify(v));

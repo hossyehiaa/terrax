@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delta Vision — دلتا فيجن</title>
+<title>TerraX — Delta Vision</title>
 <meta name="description" content="Crop classification of the Nile Delta with Sentinel-2: shapefile upload, 11 algorithms, areas in feddan.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#c6f24e">
+<meta name="theme-color" content="#012B65">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3l7 16H5l7-16z' fill='%23151515'/%3E%3Ccircle cx='12' cy='16.5' r='2.6' fill='%23c6f24e'/%3E%3C/svg%3E">
 <meta property="og:title" content="Delta Vision — crop maps of the Nile Delta in feddan">
 <meta property="og:description" content="Upload a shapefile, pick a season and an algorithm, and read every crop area in feddan. 12 classes, 11 algorithms, Arabic-first.">
@@ -687,24 +687,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 :root {
   --bg: #ffffff;
-  --bg-soft: #f5f6f5;
+  --bg-soft: #F4F8FB;
   --panel: #efefef;
   --panel-2: #f8f8f7;
   --line: #e4e6e3;
   --ink: #1a1a1a;
   --ink-2: #4d4d4d;
   --muted: #8a8a8a;
-  --lime: #c6f24e;
-  --lime-2: #b4e236;
-  --lime-soft: #f0fbd3;
-  --dark: #151515;
-  --dark-2: #262626;
+  --lime: #67B307;
+  --lime-2: #469E07;
+  --lime-soft: #eef6df;
+  --dark: #012B65;
+  --dark-2: #033980;
   --danger: #b3261e;
   --danger-soft: #fdecea;
   --warn: #7a5200;
   --warn-soft: #fff6dc;
   --warn-line: #f0df9f;
-  --info: #1c5d99;
+  --info: #0674C8;
   --info-soft: #e8f1fb;
   --ok: #1f7a3a;
   --r-xl: 24px;
@@ -746,7 +746,7 @@ p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 figure { margin: 0; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 3px solid rgba(198, 242, 78, 0.95); outline-offset: 2px; }
+:focus-visible { outline: 3px solid rgba(103, 179, 7, 0.9); outline-offset: 2px; }
 
 h1 { font-size: clamp(2rem, 4.4vw, 3.75rem); }
 h2 { font-size: clamp(1.5rem, 2.8vw, 2.5rem); }
@@ -773,7 +773,7 @@ h3 { font-size: 1.15rem; }
   transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .btn:active { transform: scale(0.97); }
-.btn-lime { background: var(--lime); color: var(--ink); }
+.btn-lime { background: var(--lime); color: #fff; }
 .btn-lime:hover { background: var(--lime-2); }
 .btn-dark { background: var(--dark); color: #fff; }
 .btn-dark:hover { background: #2c2c2c; }
@@ -831,7 +831,7 @@ h3 { font-size: 1.15rem; }
   width: 100%; min-height: 48px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fafafa;
   font-weight: 400; transition: border-color 0.2s ease, box-shadow 0.2s ease; color: var(--ink);
 }
-.field input:focus, .field select:focus, .select:focus, .input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(198, 242, 78, 0.6); }
+.field input:focus, .field select:focus, .select:focus, .input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(103, 179, 7, 0.45); }
 .field.has-err input { border-color: var(--danger); }
 .field-hint { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
 .field-err { font-size: 0.8rem; color: var(--danger); font-weight: 400; }
@@ -892,8 +892,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 .nav.is-scrolled { border-color: var(--line); }
 .nav-inner { position: relative; display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); min-height: 76px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
-.brand-mark { width: 44px; height: 44px; border-radius: 13px; background: var(--lime); display: grid; place-items: center; flex-shrink: 0; }
-.brand-mark svg { width: 26px; height: 26px; }
+.brand-mark { width: 44px; height: 44px; border-radius: 13px; background: transparent; display: grid; place-items: center; flex-shrink: 0; overflow: hidden; }
+.brand-mark svg { width: 44px; height: 44px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-text b { font-weight: 600; font-size: 1.06rem; white-space: nowrap; }
 .brand-text small { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
@@ -910,7 +910,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 .account-btn { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px 0 5px; border-radius: var(--r-pill); border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 0.9rem; }
 [dir="rtl"] .account-btn { padding: 0 5px 0 14px; }
 .account-btn:hover { border-color: var(--ink); }
-.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 600; font-size: 0.9rem; flex-shrink: 0; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--lime); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 0.9rem; flex-shrink: 0; }
 .account-menu { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-md); padding: 10px; min-width: 240px; z-index: 20; }
 .account-menu .who { padding: 8px 10px 10px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .account-menu .who b { display: block; overflow-wrap: anywhere; }
@@ -994,7 +994,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .tile { background: var(--panel); border-radius: var(--r-lg); padding: clamp(20px, 2.4vw, 30px); display: flex; flex-direction: column; gap: 14px; }
 .icon-tile { width: 52px; height: 52px; border-radius: 14px; background: var(--lime); display: grid; place-items: center; flex-shrink: 0; }
-.icon-tile .icon { width: 26px; height: 26px; color: var(--ink); }
+.icon-tile .icon { width: 26px; height: 26px; color: #fff; }
 .tile h3 { font-size: 1.08rem; }
 .tile p { color: var(--ink-2); font-size: 0.92rem; }
 .feature-photos { display: grid; grid-template-rows: 1fr 1fr; gap: 22px; }
@@ -1006,10 +1006,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 .step-num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--lime); font-weight: 600; font-variant-numeric: tabular-nums; }
 .step h3 { font-size: 1.02rem; }
 .step p { color: var(--muted); font-size: 0.9rem; }
-.cta-band { background: var(--lime); border-radius: var(--r-xl); padding: clamp(30px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: 28px; align-items: center; color: var(--ink); }
+.cta-band { background: linear-gradient(135deg, #469E07, #67B307); border-radius: var(--r-xl); padding: clamp(30px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: 28px; align-items: center; color: #fff; }
 .cta-band h2 { max-width: 18ch; }
-.cta-band p { margin-top: 12px; color: rgba(26, 26, 26, 0.74); max-width: 50ch; }
-.cta-band .btn-outline-dark:hover { background: var(--dark); color: var(--lime); }
+.cta-band p { margin-top: 12px; color: rgba(255, 255, 255, 0.88); max-width: 50ch; }
+.cta-band .btn-outline-dark { border-color: #fff; color: #fff; } .cta-band .btn-outline-dark:hover { background: #fff; color: #469E07; }
 .home-note { margin-top: 18px; text-align: center; }
 
 /* ------------------------------------------------------------------ auth */
@@ -1151,7 +1151,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 .algo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
 .algo-card { display: flex; flex-direction: column; gap: 10px; }
 .algo-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.algo-code { font-size: 0.72rem; font-weight: 600; background: var(--ink); color: var(--lime); border-radius: 8px; padding: 3px 8px; direction: ltr; unicode-bidi: isolate; }
+.algo-code { font-size: 0.72rem; font-weight: 600; background: var(--ink); color: #fff; border-radius: 8px; padding: 3px 8px; direction: ltr; unicode-bidi: isolate; }
 .algo-card h3 { font-size: 1.05rem; }
 .algo-card > p { color: var(--muted); font-size: 0.9rem; flex: 1; }
 .meta { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; margin: 0; font-size: 0.82rem; }
@@ -1486,6 +1486,80 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 /* the GeoJSON import label-button inside the upload panel */
 #panel-upload label[for="geojson-input"] { display: inline-flex; align-items: center; gap: 6px; }
 
+/* ================================================================== TerraX (Figma rebuild) */
+:root { --navy: #012B65; --blue: #033980; --blue-2: #0674C8; --agri: #469E07; --agri-2: #67B307; --surface: #F4F8FB; }
+[dir="ltr"] h1, [dir="ltr"] h2, .serif { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+[dir="ltr"] h1 em, [dir="ltr"] .serif em { color: var(--agri-2); font-style: italic; }
+.brand-sub { color: var(--blue-2); font-weight: 600; }
+.nav-links a.is-active { background: var(--navy); }
+.chip::before { background: var(--agri-2); }
+.stat { border-inline-start-color: var(--agri-2); }
+.step-num, .guide-step::before, .protocol li::before { background: var(--agri-2); color: #fff; border-radius: 50%; }
+.fusion-chip::before { background: var(--agri); }
+.check-row { display: flex; gap: 10px; align-items: center; font-size: 0.9rem; font-weight: 500; padding: 6px 0; }
+.auth-or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.85rem; margin-top: 14px; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.crumb { padding-top: 22px; color: var(--muted); font-size: 0.88rem; }
+
+/* Home: dark navy hero (Figma 01) */
+#view-home .hero { background: linear-gradient(140deg, #012B65 0%, #033980 62%, #0674C8 130%); border-radius: var(--r-xl); padding: clamp(26px, 4vw, 54px); color: #fff; margin-top: 22px; }
+#view-home .hero .lead { color: rgba(255,255,255,0.86); }
+#view-home .hero .badge { background: rgba(255,255,255,0.13); color: #fff; }
+#view-home .hero .badge i { background: var(--agri-2); }
+#view-home .hero .chip { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); color: #fff; }
+#view-home .hero .btn-ghost { background: transparent; border-color: rgba(255,255,255,0.65); color: #fff; }
+#view-home .hero .btn-ghost:hover { border-color: #fff; }
+#view-home .hero .stat-text { color: rgba(255,255,255,0.78); }
+#view-home .hero .stat-label { color: #fff; }
+.tx-dark { background: linear-gradient(140deg, #012B65, #033980); color: #fff; border-radius: var(--r-xl); padding: clamp(24px, 4vw, 48px); }
+.tx-dark p { color: rgba(255,255,255,0.86); margin-top: 10px; max-width: 75ch; }
+.tx-dark .tx-kicker { color: var(--agri-2); }
+.tx-note { margin-top: 14px; font-weight: 600; }
+.tx-hero { padding: clamp(26px, 4vw, 48px); background: linear-gradient(140deg, #012B65, #033980); color: #fff; border-radius: var(--r-xl); margin-top: 14px; }
+.tx-hero .tx-quote { margin-top: 14px; font-size: 1.1rem; color: rgba(255,255,255,0.9); max-width: 62ch; }
+.tx-timeline { display: grid; gap: 0; margin-top: 20px; }
+.tx-step { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px dashed #b9cfe6; }
+.tx-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+.tx-member { display: flex; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px; }
+
+/* Workspace: dark configuration panel (Figma 02a/02b), light map + results */
+.ws-side .card { background: var(--navy); color: #e8f1fb; border-color: #033980; }
+.ws-side .card-title { color: #fff; }
+.ws-side .hint { color: #a9c3e2; }
+.ws-side .tabs { background: rgba(255,255,255,0.1); }
+.ws-side .tab { color: #c6d9ef; }
+.ws-side .tab:hover { color: #fff; }
+.ws-side .tab.is-on { background: #fff; color: var(--navy); }
+.ws-side .dropzone { background: rgba(255,255,255,0.06); border-color: var(--agri-2); color: #fff; }
+.ws-side .dropzone small { color: #a9c3e2; }
+.ws-side .dropzone .icon { color: var(--agri-2); }
+.ws-side .btn-ghost { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.35); color: #fff; }
+.ws-side .btn-ghost:hover { border-color: #fff; }
+.ws-side .level-btn { background: #fff; }
+.ws-side .aoi-summary { background: rgba(103,179,7,0.18); color: #e8f1fb; }
+.ws-side .aoi-summary .area-sub, .ws-side .aoi-summary .area-big small { color: #c6d9ef; }
+.ws-side .kv dt { color: #a9c3e2; }
+.ws-side .chip { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); color: #fff; }
+.ws-side .fusion-chip { background: rgba(103,179,7,0.2); color: #dff0c2; border-color: rgba(255,255,255,0.25); }
+body.tx-theme-dark .ws-map, body.tx-theme-dark .ws-results { background: #0a2f5e; color: #e8f1fb; }
+body.tx-theme-dark .ws-results .card-title, body.tx-theme-dark .ws-results .sub-title { color: #fff; }
+
+/* Auth: split panel (Figma 07/08) */
+.auth-logo-panel { background: linear-gradient(150deg, #012B65, #033980); display: grid; place-items: center; aspect-ratio: auto; min-height: 420px; }
+.auth-logo-big svg { width: clamp(180px, 26vw, 300px); height: auto; }
+.auth-card h1.serif { margin-top: 8px; }
+
+/* Settings (Figma 06b) */
+.set-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; margin-top: 24px; align-items: start; }
+.set-nav { position: sticky; top: 96px; display: grid; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px; }
+.set-nav a { padding: 9px 12px; border-radius: var(--r-pill); font-size: 0.92rem; color: var(--ink-2); }
+.set-nav a:hover { background: #fff; color: var(--navy); }
+.set-main { display: grid; gap: 18px; }
+.set-savebar { position: sticky; bottom: 14px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-pill); padding: 10px 12px 10px 20px; box-shadow: var(--shadow-md); }
+[dir="rtl"] .set-savebar { padding: 10px 20px 10px 12px; }
+@media (max-width: 760px) { .set-layout { grid-template-columns: minmax(0, 1fr); } .set-nav { position: static; } .auth-logo-panel { min-height: 220px; } }
+@media print { .set-nav, .set-savebar { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -1495,19 +1569,17 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
   <div class="container nav-inner">
     <a class="brand" href="#/" data-nav>
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3l7 16H5l7-16z" fill="#151515" stroke="none"></path><circle cx="12" cy="16.5" r="2.6" fill="#c6f24e" stroke="none"></circle>
-        </svg>
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#012B65"/><path d="M33 12c-7 0-12 3-14 9-1 4 1 8 4 10-1-5 2-11 8-14-4 4-6 9-6 14 1 2 4 4 7 4 6 0 9-5 9-11 0-5-3-10-8-12z" fill="#67B307"/><path d="M14 36c4-2 8-3 12-3" stroke="#0674C8" stroke-width="2.4" stroke-linecap="round"/></svg>
       </span>
-      <span class="brand-text"><b data-i18n="brand.name">Delta Vision</b><small data-i18n="brand.tagline"></small></span>
+      <span class="brand-text"><b data-i18n="brand.name">TerraX</b><small data-i18n="brand.tagline"></small><small class="brand-sub" data-i18n="tx.project"></small></span>
     </a>
     <div class="nav-drawer" id="nav-drawer">
       <nav class="nav-links" id="nav-links" aria-label="Delta Vision">
         <a href="#/" data-nav data-i18n="nav.home"></a>
         <a href="#/workspace" data-nav data-i18n="nav.workspace"></a>
-        <a href="#/algorithms" data-nav data-i18n="nav.algorithms"></a>
-        <a href="#/upload" data-nav data-i18n="nav.upload"></a>
-        <a href="#/guide" data-nav data-i18n="nav.guide"></a>
+        <a href="#/about" data-nav data-i18n="nav.about"></a>
+        <a href="#/help" data-nav data-i18n="nav.help"></a>
+        <a href="#/settings" data-nav data-i18n="nav.settings"></a>
       </nav>
       <div class="nav-auth" id="nav-auth"></div>
     </div>
@@ -1624,6 +1696,17 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
       <div class="steps" id="steps"></div>
     </section>
 
+    <section class="section tx-dark reveal">
+      <span class="kicker tx-kicker" data-i18n="tx.homeHonestTitle"></span>
+      <h2 data-i18n="tx.homeHonestTitle"></h2>
+      <p data-i18n="tx.homeHonestText"></p>
+      <p class="tx-note" data-i18n="tx.homeAreaNote"></p>
+    </section>
+    <section class="section reveal">
+      <div class="split-head"><h2 data-i18n="tx.homeLevelsTitle"></h2>
+      <div class="split-head-side"><p data-i18n="tx.homeLevelsText"></p>
+      <a class="btn btn-lime" href="#/about" data-i18n="nav.about"></a></div></div>
+    </section>
     <section class="section cta-band reveal">
       <div>
         <h2 data-i18n="home.cta.title"></h2>
@@ -1647,7 +1730,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
           <svg class="icon icon-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
           <span data-i18n="login.back"></span>
         </a>
-        <h1 data-i18n="login.title"></h1>
+        <span class="kicker" data-i18n="tx.authWelcome"></span><h1 class="serif" data-i18n="login.title"></h1>
         <p class="lead" data-i18n="login.subtitle"></p>
         <form id="login-form" novalidate>
           <div class="form-err" id="login-err" hidden></div>
@@ -1661,9 +1744,12 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
             <input type="password" id="login-password" name="password" autocomplete="current-password">
             <span class="field-err" data-err="password"></span>
           </label>
+          <label class="check-row"><input type="checkbox" id="login-keep"> <span data-i18n="tx.authKeep"></span></label>
+          <p class="hint"><a href="#/help" data-i18n="tx.authForgot"></a></p>
           <div class="btn-row">
-            <button class="btn btn-lime btn-lg" type="submit" data-i18n="login.submit"></button>
+            <button class="btn btn-dark btn-lg btn-block" type="submit" data-i18n="login.submit"></button>
           </div>
+          <p class="auth-or"><span data-i18n="tx.authOr"></span></p>
         </form>
         <div class="auth-alt"><span data-i18n="login.alt"></span> <a href="#/signup" data-i18n="login.toSignup"></a></div>
         <div class="demo-box">
@@ -1678,7 +1764,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
           <button class="btn btn-dark" id="demo-btn" data-i18n="login.demoButton"></button>
         </div>
       </section>
-      <figure class="auth-media"><img data-img="c_wheat" alt="" id="img-login"></figure>
+      <figure class="auth-media auth-logo-panel"><span class="auth-logo-big"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#012B65"/><path d="M33 12c-7 0-12 3-14 9-1 4 1 8 4 10-1-5 2-11 8-14-4 4-6 9-6 14 1 2 4 4 7 4 6 0 9-5 9-11 0-5-3-10-8-12z" fill="#67B307"/><path d="M14 36c4-2 8-3 12-3" stroke="#0674C8" stroke-width="2.4" stroke-linecap="round"/></svg></span><img data-img="c_wheat" alt="" id="img-login" hidden></figure>
     </div>
   </div>
 </div>
@@ -1692,7 +1778,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
           <svg class="icon icon-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
           <span data-i18n="signup.back"></span>
         </a>
-        <h1 data-i18n="signup.title"></h1>
+        <span class="kicker" data-i18n="tx.authStarted"></span><h1 class="serif" data-i18n="signup.title"></h1>
         <p class="lead" data-i18n="signup.subtitle"></p>
         <form id="signup-form" novalidate>
           <div class="form-err" id="signup-err" hidden></div>
@@ -1717,18 +1803,23 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
             <span class="field-err" data-err="password"></span>
           </label>
           <label class="field">
+            <span data-i18n="tx.authRole"></span>
+            <select class="select" id="su-role"><option value="student">Student / Researcher</option><option value="gis">GIS Analyst</option><option value="agri">Agricultural Engineer</option><option value="other">Other</option></select>
+          </label>
+          <label class="field">
             <span data-i18n="signup.confirm"></span>
             <input type="password" id="su-confirm" name="confirm" autocomplete="new-password" data-i18n-ph="signup.confirmPh">
             <span class="field-err" data-err="confirm"></span>
           </label>
+          <label class="check-row"><input type="checkbox" id="su-terms"> <span data-i18n="tx.authTerms"></span></label>
           <div class="btn-row">
-            <button class="btn btn-lime btn-lg" type="submit" data-i18n="signup.submit"></button>
+            <button class="btn btn-dark btn-lg btn-block" type="submit" data-i18n="signup.submit"></button>
           </div>
         </form>
         <div class="auth-alt"><span data-i18n="signup.alt"></span> <a href="#/login" data-i18n="signup.toLogin"></a></div>
         <p class="fineprint auth-note" data-i18n="signup.note"></p>
       </section>
-      <figure class="auth-media"><img data-img="c_rice" alt="" id="img-signup"></figure>
+      <figure class="auth-media auth-logo-panel"><span class="auth-logo-big"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#012B65"/><path d="M33 12c-7 0-12 3-14 9-1 4 1 8 4 10-1-5 2-11 8-14-4 4-6 9-6 14 1 2 4 4 7 4 6 0 9-5 9-11 0-5-3-10-8-12z" fill="#67B307"/><path d="M14 36c4-2 8-3 12-3" stroke="#0674C8" stroke-width="2.4" stroke-linecap="round"/></svg></span><img data-img="c_rice" alt="" id="img-signup" hidden></figure>
     </div>
   </div>
 </div>
@@ -2127,6 +2218,121 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
   </div>
 </div>
 
+
+<!-- ================================================================ ABOUT -->
+<div class="view" id="view-about">
+  <div class="container">
+    <p class="crumb" data-i18n="tx.aboutCrumb"></p>
+    <section class="tx-hero">
+      <h1 class="serif" data-i18n="tx.aboutTitle"></h1>
+      <p class="tx-quote" data-i18n="tx.aboutQuote"></p>
+    </section>
+    <section class="section limits tx-cards">
+      <div class="limit"><b data-i18n="tx.aboutV1T"></b><p data-i18n="tx.aboutV1"></p></div>
+      <div class="limit"><b data-i18n="tx.aboutV2T"></b><p data-i18n="tx.aboutV2"></p></div>
+      <div class="limit"><b data-i18n="tx.aboutV3T"></b><p data-i18n="tx.aboutV3"></p></div>
+    </section>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.aboutMethodTitle"></h2>
+      <ol class="tx-timeline" id="about-steps"></ol>
+    </section>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.aboutAlgoTitle"></h2>
+      <p class="hint" data-i18n="tx.homeLevelsText"></p>
+      <div class="btn-row" style="margin-top:14px"><a class="btn btn-lime" href="#/algorithms" data-i18n="nav.algorithms"></a><a class="btn btn-ghost" href="#/workspace" data-i18n="nav.workspace"></a></div>
+    </section>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.aboutTeamTitle"></h2>
+      <p data-i18n="tx.aboutTeamText"></p>
+      <div class="tx-team" id="about-team"></div>
+      <p class="tx-note" data-i18n="tx.aboutSup"></p>
+      <div class="chip-row" style="margin-top:14px"><span class="chip">Sentinel-1 SAR</span><span class="chip">Sentinel-2</span><span class="chip">Google Earth Engine</span><span class="chip">Neon PostgreSQL</span><span class="chip" data-i18n="tx.project"></span></div>
+    </section>
+  </div>
+</div>
+
+<!-- ================================================================ HELP -->
+<div class="view" id="view-help">
+  <div class="container">
+    <div class="page-head">
+      <span class="kicker" data-i18n="tx.helpEyebrow"></span>
+      <h1 class="serif" data-i18n="tx.helpTitle"></h1>
+      <label class="field" style="margin-top:18px"><input type="search" id="help-search" data-i18n-ph="tx.helpSearchPh"></label>
+      <div class="chip-row" style="margin-top:12px"><span class="chip">455 / 340</span><span class="chip">Shapefile</span><span class="chip">GeoTIFF</span><span class="chip" data-i18n="tx.homeAreaNote"></span></div>
+    </div>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.helpStepsTitle"></h2>
+      <div class="guide-steps" id="help-steps" style="margin-top:16px"></div>
+    </section>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.helpFaqTitle"></h2>
+      <div class="faq" id="help-faq" style="margin-top:16px"></div>
+    </section>
+    <section class="section">
+      <h2 class="serif" data-i18n="tx.helpTransTitle"></h2>
+      <div class="limits">
+        <div class="limit"><b><span class="dot dot-ok"></span><span data-i18n="guide.limits.real.title"></span></b><p data-i18n="guide.limits.real.text"></p></div>
+        <div class="limit"><b><span class="dot dot-warn"></span><span data-i18n="guide.limits.preview.title"></span></b><p data-i18n="guide.limits.preview.text"></p></div>
+        <div class="limit"><b><span class="dot dot-info"></span><span data-i18n="guide.limits.demo.title"></span></b><p data-i18n="guide.limits.demo.text"></p></div>
+      </div>
+    </section>
+    <section class="section tx-dark">
+      <h2 class="serif" data-i18n="tx.helpTalkTitle"></h2>
+      <p data-i18n="tx.helpTalkText"></p>
+      <div class="btn-row" style="margin-top:14px"><a class="btn btn-lime" href="#/workspace" data-i18n="nav.workspace"></a></div>
+    </section>
+  </div>
+</div>
+
+<!-- ================================================================ SETTINGS -->
+<div class="view" id="view-settings">
+  <div class="container">
+    <div class="page-head"><h1 class="serif" data-i18n="tx.setTitle"></h1></div>
+    <div class="set-layout">
+      <nav class="set-nav" aria-label="Settings">
+        <a href="#set-profile" data-i18n="tx.setProfile"></a><a href="#set-prefs" data-i18n="tx.setPrefs"></a>
+        <a href="#set-defaults" data-i18n="tx.setDefaults"></a><a href="#set-map" data-i18n="tx.setMap"></a>
+        <a href="#set-notif" data-i18n="tx.setNotif"></a><a href="#set-data" data-i18n="tx.setData"></a>
+      </nav>
+      <div class="set-main">
+        <section class="card" id="set-profile"><h2 class="card-title" data-i18n="tx.setProfile"></h2>
+          <div class="grid-2">
+            <label class="field"><span data-i18n="tx.setName"></span><input id="set-name" type="text"></label>
+            <label class="field"><span data-i18n="tx.setRole"></span><input id="set-role" type="text"></label>
+            <label class="field"><span data-i18n="tx.setInst"></span><input id="set-inst" type="text"></label>
+            <label class="field"><span data-i18n="tx.setEmail"></span><input id="set-email" type="email"></label>
+          </div></section>
+        <section class="card" id="set-prefs"><h2 class="card-title" data-i18n="tx.setPrefs"></h2>
+          <div class="grid-2">
+            <label class="field"><span data-i18n="tx.setLang"></span><select class="select" id="set-lang"><option value="en">English</option><option value="ar">العربية</option></select></label>
+            <label class="field"><span data-i18n="tx.setUnit"></span><select class="select" id="set-unit"><option value="feddan">Feddan</option><option value="km2">km²</option><option value="ha">ha</option></select></label>
+            <label class="field"><span data-i18n="tx.setTheme"></span><select class="select" id="set-theme"><option value="light" data-i18n="tx.setThemeLight"></option><option value="dark" data-i18n="tx.setThemeDark"></option></select></label>
+          </div></section>
+        <section class="card" id="set-defaults"><h2 class="card-title" data-i18n="tx.setDefaults"></h2>
+          <div class="grid-2">
+            <label class="field"><span data-i18n="tx.setAlgo"></span><select class="select" id="set-algo"></select></label>
+            <label class="field"><span data-i18n="tx.setTrees"></span><input id="set-trees" type="number" min="10" max="500" step="10" value="300"></label>
+            <label class="field"><span data-i18n="tx.setCloud"></span><input id="set-cloud" type="number" min="0" max="90" step="5" value="60"></label>
+          </div></section>
+        <section class="card" id="set-map"><h2 class="card-title" data-i18n="tx.setMap"></h2>
+          <div class="grid-2">
+            <label class="field"><span data-i18n="tx.setBase"></span><select class="select" id="set-basemap"><option value="satellite">Satellite</option><option value="hybrid">Hybrid</option><option value="streets">Streets</option><option value="dark">Dark</option><option value="none">None</option></select></label>
+            <label class="field"><span data-i18n="tx.setOpacity"></span><input id="set-opacity" type="range" min="0" max="1" step="0.05" value="0.85"></label>
+          </div></section>
+        <section class="card" id="set-notif"><h2 class="card-title" data-i18n="tx.setNotif"></h2>
+          <label class="check-row"><input type="checkbox" id="set-n1" checked> <span data-i18n="tx.setN1"></span></label>
+          <label class="check-row"><input type="checkbox" id="set-n2"> <span data-i18n="tx.setN2"></span></label>
+          <label class="check-row"><input type="checkbox" id="set-n3"> <span data-i18n="tx.setN3"></span></label></section>
+        <section class="card" id="set-data"><h2 class="card-title" data-i18n="tx.setData"></h2>
+          <div class="btn-row"><button class="btn btn-ghost" type="button" id="set-export" data-i18n="tx.setExport"></button>
+          <button class="btn btn-danger" type="button" id="set-clear-history" data-i18n="tx.setDelete"></button>
+          <button class="btn btn-ghost" type="button" id="set-logout" data-i18n="tx.setLogout"></button></div></section>
+      </div>
+    </div>
+    <div class="set-savebar"><span class="hint" id="set-status"></span><button class="btn btn-lime" type="button" id="set-save" data-i18n="tx.setSave"></button></div>
+  </div>
+</div>
+
 <!-- ================================================================ FOOTER -->
 <footer class="footer">
   <div class="container">
@@ -2134,11 +2340,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
       <div>
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2">
-              <path d="M12 3l7 16H5l7-16z" fill="#151515" stroke="none"></path><circle cx="12" cy="16.5" r="2.6" fill="#c6f24e" stroke="none"></circle>
-            </svg>
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#012B65"/><path d="M33 12c-7 0-12 3-14 9-1 4 1 8 4 10-1-5 2-11 8-14-4 4-6 9-6 14 1 2 4 4 7 4 6 0 9-5 9-11 0-5-3-10-8-12z" fill="#67B307"/><path d="M14 36c4-2 8-3 12-3" stroke="#0674C8" stroke-width="2.4" stroke-linecap="round"/></svg>
           </span>
-          <span class="brand-text"><b data-i18n="brand.name"></b><small data-i18n="brand.tagline"></small></span>
+          <span class="brand-text"><b data-i18n="brand.name"></b><small data-i18n="brand.tagline"></small><small class="brand-sub" data-i18n="tx.tagline"></small></span>
         </div>
         <p class="footer-about" data-i18n="footer.about"></p>
       </div>
@@ -2150,6 +2354,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
           <li><a href="#/algorithms" data-i18n="nav.algorithms"></a></li>
           <li><a href="#/upload" data-i18n="nav.upload"></a></li>
           <li><a href="#/guide" data-i18n="nav.guide"></a></li>
+          <li><a href="#/about" data-i18n="nav.about"></a></li>
+          <li><a href="#/help" data-i18n="nav.help"></a></li>
+          <li><a href="#/settings" data-i18n="nav.settings"></a></li>
         </ul>
       </div>
       <div class="footer-credits">
@@ -3661,12 +3868,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 
   var en = {
     meta: {
-      title: "Delta Vision — land cover and crop maps of the Nile Delta",
+      title: "TerraX — Delta Vision · land cover and crop maps of the Nile Delta",
       description: "Two-level Sentinel-2 classification of the Nile Delta: 4 land-cover classes and 11 seasonally filtered crop classes, 10 algorithms, areas in feddan."
     },
-    brand: { name: "Delta Vision", tagline: "Two-level land cover & crop classification from Sentinel-2" },
+    brand: { name: "TerraX", tagline: "AI-Powered Land & Crop Intelligence" },
     nav: {
       home: "Home", workspace: "Workspace", algorithms: "Algorithms", upload: "Data upload", guide: "Guide",
+      about: "About", help: "Help", settings: "Settings",
       login: "Log in", logout: "Log out", getStarted: "Get started", menu: "Menu", closeMenu: "Close menu", account: "Account", langLabel: "العربية"
     },
     units: { feddan: "feddan", km2: "km²", ha: "hectares", m2: "m²", ton: "t" },
@@ -3677,8 +3885,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
       toasts: { signedUp: "Account created. Welcome, {name}!", welcomed: "Welcome back, {name}.", loggedOut: "You are logged out." }
     },
     home: {
-      badge: "Sentinel-2 · Google Earth Engine · Nile Delta",
-      title: "Two-level maps of the Delta, measured in feddan",
+      badge: "New — Sentinel-2 · Google Earth Engine · Nile Delta",
+      title: "Crop maps of the Nile Delta, measured in feddan.",
       subtitle: "Delta Vision classifies Sentinel-2 imagery at two levels trained on the professor's dedicated field sets — 455 training points and 340 strictly disjoint validation points: a reliable land-cover level (Water, Urban, Bare Land, Cropland) and a seasonally filtered crop-type level with the accuracy measured on that withheld validation set — never inflated. Draw a study area or upload your own data, choose a period and an algorithm, and read the result on the map and in the table.",
       ctaPrimary: "Start classifying", ctaSecondary: "How it works",
       chipAlgo: "11 algorithms", chipRes: "10 m pixels", chipShp: "SHP & CSV upload", chipLevels: "2 classification levels",
@@ -4039,6 +4247,49 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
       disclaimer: "Areas are geodesic (WGS84). Accuracy is measured on the 340 withheld validation points. Indicative yield and water figures are planning values, not measurements."
     },
 
+    tx: {
+      tagline: "Smarter Earth. Smarter Agriculture.",
+      project: "Delta Vision — graduation project",
+      homeHonestTitle: "Built on real field points",
+      homeHonestText: "455 training points, 340 strictly withheld validation points (20 coordinate overlaps removed). Land-cover overall accuracy 86.1% (Kappa 0.721). Crop-type accuracy is lower — and we publish it as measured, never inflated.",
+      homeLevelsTitle: "Two levels, two seasons",
+      homeLevelsText: "Level 1 — land cover (4 classes). Level 2 — crop type: winter keeps 9 classes (370 training / 279 validation points); summer keeps 8 classes (315 / 247). Winter and summer crops never share one model.",
+      homeAreaNote: "Built-in study area: Borj El Arab — 141,840.48 feddans.",
+      aboutCrumb: "Home / About",
+      aboutTitle: "A clearer view of every feddan in the Delta",
+      aboutQuote: "We measure honestly: every accuracy figure on this platform comes from points the model never trained on.",
+      aboutV1T: "Honest accuracy", aboutV1: "Validation points are strictly withheld; low crop-type numbers are published, not hidden.",
+      aboutV2T: "Arabic first", aboutV2: "A full Arabic RTL interface with feddan-first reporting, mirrored in English LTR.",
+      aboutV3T: "Open data", aboutV3: "Built on open Sentinel-1 and Sentinel-2 imagery processed in Google Earth Engine.",
+      aboutMethodTitle: "Method — the fusion pipeline",
+      aboutSteps: "Sentinel-2 L2A + Sentinel-1 SAR|Cloud mask (60% max)|Monthly median composites|Feature stack — 72 bands|Train on 455 points|Validate on 340 withheld points|Feddan-first report",
+      aboutAlgoTitle: "Algorithms & measured league",
+      aboutTeamTitle: "Team",
+      aboutTeamText: "Twelve graduation-project members — names and roles are added here by the team.",
+      aboutSup: "Supervisor — to be added by the team.",
+      helpEyebrow: "HELP CENTER",
+      helpTitle: "How can we help?",
+      helpSearchPh: "Search the guide…",
+      helpTopicsTitle: "Topics",
+      helpStepsTitle: "Step by step",
+      helpFaqTitle: "Frequently asked questions",
+      helpTransTitle: "Transparency — what a result means",
+      helpTalkTitle: "Talk to the team",
+      helpTalkText: "Questions about a run or a number? Bring the run details from your history and ask the project team.",
+      setTitle: "Settings",
+      setProfile: "Profile", setPrefs: "Preferences", setDefaults: "Analysis defaults", setMap: "Map", setNotif: "Notifications", setData: "Your data",
+      setName: "Full name", setRole: "Role", setInst: "Institution", setEmail: "E-mail",
+      setLang: "Language", setUnit: "Area unit", setTheme: "Theme", setThemeLight: "Light", setThemeDark: "Dark workspace",
+      setAlgo: "Default algorithm", setTrees: "Random Forest trees", setCloud: "Maximum cloud cover (%)",
+      setBase: "Default basemap", setOpacity: "Default overlay opacity",
+      setN1: "Run finished", setN2: "New accuracy league results", setN3: "Project news",
+      setExport: "Export everything", setDelete: "Delete run history", setLogout: "Log out",
+      setSave: "Save settings", setSaved: "Settings saved.",
+      authWelcome: "WELCOME BACK", authStarted: "GET STARTED",
+      authForgot: "Forgot password?", authKeep: "Keep me signed in",
+      authOr: "or", authTerms: "I agree to the project terms and privacy note.",
+      authRole: "Role", authLang: "Language"
+    },
     footer: {
       links: "Delta Vision", credits: "Credits",
       about: "Delta Vision turns Sentinel-2 imagery into two-level land-cover and crop maps of the Nile Delta, trained on the professor's 455-point field set and validated on 340 disjoint points, reported in feddan.",
@@ -4051,12 +4302,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 
   var ar = {
     meta: {
-      title: "دلتا فيجن — خرائط غطاء الأرض والمحاصيل لدلتا النيل",
+      title: "TerraX — خرائط غطاء الأرض والمحاصيل لدلتا النيل",
       description: "تصنيف Sentinel-2 على مستويين لدلتا النيل: 4 فئات لغطاء الأرض و11 فئة محاصيل بترشيح موسمي، و10 خوارزميات، والمساحات بالفدان."
     },
-    brand: { name: "دلتا فيجن", tagline: "تصنيف غطاء الأرض والمحاصيل من Sentinel-2 على مستويين" },
+    brand: { name: "TerraX", tagline: "ذكاء اصطناعي لخرائط الأرض والمحاصيل" },
     nav: {
       home: "الرئيسية", workspace: "مساحة العمل", algorithms: "الخوارزميات", upload: "رفع البيانات", guide: "الدليل",
+      about: "عن المشروع", help: "المساعدة", settings: "الإعدادات",
       login: "تسجيل الدخول", logout: "تسجيل الخروج", getStarted: "ابدأ الآن", menu: "القائمة", closeMenu: "إغلاق القائمة", account: "الحساب", langLabel: "English"
     },
     units: { feddan: "فدان", km2: "كم²", ha: "هكتار", m2: "م²", ton: "طن" },
@@ -4067,8 +4319,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
       toasts: { signedUp: "تم إنشاء الحساب. أهلًا بك يا {name}!", welcomed: "أهلًا بعودتك يا {name}.", loggedOut: "تم تسجيل خروجك." }
     },
     home: {
-      badge: "Sentinel-2 · Google Earth Engine · دلتا النيل",
-      title: "خرائط للدلتا على مستويين، بالفدان",
+      badge: "جديد — Sentinel-2 · Google Earth Engine · دلتا النيل",
+      title: "خرائط محاصيل دلتا النيل، مقاسة بالفدان.",
       subtitle: "يصنّف دلتا فيجن صور Sentinel-2 على مستويين يُدرَّبان على أطقم البروفيسور المخصصة — 455 نقطة تدريب و340 نقطة تحقق منفصلة تمامًا: مستوى غطاء أرضي موثوق (مياه، عمران، أرض بور، أراضٍ زراعية)، ومستوى محاصيل مُرشَّح موسميًا تُعرض دقته الحقيقية المقاسة على طقم التحقق المحجوز — بلا أي تضخيم. ارسم منطقة دراسة أو ارفع بياناتك، واختر الفترة والخوارزمية، واقرأ النتيجة على الخريطة وفي الجدول.",
       ctaPrimary: "ابدأ التصنيف", ctaSecondary: "كيف يعمل؟",
       chipAlgo: "١١ خوارزمية", chipRes: "دقة 10 م", chipShp: "رفع SHP و CSV", chipLevels: "مستويان للتصنيف",
@@ -4430,6 +4682,49 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
       disclaimer: "المساحات جيوديسية (WGS84). الدقة مقاسة على نقاط التحقق الـ340 المحجوزة. وأرقام الإنتاجية والمياه قيم تخطيطية استرشادية لا قياسات."
     },
 
+    tx: {
+      tagline: "أرض أذكى. زراعة أذكى.",
+      project: "دلتا فيجن — مشروع التخرج",
+      homeHonestTitle: "مبني على نقاط ميدانية حقيقية",
+      homeHonestText: "نقاط تدريب عددها 455 نقطة، ونقاط تحقق محجوبة تمامًا عددها 340 نقطة (أُزيلت 20 نقطة متداخلة الإحداثيات). الدقة الكلية لغطاء الأرض 86.1% (كابا 0.721). دقة نوع المحصول أقل — وننشرها كما قِيست دون تضخيم.",
+      homeLevelsTitle: "مستويان وموسمان",
+      homeLevelsText: "المستوى الأول — غطاء الأرض (4 فئات). المستوى الثاني — نوع المحصول: الشتاء يحتفظ بـ 9 فئات (370 تدريب / 279 تحقق)؛ والصيف يحتفظ بـ 8 فئات (315 / 247). لا يجتمع محصول شتوي وصيفي في نموذج واحد أبدًا.",
+      homeAreaNote: "منطقة الدراسة المدمجة: برج العرب — 141,840.48 فدان.",
+      aboutCrumb: "الرئيسية / عن المشروع",
+      aboutTitle: "رؤية أوضح لكل فدان في الدلتا",
+      aboutQuote: "نقيس بصدق: كل رقم دقة على هذه المنصة يأتي من نقاط لم يتدرب عليها النموذج أبدًا.",
+      aboutV1T: "دقة صادقة", aboutV1: "نقاط التحقق محجوبة تمامًا؛ وأرقام دقة المحاصيل المنخفضة تُنشر ولا تُخفى.",
+      aboutV2T: "العربية أولًا", aboutV2: "واجهة عربية كاملة من اليمين لليسار مع تقارير بالفدان أولًا، ومقابلة بالإنجليزية.",
+      aboutV3T: "بيانات مفتوحة", aboutV3: "مبني على صور Sentinel-1 و Sentinel-2 المفتوحة والمُعالجة في Google Earth Engine.",
+      aboutMethodTitle: "المنهجية — خط دمج البيانات",
+      aboutSteps: "صور Sentinel-2 و Sentinel-1 الرادارية|قناع السحب (60% كحد أقصى)|مركّبات وسيطة شهرية|حزمة خصائص — 72 نطاقًا|التدريب على 455 نقطة|التحقق على 340 نقطة محجوبة|تقرير بالفدان أولًا",
+      aboutAlgoTitle: "الخوارزميات وجدول الدقة المقاسة",
+      aboutTeamTitle: "الفريق",
+      aboutTeamText: "اثنا عشر عضوًا في مشروع التخرج — يضيف الفريق الأسماء والأدوار هنا.",
+      aboutSup: "المشرف — يضيفه الفريق لاحقًا.",
+      helpEyebrow: "مركز المساعدة",
+      helpTitle: "كيف يمكننا مساعدتك؟",
+      helpSearchPh: "ابحث في الدليل…",
+      helpTopicsTitle: "الموضوعات",
+      helpStepsTitle: "خطوة بخطوة",
+      helpFaqTitle: "الأسئلة الشائعة",
+      helpTransTitle: "الشفافية — ماذا تعني النتيجة",
+      helpTalkTitle: "تحدث إلى الفريق",
+      helpTalkText: "عندك سؤال عن تشغيل أو رقم؟ أحضر تفاصيل التشغيل من سجلك واسأل فريق المشروع.",
+      setTitle: "الإعدادات",
+      setProfile: "الملف الشخصي", setPrefs: "التفضيلات", setDefaults: "إعدادات التحليل الافتراضية", setMap: "الخريطة", setNotif: "الإشعارات", setData: "بياناتك",
+      setName: "الاسم الكامل", setRole: "الدور", setInst: "الجهة", setEmail: "البريد الإلكتروني",
+      setLang: "اللغة", setUnit: "وحدة المساحة", setTheme: "المظهر", setThemeLight: "فاتح", setThemeDark: "مساحة عمل داكنة",
+      setAlgo: "الخوارزمية الافتراضية", setTrees: "عدد أشجار الغابة العشوائية", setCloud: "أقصى نسبة سحب (%)",
+      setBase: "خريطة الأساس الافتراضية", setOpacity: "عتامة الطبقة الافتراضية",
+      setN1: "انتهاء التشغيل", setN2: "نتائج جديدة لجدول الدقة", setN3: "أخبار المشروع",
+      setExport: "تصدير كل شيء", setDelete: "حذف سجل التشغيلات", setLogout: "تسجيل الخروج",
+      setSave: "حفظ الإعدادات", setSaved: "تم حفظ الإعدادات.",
+      authWelcome: "أهلًا بعودتك", authStarted: "ابدأ الآن",
+      authForgot: "نسيت كلمة المرور؟", authKeep: "ابقني مسجلًا",
+      authOr: "أو", authTerms: "أوافق على شروط المشروع وملاحظة الخصوصية.",
+      authRole: "الدور", authLang: "اللغة"
+    },
     footer: {
       links: "دلتا فيجن", credits: "الفضل",
       about: "يحوّل دلتا فيجن صور Sentinel-2 إلى خرائط غطاء أرض ومحاصيل لدلتا النيل على مستويين، مدرّبة على نقاط البروفيسور الـ455 ومتحقَّقة على 340 نقطة منفصلة، ومقدَّمة بالفدان.",
@@ -4555,7 +4850,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
   }
 
   // ---------------------------------------------------------------- routing
-  var VIEWS = ["home", "login", "signup", "workspace", "algorithms", "upload", "guide"];
+  var VIEWS = ["home", "login", "signup", "workspace", "algorithms", "upload", "guide", "about", "help", "settings"];
   function route() {
     var h = (location.hash || "#/").replace(/^#\/?/, "");
     var name = h.split("?")[0].split("/")[0] || "home";
@@ -4569,6 +4864,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
     if (next) { location.hash = "#/" + next; return; }
     VIEWS.forEach(function (v) { var node = $("#view-" + v); if (node) node.classList.toggle("is-on", v === name); });
     if (name === "workspace") onWorkspaceEnter();
+    if (name === "about" || name === "help" || name === "settings") renderTxPages();
     var links = $$("#nav-links a");
     links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#/" + name || (name === "home" && a.getAttribute("href") === "#/")); });
     $("#nav-drawer").classList.remove("is-open");
@@ -4760,7 +5056,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
     state.lang = state.lang === "ar" ? "en" : "ar";
     I.setLang(state.lang);
     applyTranslations();
-    renderNavAuth(); renderHome(); renderWorkspaceChrome(); renderAlgorithmPage(); renderUploadPage(); renderGuidePage(); applyModeBadge();
+    renderNavAuth(); renderHome(); renderWorkspaceChrome(); renderAlgorithmPage(); renderUploadPage(); renderGuidePage(); renderTxPages(); applyModeBadge();
     observeReveals();   // re-rendered .reveal nodes are new elements — observe them again
     toast(state.lang === "ar" ? "تم التبديل إلى العربية" : "Switched to English");
   }
@@ -8139,6 +8435,112 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
     });
   }
 
+
+  // ---------------------------------------------------------------- TerraX pages (About / Help / Settings)
+  var KEY_SETTINGS = "tx_settings";
+  function txSettings() { try { return JSON.parse(localStorage.getItem(KEY_SETTINGS) || "{}") || {}; } catch (e) { return {}; } }
+  function renderTxPages() {
+    var stepsNode = $("#about-steps");
+    if (stepsNode) {
+      stepsNode.innerHTML = "";
+      String(t("tx.aboutSteps")).split("|").forEach(function (txt, i) {
+        var li = el("li", "tx-step");
+        li.appendChild(el("span", "step-num num", String(i + 1)));
+        li.appendChild(el("span", null, txt));
+        stepsNode.appendChild(li);
+      });
+    }
+    var team = $("#about-team");
+    if (team) {
+      team.innerHTML = "";
+      for (var i = 1; i <= 12; i++) {
+        var c = el("div", "tx-member");
+        c.appendChild(el("span", "step-num num", String(i)));
+        c.appendChild(el("span", null, t("tx.aboutTeamTitle") + " " + i));
+        team.appendChild(c);
+      }
+    }
+    var hs = $("#help-steps");
+    if (hs) {
+      hs.innerHTML = "";
+      t("guide.steps").forEach(function (st) {
+        var d = el("div", "guide-step");
+        var body = el("div");
+        body.appendChild(el("h3", null, st.title));
+        body.appendChild(el("p", null, st.text));
+        d.appendChild(body);
+        hs.appendChild(d);
+      });
+    }
+    var hf = $("#help-faq");
+    if (hf) {
+      hf.innerHTML = "";
+      t("guide.faq").forEach(function (f, i) {
+        var det = el("details", null);
+        if (i === 0) det.setAttribute("open", "");
+        det.appendChild(el("summary", null, f.q));
+        det.appendChild(el("p", null, f.a));
+        hf.appendChild(det);
+      });
+    }
+    initSettingsForm();
+  }
+  function initSettingsForm() {
+    var algoSel = $("#set-algo");
+    if (!algoSel) return;
+    var first = !algoSel.dataset.done;
+    if (first) {
+      algoSel.dataset.done = "1";
+      I.ALGORITHMS.forEach(function (a) {
+        var o = document.createElement("option");
+        o.value = a.key; o.textContent = t("algo.names." + a.key);
+        algoSel.appendChild(o);
+      });
+    }
+    var st = txSettings(), sess = authSession();
+    var set = function (id, v) { var n = $(id); if (n && v != null) n.value = v; };
+    set("#set-name", st.name || (sess && sess.name)); set("#set-role", st.role); set("#set-inst", st.inst || (sess && sess.org));
+    set("#set-email", st.email || (sess && sess.email));
+    set("#set-lang", state.lang); set("#set-unit", st.unit || state.secondUnit); set("#set-theme", st.theme || "light");
+    set("#set-algo", st.algo || state.algorithm);
+    set("#set-trees", st.trees != null ? st.trees : state.params.rfTrees);
+    set("#set-cloud", st.cloud != null ? st.cloud : state.params.cloudMax);
+    set("#set-basemap", st.basemap || "satellite"); set("#set-opacity", st.opacity != null ? st.opacity : 0.85);
+    [["#set-n1", st.n1], ["#set-n2", st.n2], ["#set-n3", st.n3]].forEach(function (pair) { var n = $(pair[0]); if (n && pair[1] != null) n.checked = !!pair[1]; });
+    if (!first) return;
+    $("#set-save").addEventListener("click", saveSettingsForm);
+    var exp = $("#set-export");
+    if (exp) exp.addEventListener("click", function () {
+      var blob = new Blob([JSON.stringify({ settings: txSettings(), prefs: JSON.parse(localStorage.getItem(KEY_PREFS) || "{}") }, null, 2)], { type: "application/json" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "terrax-settings.json"; a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    });
+    var clr = $("#set-clear-history");
+    if (clr) clr.addEventListener("click", function () { try { localStorage.removeItem("dv_runs"); localStorage.removeItem("dv_history"); } catch (e) { /* ignore */ } if (window.DVSrv && DVSrv.clearHistory) DVSrv.clearHistory(); toast(t("tx.setSaved")); updateHistoryButton(); });
+    var out = $("#set-logout");
+    if (out) out.addEventListener("click", function () { authLogout(); renderNavAuth(); location.hash = "#/login"; });
+  }
+  function saveSettingsForm() {
+    var val = function (id) { var n = $(id); return n ? n.value : ""; };
+    var chk = function (id) { var n = $(id); return n ? !!n.checked : false; };
+    var st = { name: val("#set-name"), role: val("#set-role"), inst: val("#set-inst"), email: val("#set-email"),
+      unit: val("#set-unit"), theme: val("#set-theme"), algo: val("#set-algo"),
+      trees: Math.min(500, Math.max(10, parseInt(val("#set-trees"), 10) || 300)),
+      cloud: Math.min(90, Math.max(0, parseInt(val("#set-cloud"), 10) || 60)),
+      basemap: val("#set-basemap"), opacity: parseFloat(val("#set-opacity")) || 0.85,
+      n1: chk("#set-n1"), n2: chk("#set-n2"), n3: chk("#set-n3") };
+    try { localStorage.setItem(KEY_SETTINGS, JSON.stringify(st)); } catch (e) { /* ignore */ }
+    state.algorithm = st.algo; state.params.rfTrees = st.trees; state.params.cloudMax = st.cloud;
+    if (st.unit) state.secondUnit = st.unit;
+    savePrefs(); renderWorkspaceChrome();
+    document.body.classList.toggle("tx-theme-dark", st.theme === "dark");
+    var op = $("#overlay-opacity"); if (op) { op.value = st.opacity; op.dispatchEvent(new Event("input")); }
+    var langSel = val("#set-lang");
+    if (langSel && langSel !== state.lang) { state.lang = langSel; I.setLang(langSel); applyTranslations(); renderNavAuth(); renderHome(); renderAlgorithmPage(); renderUploadPage(); renderGuidePage(); renderTxPages(); }
+    var status = $("#set-status"); if (status) status.textContent = t("tx.setSaved");
+    toast(t("tx.setSaved"));
+  }
+
   // ---------------------------------------------------------------- tabs + wiring
   function initTabs() {
     $("#aoi-tabs").addEventListener("click", function (ev) {
@@ -8224,6 +8626,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
     initTabs();
     renderAlgorithmPage();
     renderGuidePage();
+    renderTxPages();
     renderWorkspaceChrome();
     renderGeeBadge();
     geeProbe();

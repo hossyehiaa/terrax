@@ -191,12 +191,13 @@
 
   var en = {
     meta: {
-      title: "Delta Vision — land cover and crop maps of the Nile Delta",
+      title: "TerraX — Delta Vision · land cover and crop maps of the Nile Delta",
       description: "Two-level Sentinel-2 classification of the Nile Delta: 4 land-cover classes and 11 seasonally filtered crop classes, 10 algorithms, areas in feddan."
     },
-    brand: { name: "Delta Vision", tagline: "Two-level land cover & crop classification from Sentinel-2" },
+    brand: { name: "TerraX", tagline: "AI-Powered Land & Crop Intelligence" },
     nav: {
       home: "Home", workspace: "Workspace", algorithms: "Algorithms", upload: "Data upload", guide: "Guide",
+      about: "About", help: "Help", settings: "Settings",
       login: "Log in", logout: "Log out", getStarted: "Get started", menu: "Menu", closeMenu: "Close menu", account: "Account", langLabel: "العربية"
     },
     units: { feddan: "feddan", km2: "km²", ha: "hectares", m2: "m²", ton: "t" },
@@ -207,8 +208,8 @@
       toasts: { signedUp: "Account created. Welcome, {name}!", welcomed: "Welcome back, {name}.", loggedOut: "You are logged out." }
     },
     home: {
-      badge: "Sentinel-2 · Google Earth Engine · Nile Delta",
-      title: "Two-level maps of the Delta, measured in feddan",
+      badge: "New — Sentinel-2 · Google Earth Engine · Nile Delta",
+      title: "Crop maps of the Nile Delta, measured in feddan.",
       subtitle: "Delta Vision classifies Sentinel-2 imagery at two levels trained on the professor's dedicated field sets — 455 training points and 340 strictly disjoint validation points: a reliable land-cover level (Water, Urban, Bare Land, Cropland) and a seasonally filtered crop-type level with the accuracy measured on that withheld validation set — never inflated. Draw a study area or upload your own data, choose a period and an algorithm, and read the result on the map and in the table.",
       ctaPrimary: "Start classifying", ctaSecondary: "How it works",
       chipAlgo: "11 algorithms", chipRes: "10 m pixels", chipShp: "SHP & CSV upload", chipLevels: "2 classification levels",
@@ -569,6 +570,49 @@
       disclaimer: "Areas are geodesic (WGS84). Accuracy is measured on the 340 withheld validation points. Indicative yield and water figures are planning values, not measurements."
     },
 
+    tx: {
+      tagline: "Smarter Earth. Smarter Agriculture.",
+      project: "Delta Vision — graduation project",
+      homeHonestTitle: "Built on real field points",
+      homeHonestText: "455 training points, 340 strictly withheld validation points (20 coordinate overlaps removed). Land-cover overall accuracy 86.1% (Kappa 0.721). Crop-type accuracy is lower — and we publish it as measured, never inflated.",
+      homeLevelsTitle: "Two levels, two seasons",
+      homeLevelsText: "Level 1 — land cover (4 classes). Level 2 — crop type: winter keeps 9 classes (370 training / 279 validation points); summer keeps 8 classes (315 / 247). Winter and summer crops never share one model.",
+      homeAreaNote: "Built-in study area: Borj El Arab — 141,840.48 feddans.",
+      aboutCrumb: "Home / About",
+      aboutTitle: "A clearer view of every feddan in the Delta",
+      aboutQuote: "We measure honestly: every accuracy figure on this platform comes from points the model never trained on.",
+      aboutV1T: "Honest accuracy", aboutV1: "Validation points are strictly withheld; low crop-type numbers are published, not hidden.",
+      aboutV2T: "Arabic first", aboutV2: "A full Arabic RTL interface with feddan-first reporting, mirrored in English LTR.",
+      aboutV3T: "Open data", aboutV3: "Built on open Sentinel-1 and Sentinel-2 imagery processed in Google Earth Engine.",
+      aboutMethodTitle: "Method — the fusion pipeline",
+      aboutSteps: "Sentinel-2 L2A + Sentinel-1 SAR|Cloud mask (60% max)|Monthly median composites|Feature stack — 72 bands|Train on 455 points|Validate on 340 withheld points|Feddan-first report",
+      aboutAlgoTitle: "Algorithms & measured league",
+      aboutTeamTitle: "Team",
+      aboutTeamText: "Twelve graduation-project members — names and roles are added here by the team.",
+      aboutSup: "Supervisor — to be added by the team.",
+      helpEyebrow: "HELP CENTER",
+      helpTitle: "How can we help?",
+      helpSearchPh: "Search the guide…",
+      helpTopicsTitle: "Topics",
+      helpStepsTitle: "Step by step",
+      helpFaqTitle: "Frequently asked questions",
+      helpTransTitle: "Transparency — what a result means",
+      helpTalkTitle: "Talk to the team",
+      helpTalkText: "Questions about a run or a number? Bring the run details from your history and ask the project team.",
+      setTitle: "Settings",
+      setProfile: "Profile", setPrefs: "Preferences", setDefaults: "Analysis defaults", setMap: "Map", setNotif: "Notifications", setData: "Your data",
+      setName: "Full name", setRole: "Role", setInst: "Institution", setEmail: "E-mail",
+      setLang: "Language", setUnit: "Area unit", setTheme: "Theme", setThemeLight: "Light", setThemeDark: "Dark workspace",
+      setAlgo: "Default algorithm", setTrees: "Random Forest trees", setCloud: "Maximum cloud cover (%)",
+      setBase: "Default basemap", setOpacity: "Default overlay opacity",
+      setN1: "Run finished", setN2: "New accuracy league results", setN3: "Project news",
+      setExport: "Export everything", setDelete: "Delete run history", setLogout: "Log out",
+      setSave: "Save settings", setSaved: "Settings saved.",
+      authWelcome: "WELCOME BACK", authStarted: "GET STARTED",
+      authForgot: "Forgot password?", authKeep: "Keep me signed in",
+      authOr: "or", authTerms: "I agree to the project terms and privacy note.",
+      authRole: "Role", authLang: "Language"
+    },
     footer: {
       links: "Delta Vision", credits: "Credits",
       about: "Delta Vision turns Sentinel-2 imagery into two-level land-cover and crop maps of the Nile Delta, trained on the professor's 455-point field set and validated on 340 disjoint points, reported in feddan.",
@@ -581,12 +625,13 @@
 
   var ar = {
     meta: {
-      title: "دلتا فيجن — خرائط غطاء الأرض والمحاصيل لدلتا النيل",
+      title: "TerraX — خرائط غطاء الأرض والمحاصيل لدلتا النيل",
       description: "تصنيف Sentinel-2 على مستويين لدلتا النيل: 4 فئات لغطاء الأرض و11 فئة محاصيل بترشيح موسمي، و10 خوارزميات، والمساحات بالفدان."
     },
-    brand: { name: "دلتا فيجن", tagline: "تصنيف غطاء الأرض والمحاصيل من Sentinel-2 على مستويين" },
+    brand: { name: "TerraX", tagline: "ذكاء اصطناعي لخرائط الأرض والمحاصيل" },
     nav: {
       home: "الرئيسية", workspace: "مساحة العمل", algorithms: "الخوارزميات", upload: "رفع البيانات", guide: "الدليل",
+      about: "عن المشروع", help: "المساعدة", settings: "الإعدادات",
       login: "تسجيل الدخول", logout: "تسجيل الخروج", getStarted: "ابدأ الآن", menu: "القائمة", closeMenu: "إغلاق القائمة", account: "الحساب", langLabel: "English"
     },
     units: { feddan: "فدان", km2: "كم²", ha: "هكتار", m2: "م²", ton: "طن" },
@@ -597,8 +642,8 @@
       toasts: { signedUp: "تم إنشاء الحساب. أهلًا بك يا {name}!", welcomed: "أهلًا بعودتك يا {name}.", loggedOut: "تم تسجيل خروجك." }
     },
     home: {
-      badge: "Sentinel-2 · Google Earth Engine · دلتا النيل",
-      title: "خرائط للدلتا على مستويين، بالفدان",
+      badge: "جديد — Sentinel-2 · Google Earth Engine · دلتا النيل",
+      title: "خرائط محاصيل دلتا النيل، مقاسة بالفدان.",
       subtitle: "يصنّف دلتا فيجن صور Sentinel-2 على مستويين يُدرَّبان على أطقم البروفيسور المخصصة — 455 نقطة تدريب و340 نقطة تحقق منفصلة تمامًا: مستوى غطاء أرضي موثوق (مياه، عمران، أرض بور، أراضٍ زراعية)، ومستوى محاصيل مُرشَّح موسميًا تُعرض دقته الحقيقية المقاسة على طقم التحقق المحجوز — بلا أي تضخيم. ارسم منطقة دراسة أو ارفع بياناتك، واختر الفترة والخوارزمية، واقرأ النتيجة على الخريطة وفي الجدول.",
       ctaPrimary: "ابدأ التصنيف", ctaSecondary: "كيف يعمل؟",
       chipAlgo: "١١ خوارزمية", chipRes: "دقة 10 م", chipShp: "رفع SHP و CSV", chipLevels: "مستويان للتصنيف",
@@ -960,6 +1005,49 @@
       disclaimer: "المساحات جيوديسية (WGS84). الدقة مقاسة على نقاط التحقق الـ340 المحجوزة. وأرقام الإنتاجية والمياه قيم تخطيطية استرشادية لا قياسات."
     },
 
+    tx: {
+      tagline: "أرض أذكى. زراعة أذكى.",
+      project: "دلتا فيجن — مشروع التخرج",
+      homeHonestTitle: "مبني على نقاط ميدانية حقيقية",
+      homeHonestText: "نقاط تدريب عددها 455 نقطة، ونقاط تحقق محجوبة تمامًا عددها 340 نقطة (أُزيلت 20 نقطة متداخلة الإحداثيات). الدقة الكلية لغطاء الأرض 86.1% (كابا 0.721). دقة نوع المحصول أقل — وننشرها كما قِيست دون تضخيم.",
+      homeLevelsTitle: "مستويان وموسمان",
+      homeLevelsText: "المستوى الأول — غطاء الأرض (4 فئات). المستوى الثاني — نوع المحصول: الشتاء يحتفظ بـ 9 فئات (370 تدريب / 279 تحقق)؛ والصيف يحتفظ بـ 8 فئات (315 / 247). لا يجتمع محصول شتوي وصيفي في نموذج واحد أبدًا.",
+      homeAreaNote: "منطقة الدراسة المدمجة: برج العرب — 141,840.48 فدان.",
+      aboutCrumb: "الرئيسية / عن المشروع",
+      aboutTitle: "رؤية أوضح لكل فدان في الدلتا",
+      aboutQuote: "نقيس بصدق: كل رقم دقة على هذه المنصة يأتي من نقاط لم يتدرب عليها النموذج أبدًا.",
+      aboutV1T: "دقة صادقة", aboutV1: "نقاط التحقق محجوبة تمامًا؛ وأرقام دقة المحاصيل المنخفضة تُنشر ولا تُخفى.",
+      aboutV2T: "العربية أولًا", aboutV2: "واجهة عربية كاملة من اليمين لليسار مع تقارير بالفدان أولًا، ومقابلة بالإنجليزية.",
+      aboutV3T: "بيانات مفتوحة", aboutV3: "مبني على صور Sentinel-1 و Sentinel-2 المفتوحة والمُعالجة في Google Earth Engine.",
+      aboutMethodTitle: "المنهجية — خط دمج البيانات",
+      aboutSteps: "صور Sentinel-2 و Sentinel-1 الرادارية|قناع السحب (60% كحد أقصى)|مركّبات وسيطة شهرية|حزمة خصائص — 72 نطاقًا|التدريب على 455 نقطة|التحقق على 340 نقطة محجوبة|تقرير بالفدان أولًا",
+      aboutAlgoTitle: "الخوارزميات وجدول الدقة المقاسة",
+      aboutTeamTitle: "الفريق",
+      aboutTeamText: "اثنا عشر عضوًا في مشروع التخرج — يضيف الفريق الأسماء والأدوار هنا.",
+      aboutSup: "المشرف — يضيفه الفريق لاحقًا.",
+      helpEyebrow: "مركز المساعدة",
+      helpTitle: "كيف يمكننا مساعدتك؟",
+      helpSearchPh: "ابحث في الدليل…",
+      helpTopicsTitle: "الموضوعات",
+      helpStepsTitle: "خطوة بخطوة",
+      helpFaqTitle: "الأسئلة الشائعة",
+      helpTransTitle: "الشفافية — ماذا تعني النتيجة",
+      helpTalkTitle: "تحدث إلى الفريق",
+      helpTalkText: "عندك سؤال عن تشغيل أو رقم؟ أحضر تفاصيل التشغيل من سجلك واسأل فريق المشروع.",
+      setTitle: "الإعدادات",
+      setProfile: "الملف الشخصي", setPrefs: "التفضيلات", setDefaults: "إعدادات التحليل الافتراضية", setMap: "الخريطة", setNotif: "الإشعارات", setData: "بياناتك",
+      setName: "الاسم الكامل", setRole: "الدور", setInst: "الجهة", setEmail: "البريد الإلكتروني",
+      setLang: "اللغة", setUnit: "وحدة المساحة", setTheme: "المظهر", setThemeLight: "فاتح", setThemeDark: "مساحة عمل داكنة",
+      setAlgo: "الخوارزمية الافتراضية", setTrees: "عدد أشجار الغابة العشوائية", setCloud: "أقصى نسبة سحب (%)",
+      setBase: "خريطة الأساس الافتراضية", setOpacity: "عتامة الطبقة الافتراضية",
+      setN1: "انتهاء التشغيل", setN2: "نتائج جديدة لجدول الدقة", setN3: "أخبار المشروع",
+      setExport: "تصدير كل شيء", setDelete: "حذف سجل التشغيلات", setLogout: "تسجيل الخروج",
+      setSave: "حفظ الإعدادات", setSaved: "تم حفظ الإعدادات.",
+      authWelcome: "أهلًا بعودتك", authStarted: "ابدأ الآن",
+      authForgot: "نسيت كلمة المرور؟", authKeep: "ابقني مسجلًا",
+      authOr: "أو", authTerms: "أوافق على شروط المشروع وملاحظة الخصوصية.",
+      authRole: "الدور", authLang: "اللغة"
+    },
     footer: {
       links: "دلتا فيجن", credits: "الفضل",
       about: "يحوّل دلتا فيجن صور Sentinel-2 إلى خرائط غطاء أرض ومحاصيل لدلتا النيل على مستويين، مدرّبة على نقاط البروفيسور الـ455 ومتحقَّقة على 340 نقطة منفصلة، ومقدَّمة بالفدان.",

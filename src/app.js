@@ -100,7 +100,7 @@
   }
 
   // ---------------------------------------------------------------- routing
-  var VIEWS = ["home", "login", "signup", "workspace", "algorithms", "upload", "guide"];
+  var VIEWS = ["home", "login", "signup", "workspace", "algorithms", "upload", "guide", "about", "help", "settings"];
   function route() {
     var h = (location.hash || "#/").replace(/^#\/?/, "");
     var name = h.split("?")[0].split("/")[0] || "home";
@@ -114,6 +114,7 @@
     if (next) { location.hash = "#/" + next; return; }
     VIEWS.forEach(function (v) { var node = $("#view-" + v); if (node) node.classList.toggle("is-on", v === name); });
     if (name === "workspace") onWorkspaceEnter();
+    if (name === "about" || name === "help" || name === "settings") renderTxPages();
     var links = $$("#nav-links a");
     links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#/" + name || (name === "home" && a.getAttribute("href") === "#/")); });
     $("#nav-drawer").classList.remove("is-open");
@@ -305,7 +306,7 @@
     state.lang = state.lang === "ar" ? "en" : "ar";
     I.setLang(state.lang);
     applyTranslations();
-    renderNavAuth(); renderHome(); renderWorkspaceChrome(); renderAlgorithmPage(); renderUploadPage(); renderGuidePage(); applyModeBadge();
+    renderNavAuth(); renderHome(); renderWorkspaceChrome(); renderAlgorithmPage(); renderUploadPage(); renderGuidePage(); renderTxPages(); applyModeBadge();
     observeReveals();   // re-rendered .reveal nodes are new elements — observe them again
     toast(state.lang === "ar" ? "تم التبديل إلى العربية" : "Switched to English");
   }
@@ -3684,6 +3685,112 @@
     });
   }
 
+
+  // ---------------------------------------------------------------- TerraX pages (About / Help / Settings)
+  var KEY_SETTINGS = "tx_settings";
+  function txSettings() { try { return JSON.parse(localStorage.getItem(KEY_SETTINGS) || "{}") || {}; } catch (e) { return {}; } }
+  function renderTxPages() {
+    var stepsNode = $("#about-steps");
+    if (stepsNode) {
+      stepsNode.innerHTML = "";
+      String(t("tx.aboutSteps")).split("|").forEach(function (txt, i) {
+        var li = el("li", "tx-step");
+        li.appendChild(el("span", "step-num num", String(i + 1)));
+        li.appendChild(el("span", null, txt));
+        stepsNode.appendChild(li);
+      });
+    }
+    var team = $("#about-team");
+    if (team) {
+      team.innerHTML = "";
+      for (var i = 1; i <= 12; i++) {
+        var c = el("div", "tx-member");
+        c.appendChild(el("span", "step-num num", String(i)));
+        c.appendChild(el("span", null, t("tx.aboutTeamTitle") + " " + i));
+        team.appendChild(c);
+      }
+    }
+    var hs = $("#help-steps");
+    if (hs) {
+      hs.innerHTML = "";
+      t("guide.steps").forEach(function (st) {
+        var d = el("div", "guide-step");
+        var body = el("div");
+        body.appendChild(el("h3", null, st.title));
+        body.appendChild(el("p", null, st.text));
+        d.appendChild(body);
+        hs.appendChild(d);
+      });
+    }
+    var hf = $("#help-faq");
+    if (hf) {
+      hf.innerHTML = "";
+      t("guide.faq").forEach(function (f, i) {
+        var det = el("details", null);
+        if (i === 0) det.setAttribute("open", "");
+        det.appendChild(el("summary", null, f.q));
+        det.appendChild(el("p", null, f.a));
+        hf.appendChild(det);
+      });
+    }
+    initSettingsForm();
+  }
+  function initSettingsForm() {
+    var algoSel = $("#set-algo");
+    if (!algoSel) return;
+    var first = !algoSel.dataset.done;
+    if (first) {
+      algoSel.dataset.done = "1";
+      I.ALGORITHMS.forEach(function (a) {
+        var o = document.createElement("option");
+        o.value = a.key; o.textContent = t("algo.names." + a.key);
+        algoSel.appendChild(o);
+      });
+    }
+    var st = txSettings(), sess = authSession();
+    var set = function (id, v) { var n = $(id); if (n && v != null) n.value = v; };
+    set("#set-name", st.name || (sess && sess.name)); set("#set-role", st.role); set("#set-inst", st.inst || (sess && sess.org));
+    set("#set-email", st.email || (sess && sess.email));
+    set("#set-lang", state.lang); set("#set-unit", st.unit || state.secondUnit); set("#set-theme", st.theme || "light");
+    set("#set-algo", st.algo || state.algorithm);
+    set("#set-trees", st.trees != null ? st.trees : state.params.rfTrees);
+    set("#set-cloud", st.cloud != null ? st.cloud : state.params.cloudMax);
+    set("#set-basemap", st.basemap || "satellite"); set("#set-opacity", st.opacity != null ? st.opacity : 0.85);
+    [["#set-n1", st.n1], ["#set-n2", st.n2], ["#set-n3", st.n3]].forEach(function (pair) { var n = $(pair[0]); if (n && pair[1] != null) n.checked = !!pair[1]; });
+    if (!first) return;
+    $("#set-save").addEventListener("click", saveSettingsForm);
+    var exp = $("#set-export");
+    if (exp) exp.addEventListener("click", function () {
+      var blob = new Blob([JSON.stringify({ settings: txSettings(), prefs: JSON.parse(localStorage.getItem(KEY_PREFS) || "{}") }, null, 2)], { type: "application/json" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "terrax-settings.json"; a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    });
+    var clr = $("#set-clear-history");
+    if (clr) clr.addEventListener("click", function () { try { localStorage.removeItem("dv_runs"); localStorage.removeItem("dv_history"); } catch (e) { /* ignore */ } if (window.DVSrv && DVSrv.clearHistory) DVSrv.clearHistory(); toast(t("tx.setSaved")); updateHistoryButton(); });
+    var out = $("#set-logout");
+    if (out) out.addEventListener("click", function () { authLogout(); renderNavAuth(); location.hash = "#/login"; });
+  }
+  function saveSettingsForm() {
+    var val = function (id) { var n = $(id); return n ? n.value : ""; };
+    var chk = function (id) { var n = $(id); return n ? !!n.checked : false; };
+    var st = { name: val("#set-name"), role: val("#set-role"), inst: val("#set-inst"), email: val("#set-email"),
+      unit: val("#set-unit"), theme: val("#set-theme"), algo: val("#set-algo"),
+      trees: Math.min(500, Math.max(10, parseInt(val("#set-trees"), 10) || 300)),
+      cloud: Math.min(90, Math.max(0, parseInt(val("#set-cloud"), 10) || 60)),
+      basemap: val("#set-basemap"), opacity: parseFloat(val("#set-opacity")) || 0.85,
+      n1: chk("#set-n1"), n2: chk("#set-n2"), n3: chk("#set-n3") };
+    try { localStorage.setItem(KEY_SETTINGS, JSON.stringify(st)); } catch (e) { /* ignore */ }
+    state.algorithm = st.algo; state.params.rfTrees = st.trees; state.params.cloudMax = st.cloud;
+    if (st.unit) state.secondUnit = st.unit;
+    savePrefs(); renderWorkspaceChrome();
+    document.body.classList.toggle("tx-theme-dark", st.theme === "dark");
+    var op = $("#overlay-opacity"); if (op) { op.value = st.opacity; op.dispatchEvent(new Event("input")); }
+    var langSel = val("#set-lang");
+    if (langSel && langSel !== state.lang) { state.lang = langSel; I.setLang(langSel); applyTranslations(); renderNavAuth(); renderHome(); renderAlgorithmPage(); renderUploadPage(); renderGuidePage(); renderTxPages(); }
+    var status = $("#set-status"); if (status) status.textContent = t("tx.setSaved");
+    toast(t("tx.setSaved"));
+  }
+
   // ---------------------------------------------------------------- tabs + wiring
   function initTabs() {
     $("#aoi-tabs").addEventListener("click", function (ev) {
@@ -3769,6 +3876,7 @@
     initTabs();
     renderAlgorithmPage();
     renderGuidePage();
+    renderTxPages();
     renderWorkspaceChrome();
     renderGeeBadge();
     geeProbe();

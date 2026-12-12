@@ -1,5 +1,5 @@
 /*
- * Delta Vision — geo.js
+ * TerraX — geo.js
  * Shapefile (.shp/.dbf/.cpg/.prj or .zip) → GeoJSON (WGS84) in the browser, with no server.
  * Also: geodesic polygon areas (m², feddan, km²) and the deterministic preview-classification grid.
  *

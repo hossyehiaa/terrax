@@ -1,5 +1,5 @@
 /*
- * Delta Vision — auth.js
+ * TerraX — auth.js
  * Sign-up / login / logout / session for the static build. Everything lives in this browser
  * (localStorage): there is no server, so this is a demonstration of the flow, not production security.
  * Passwords are never stored — only a salted, iterated SHA-256 digest.

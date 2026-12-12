@@ -1,5 +1,5 @@
 /*
- * Delta Vision — srv.js (client)
+ * TerraX — srv.js (client)
  * Server-backed auth + run history for the deployed build (Vercel + Neon), with graceful
  * fallback to the local demo auth (auth.js) when the API is not reachable — the page stays
  * 100% functional offline either way.

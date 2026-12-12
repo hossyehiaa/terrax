@@ -1,5 +1,5 @@
 /*
- * Delta Vision — i18n.js
+ * TerraX — i18n.js
  * Arabic (default, right-to-left) and English (left-to-right).
  * Domain data lives here too (two classification levels, 11 algorithms, period
  * presets, parameter ranges), mirroring gee_src/scheme.json — the i18n test
@@ -191,8 +191,8 @@
 
   var en = {
     meta: {
-      title: "TerraX — Delta Vision · land cover and crop maps of the Nile Delta",
-      description: "Two-level Sentinel-2 classification of the Nile Delta: 4 land-cover classes and 11 seasonally filtered crop classes, 10 algorithms, areas in feddan."
+      title: "TerraX — AI-Powered Land & Crop Intelligence · land cover and crop maps of Borg El Arab",
+      description: "Two-level Sentinel-1 + Sentinel-2 classification of Borg El Arab and Egyptian agricultural lands: 4 land-cover classes and 11 seasonally filtered crop classes, 11 algorithms, areas in feddan."
     },
     brand: { name: "TerraX", tagline: "AI-Powered Land & Crop Intelligence" },
     nav: {
@@ -208,20 +208,20 @@
       toasts: { signedUp: "Account created. Welcome, {name}!", welcomed: "Welcome back, {name}.", loggedOut: "You are logged out." }
     },
     home: {
-      badge: "New — Sentinel-2 · Google Earth Engine · Nile Delta",
-      title: "Crop maps of the Nile Delta, measured in feddan.",
-      subtitle: "Delta Vision classifies Sentinel-2 imagery at two levels trained on the professor's dedicated field sets — 455 training points and 340 strictly disjoint validation points: a reliable land-cover level (Water, Urban, Bare Land, Cropland) and a seasonally filtered crop-type level with the accuracy measured on that withheld validation set — never inflated. Draw a study area or upload your own data, choose a period and an algorithm, and read the result on the map and in the table.",
+      badge: "New — Sentinel-1 + Sentinel-2 · Google Earth Engine · Borg El Arab",
+      title: "Crop maps of Borg El Arab, measured in feddan.",
+      subtitle: "TerraX classifies Sentinel-2 imagery at two levels trained on the professor's dedicated field sets — 455 training points and 340 strictly disjoint validation points: a reliable land-cover level (Water, Urban, Bare Land, Cropland) and a seasonally filtered crop-type level with the accuracy measured on that withheld validation set — never inflated. Draw a study area or upload your own data, choose a period and an algorithm, and read the result on the map and in the table.",
       ctaPrimary: "Start classifying", ctaSecondary: "How it works",
       chipAlgo: "11 algorithms", chipRes: "10 m pixels", chipShp: "SHP & CSV upload", chipLevels: "2 classification levels",
-      heroAlt: "Fields and a village of the Nile Delta seen from the air",
-      floatLabel: "feddan in the built-in Borj El Arab study area",
+      heroAlt: "Fields and farmland of Borg El Arab seen from the air",
+      floatLabel: "feddan in the built-in Borg El Arab study area",
       stats: [
         { value: "4 + 11", label: "classes on two levels", text: "Level 1 — land cover: Water, Urban, Bare land, Cropland. Level 2 — crop type: the 11 classes of the built-in sample set, seasonally filtered so winter and summer crops never share one model." },
         { value: "238.095", label: "feddan in one square kilometre", text: "One feddan is 4,200 m². Areas are geodesic on the WGS84 ellipsoid — the same quantity Earth Engine reports." }
       ],
       slideAlt: "Photo {n} of {total}",
       slides: [
-        { kicker: "From orbit", title: "The Delta, every five days", text: "The two Sentinel-2 satellites revisit each patch of the Delta every five days. Delta Vision composites the cloud-free scenes of the season into one feature stack per pixel." },
+        { kicker: "From orbit", title: "Borg El Arab, every five days", text: "The two Sentinel-2 satellites revisit each patch of Borg El Arab every five days. TerraX composites the cloud-free scenes of the season into one feature stack per pixel." },
         { kicker: "In the field", title: "Every parcel keeps its identity", text: "Upload the boundaries of your fields, district or command area as a shapefile or GeoJSON. Each parcel is outlined on the map and listed with its own area in feddan." },
         { kicker: "Trained on real points", title: "455 training · 340 validation", text: "Every supervised model trains on the professor's dedicated sets: 455 training points, validated on 340 strictly disjoint points (20 coordinate overlaps between the two files were removed from the validation side). Accuracy is measured on that withheld set, grouped by point, before any number reaches the screen." },
         { kicker: "Winter · November to April", title: "9 winter classes", text: "In the winter family the model competes Wheat, Sugar Beet, Potato, Citrus, Medicinal Plants, Vegetables, Bare Land, Urban and Water — 370 training / 279 validation points. Maize and Grapes are strictly excluded as out of season." },
@@ -240,10 +240,10 @@
         ]
       },
       features: {
-        title: "Built for the Delta workflow",
+        title: "Built for the Borg El Arab workflow",
         text: "From imagery to a defensible table in four steps — in Arabic first.",
         cta: "Open the workspace",
-        note: "Delta Vision runs the same pipeline as the graduation-project engine behind it: Sentinel-2 L2A, SCL cloud masking, monthly median composites, and the professor's dedicated train/validation split (455 training / 340 strictly disjoint validation points).",
+        note: "TerraX runs the same pipeline as the graduation-project engine behind it: Sentinel-2 L2A, SCL cloud masking, monthly median composites, and the professor's dedicated train/validation split (455 training / 340 strictly disjoint validation points).",
         items: [
           { title: "Upload a shapefile or GeoJSON", text: ".shp with .dbf, .prj and .cpg, a .zip of them, or a .geojson — parcels are outlined on the map with their own feddan areas." },
           { title: "Pick a period, not just a season", text: "Whole seasons or 4-month agronomic windows (Oct–Jan, Feb–May, Jun–Sep); a custom range detects its dominant season and filters the classes for you." },
@@ -255,7 +255,7 @@
         title: "From orbit to feddan in four steps",
         items: [
           { title: "Create an account", text: "Sign up, or open the demo account to look around. Accounts and run history live on the server." },
-          { title: "Draw or upload a study area", text: "Use the built-in Borj El Arab boundary, draw a rectangle or polygon, type coordinates, or upload a shapefile / GeoJSON." },
+          { title: "Draw or upload a study area", text: "Use the built-in Borg El Arab boundary, draw a rectangle or polygon, type coordinates, or upload a shapefile / GeoJSON." },
           { title: "Choose level, period and algorithm", text: "Land cover or crop type; a season preset or a custom range; one of the eleven algorithms with its parameters." },
           { title: "Read the map and the numbers", text: "Feddan per class, accuracy from the held-out points, the confusion matrix, and a CSV / GeoTIFF export." }
         ]
@@ -304,7 +304,7 @@
         crops: "Crop type",
         cropsSub: "seasonal",
         hint: "Both levels train on the professor's dedicated sets (455 training / 340 validation points). Land cover is the reliable level; crop type shows the real measured seasonal accuracy — spectral overlap between crop types is significant, so always read the accuracy panel.",
-        generalHint: "Water · Urban · Bare land · Cropland — the level with the strongest measured accuracy (~85 %).",
+        generalHint: "Water · Urban · Bare land · Cropland — the level with the strongest measured accuracy (86.1% measured).",
         cropsHint: "The 11 crop classes of the sample set, strictly filtered by season."
       },
       season: {
@@ -337,8 +337,8 @@
         geometry: "Geometry types", area: "Total area", fileTooBig: "A file is larger than 25 MB.", zipOnlyOne: "The .zip must contain exactly one shapefile."
       },
       sample: {
-        button: "Use the built-in study area (Borj El Arab)",
-        text: "Borj El Arab: {area} feddan, {vertices} vertices, geodesic area."
+        button: "Use the built-in study area (Borg El Arab)",
+        text: "Borg El Arab: {area} feddan, {vertices} vertices, geodesic area."
       },
       draw: { hint: "Click the map to add corners; click the first corner (or press Esc) to finish.", polygon: "Draw polygon", rectangle: "Draw rectangle", clear: "Cancel", first: "Click the first corner again to close the polygon." },
       circle: { hint: "Centre and radius in kilometres — a circular AOI is built geodesically.", lon: "Centre longitude", lat: "Centre latitude", radius: "Radius (km)", apply: "Build circle" },
@@ -360,7 +360,7 @@
       },
       samples: {
         title: "Training samples",
-        hint: "Built-in: the professor's dedicated sets (455 training / 340 validation points, Borj El Arab area) train every run. Add your own points — at least 20 over 2 classes — to train on them instead.",
+        hint: "Built-in: the professor's dedicated sets (455 training / 340 validation points, Borg El Arab area) train every run. Add your own points — at least 20 over 2 classes — to train on them instead.",
         class: "Class",
         pick: "Pick points", stop: "Stop picking", pickHint: "Click the map to add points of class: {class}",
         upload: "Upload CSV", clear: "Clear",
@@ -409,7 +409,7 @@
         pngNoTiles: "The classified layer has expired — run the classification again, then export.",
         pngFailed: "The image export failed ({err}).",
         tifOk: "GeoTIFF downloaded: {size} at {scale} m/px", tifFailed: "The GeoTIFF download failed ({err}).",
-        printTitle: "Delta Vision — classification report",
+        printTitle: "TerraX — classification report",
         printIntro: "Full-frame classified map, class areas and validation matrix. Sentinel-1 SAR + Sentinel-2 optical fusion feature stack.",        geojsonOk: "GeoJSON downloaded: {n} features, {area} feddan", geojsonEmpty: "Draw or load a study area first.",
         stageFetch: "Fetching Sentinel-2 imagery…", stageTrain: "Training the model…", stageRender: "Rendering the map…",
         fromCache: "shown from cache", rerun: "Re-run fresh",
@@ -542,13 +542,13 @@
         { title: "Create an account or open the demo", text: "Sign-up asks for a name, an e-mail and a password (8+ characters). The demo account needs nothing." },
         { title: "Choose the classification level", text: "Level 1 — land cover (Water, Urban, Bare land, Cropland) is the reliable level. Level 2 — crop type adds the 11 classes of the reference set, seasonally filtered, with its real measured accuracy." },
         { title: "Pick a period", text: "A whole season (Nov–Apr or May–Oct), a 4-month window (Oct–Jan, Feb–May, Jun–Sep) or a custom range. The dominant season is detected for custom ranges and the class list follows it." },
-        { title: "Set the study area", text: "The built-in Borj El Arab boundary, a drawn rectangle or polygon, a circle or box by coordinates, or an uploaded shapefile / GeoJSON." },
+        { title: "Set the study area", text: "The built-in Borg El Arab boundary, a drawn rectangle or polygon, a circle or box by coordinates, or an uploaded shapefile / GeoJSON." },
         { title: "Run and compare", text: "Run one algorithm, then open the accuracy league to train all supervised algorithms on the same split and rank them by measured overall accuracy." },
         { title: "Export", text: "The class table as CSV, the classified raster as GeoTIFF, and the whole report through the print view." }
       ],
       faq: [
-        { q: "Where do the training points come from?", a: "The professor's dedicated sets: 455 training points and 340 strictly disjoint validation points in the Borj El Arab area, built into the engine. Upload your own CSV (20+ points over 2 classes) to train on your data instead." },
-        { q: "Why two classification levels?", a: "The reference set separates Water, Urban, Bare land and Cropland reliably (~85 % measured), but crop types overlap strongly in the Sentinel-2 signal. Level 1 gives you the reliable map; Level 2 gives the seasonal detail with its honest measured accuracy." },
+        { q: "Where do the training points come from?", a: "The professor's dedicated sets: 455 training points and 340 strictly disjoint validation points in the Borg El Arab area, built into the engine. Upload your own CSV (20+ points over 2 classes) to train on your data instead." },
+        { q: "Why two classification levels?", a: "The reference set separates Water, Urban, Bare land and Cropland reliably (86.1% measured), but crop types overlap strongly in the Sentinel-2 signal. Level 1 gives you the reliable map; Level 2 gives the seasonal detail with its honest measured accuracy." },
         { q: "Why are some classes missing in some periods?", a: "Winter and summer crops never share one model: winter windows exclude Maize and Grapes (294 points stay), summer windows exclude Wheat, Sugar Beet and Potato (252 points stay). A badge in the workspace always shows the active and the excluded classes." },
         { q: "How is accuracy measured?", a: "The professor's dedicated split decides the side: 455 training points train, 340 strictly disjoint validation points test, and all pixels of one point stay on the same side. Every accuracy number in the app comes from those withheld validation points only." },
         { q: "Which algorithm should I use?", a: "Random Forest is the safest default. The accuracy league trains all nine supervised algorithms on the same split and ranks them — try it before writing the report." },
@@ -564,7 +564,7 @@
     },
 
     report: {
-      title: "Delta Vision — classification report",
+      title: "TerraX — classification report",
       studyArea: "Study area", period: "Period", algorithm: "Algorithm", level: "Level",
       params: "Parameters", generated: "Generated",
       disclaimer: "Areas are geodesic (WGS84). Accuracy is measured on the 340 withheld validation points. Indicative yield and water figures are planning values, not measurements."
@@ -572,14 +572,14 @@
 
     tx: {
       tagline: "Smarter Earth. Smarter Agriculture.",
-      project: "Delta Vision — graduation project",
+      project: "TerraX — graduation project",
       homeHonestTitle: "Built on real field points",
       homeHonestText: "455 training points, 340 strictly withheld validation points (20 coordinate overlaps removed). Land-cover overall accuracy 86.1% (Kappa 0.721). Crop-type accuracy is lower — and we publish it as measured, never inflated.",
       homeLevelsTitle: "Two levels, two seasons",
       homeLevelsText: "Level 1 — land cover (4 classes). Level 2 — crop type: winter keeps 9 classes (370 training / 279 validation points); summer keeps 8 classes (315 / 247). Winter and summer crops never share one model.",
-      homeAreaNote: "Built-in study area: Borj El Arab — 141,840.48 feddans.",
+      homeAreaNote: "Built-in study area: Borg El Arab — 141,840.48 feddans.",
       aboutCrumb: "Home / About",
-      aboutTitle: "A clearer view of every feddan in the Delta",
+      aboutTitle: "A clearer view of every feddan in Borg El Arab",
       aboutQuote: "We measure honestly: every accuracy figure on this platform comes from points the model never trained on.",
       aboutV1T: "Honest accuracy", aboutV1: "Validation points are strictly withheld; low crop-type numbers are published, not hidden.",
       aboutV2T: "Arabic first", aboutV2: "A full Arabic RTL interface with feddan-first reporting, mirrored in English LTR.",
@@ -613,20 +613,825 @@
       authOr: "or", authTerms: "I agree to the project terms and privacy note.",
       authRole: "Role", authLang: "Language"
     },
+    tx2: {
+      heroTitleA: "Crop maps of Borg El Arab, measured in",
+      heroTitleFeddan: "feddan.",
+      heroCta: "Start classifying",
+      heroHow: "How it works",
+      heroStatAlgo: "algorithms",
+      heroStatRes: "Sentinel resolution",
+      heroStatClasses: "land-cover + crop classes",
+      classCitrus: "Citrus",
+      classSugarBeet: "Sugar beet",
+      classWheat: "Wheat",
+      step1Title: "Draw or upload an area",
+      step1Text: "Shapefile, GeoJSON, a drawn polygon, or the built-in Borg El Arab boundary.",
+      step2Title: "Choose level & season",
+      step2Text: "Land cover all year, or seasonal crop type for winter and summer windows.",
+      step3Title: "Pick an algorithm",
+      step3Text: "Random Forest, SVM, Gradient Boosting and eight more — or compare them all.",
+      step4Title: "Read the map & numbers",
+      step4Text: "Every class in feddan, with measured accuracy and a printable report.",
+      fieldPoint1: "455 training · 340 validation points",
+      fieldPoint2: "Strictly disjoint — 20 overlaps removed",
+      fieldPoint3: "Area reported in feddan, hectares and km²",
+      oaLabel: "Overall accuracy",
+      outputsSub: "One run gives you the map, the feddan table, the measured accuracy and the decision numbers behind it.",
+      outputMap: "Classification map",
+      outputFeddan: "Feddan report",
+      outputAccuracy: "Accuracy report",
+      outputDss: "Decision support",
+      outputExports: "Exports",
+      classVegetables: "Vegetables",
+      outputMapKicker: "Output 01",
+      outputMapText: "Every pixel coloured by class over the satellite basemap, with a legend you can click to isolate one class and an A/B slider to compare two runs.",
+      outputMapPoint1: "True-colour, NDVI and NDWI scene views",
+      outputMapPoint2: "GeoTIFF at 10 m for GIS work",
+      openWorkspace: "Open the workspace",
+      levelAllYear: "All year",
+      levelLandCover: "Land cover",
+      classAgriculture: "Agriculture",
+      classUrban: "Urban",
+      classWater: "Water",
+      classBareLand: "Bare land",
+      levelWinterWindow: "Nov – Apr",
+      levelWinter: "Winter crops",
+      classPotato: "Potato",
+      levelSummerWindow: "May – Oct",
+      levelSummer: "Summer crops",
+      classMaize: "Maize",
+      classMedicinal: "Medicinal plants",
+      perRun: "Per run",
+      perRunSub: "Measured on your area",
+      bandTraining: "training points",
+      bandValidation: "validation points",
+      bandAlgorithms: "algorithms to compare",
+      bandFeddan: "feddan per km²",
+      feddanMapped: "feddan mapped in Borg El Arab",
+      resultsWinterCrops: "Winter crops",
+      locatedToast: "located",
+      locatedToastSub: "Map zoomed to Borg El Arab, Alexandria",
+      legendTitle: "LEGEND",
+      insightText: "Citrus (13.8%) and sugar beet (9.5%) lead the winter crops. Crop-type accuracy is low — check the land-cover level before deciding.",
+      low: "⚠ Low",
+      scenes: "scenes",
+      trainValidate: "train / validation points",
+      helpTitleA: "How can we",
+      helpTitleB: "help?",
+      popularUpload: "Upload a shapefile",
+      popularAccuracy: "Why is crop accuracy low?",
+      popularExport: "Export GeoTIFF",
+      popularFeddan: "Feddan vs km²",
+      topicStart: "Getting started",
+      topicStartText: "Create an account or open the demo and run your first classification in under ten minutes.",
+      articles: "articles",
+      topicAreas: "Study areas & uploads",
+      topicAreasText: "Shapefiles, GeoJSON, drawing tools and the built-in Borg El Arab boundary.",
+      topicLevels: "Levels & seasons",
+      topicLevelsText: "Land cover vs crop type, winter vs summer windows, and custom date ranges.",
+      topicAlgorithms: "Algorithms",
+      topicAlgorithmsText: "What each of the eleven algorithms does, its parameters, and when to use it.",
+      topicAccuracy: "Accuracy & reports",
+      topicAccuracyText: "Overall accuracy, Kappa, F1 and the confusion matrix — explained simply.",
+      topicAccount: "Account & data",
+      topicAccountText: "Run history, exports, language, units and what we store on the server.",
+      talkEmail: "E-mail us",
+      talkEmailText: "Questions about the method, data or your account.",
+      talkBug: "Report a bug",
+      talkBugText: "Something looks wrong on the map or in a report.",
+      openReport: "Open a report →",
+      talkTour: "Watch the tour",
+      talkTourText: "A 3-minute walkthrough of the workspace.",
+      playVideo: "Play video →",
+      roleStudent: "Student",
+      roleResearcher: "Researcher",
+      roleGis: "GIS Analyst",
+      roleAgri: "Agricultural Engineer",
+      roleOther: "Other",
+      unitFeddan: "Feddan",
+      unitHa: "Hectare (ha)",
+      themeSystem: "Match my system",
+      themeLight: "Light",
+      themeDark: "Dark",
+      levelCropType: "Crop type",
+      seasonWinter: "Winter",
+      seasonSummer: "Summer",
+      seasonFullYear: "Full year",
+      basemapSatellite: "Satellite",
+      basemapHybrid: "Hybrid",
+      basemapStreets: "Streets",
+      basemapDark: "Dark",
+      basemapNone: "None",
+      unsaved: "2 changes not saved yet — crop type level, 60% cloud cover.",
+      footerLeague: "Accuracy league",
+      footerHistory: "Run history",
+      footerTeam: "Team",
+      footerMethod: "Method",
+      footerCredits: "Credits",
+      footerGuide: "Guide",
+      footerFaq: "FAQ",
+      footerContact: "Contact",
+      brand: {
+        name: "TerraX",
+        tagline: "AI-Powered Land & Crop Intelligence",
+        slogan: "Smarter Earth. Smarter Agriculture.",
+        pillars: [
+          "Crop Classification",
+          "Land Cover Mapping",
+          "Precision Agriculture",
+          "Environmental Monitoring"
+        ],
+        demoUser: "Demo user",
+        demoInitials: "DU — demo account",
+        langToggle: "Arabic"
+      },
+      nav: {
+        home: "Home",
+        workspace: "Workspace",
+        about: "About",
+        help: "Help",
+        settings: "Settings",
+        getStarted: "Get started",
+        signIn: "Log in",
+        account: "Account"
+      },
+      footer: {
+        about: "TerraX — AI-Powered Land & Crop Intelligence. Two-level land-cover and crop maps of Borg El Arab and Egyptian agricultural lands, trained on 455 field points and validated on 340 withheld points, reported in feddan.",
+        slogan: "Smarter Earth. Smarter Agriculture.",
+        productTitle: "Product",
+        product: [
+          "Workspace",
+          "Accuracy league",
+          "Run history",
+          "Settings"
+        ],
+        projectTitle: "Project",
+        project: [
+          "About",
+          "Team",
+          "Method",
+          "Credits"
+        ],
+        helpTitle: "Help",
+        help: [
+          "Guide",
+          "FAQ",
+          "Contact",
+          "Arabic"
+        ],
+        rights: "© TerraX — graduation project, 2025–2026.",
+        imagery: "Imagery: Copernicus Sentinel-1 and Sentinel-2 (ESA), processed on Google Earth Engine."
+      },
+      home: {
+        badge: "SENTINEL-1 + SENTINEL-2 · GOOGLE EARTH ENGINE · BORG EL ARAB",
+        title: "Crop maps of Borg El Arab, measured in feddan.",
+        subtitle: "TerraX classifies Sentinel-1 and Sentinel-2 imagery at two levels — a reliable land-cover map and a seasonally filtered crop-type map — trained on the professor's 455 field points and measured on 340 strictly withheld validation points. Draw or upload a study area, pick a season and an algorithm, and read the result on the map and in the table.",
+        ctaPrimary: "Create an account",
+        ctaSecondary: "Open the demo",
+        stats: [
+          {
+            value: "11",
+            label: "algorithms"
+          },
+          {
+            value: "10 m",
+            label: "pixels"
+          },
+          {
+            value: "4 + 11",
+            label: "classes, two levels"
+          }
+        ],
+        floatLabel: "BORG EL ARAB STUDY AREA",
+        floatValue: "141,840.48 feddan",
+        floatMeta: "595.73 km² · geodesic area (WGS84)",
+        floatCta: "Open in workspace",
+        stepsEyebrow: "HOW IT WORKS",
+        stepsTitle: "From orbit to feddan in four steps",
+        stepsSub: "The same pipeline as the graduation-project engine: Sentinel-1 + Sentinel-2 fusion, monthly composites, and the professor's dedicated train/validation split.",
+        steps: [
+          {
+            title: "Draw or upload an area",
+            text: "Upload a shapefile, GeoJSON, KML or CSV, draw on the map, or start from the built-in Borg El Arab boundary."
+          },
+          {
+            title: "Choose level & season",
+            text: "Land cover for a reliable map, or crop type for seasonal detail — winter, summer, full year or a custom range."
+          },
+          {
+            title: "Pick an algorithm",
+            text: "One of 11 methods, or compare them all on the same points in the accuracy league."
+          },
+          {
+            title: "Read the map & numbers",
+            text: "Feddan per class, measured accuracy, the confusion matrix, and CSV / GeoTIFF / print exports."
+          }
+        ],
+        honestyEyebrow: "ACCURACY, MEASURED",
+        honestyTitle: "Built on real field points, not guesses",
+        honestyText: "Every supervised model trains on the professor's dedicated field sets and is measured on points it never saw. The strong number and the weak number are both published, exactly as measured.",
+        honestyPoints: [
+          "455 training points · 340 strictly withheld validation points",
+          "20 coordinate overlaps removed from the validation side",
+          "Land cover 86.1% overall accuracy · Kappa 0.721",
+          "Winter crop type 41.9% — published as measured, never inflated"
+        ],
+        honestyCta: "Explore the workspace",
+        honestyCardLabel: "LAND COVER",
+        honestyCardValue: "86.1%",
+        honestyCardMeta: "Overall accuracy · Kappa 0.721 · 340 withheld points",
+        outputsEyebrow: "WHAT EVERY RUN DELIVERS",
+        outputsTitle: "Four outputs for every study area",
+        outputsTabs: [
+          "Classification map",
+          "Feddan report",
+          "Accuracy report",
+          "Decision support",
+          "Exports"
+        ],
+        outputs: [
+          {
+            kicker: "OUTPUT 1",
+            title: "Classification map",
+            text: "Every pixel coloured by class over the satellite image, with a clickable legend, opacity control and an A/B slider that wipes between image and classification.",
+            points: [
+              "Satellite, NDVI and classification views",
+              "Click a parcel to inspect it",
+              "Legend shares update with the run"
+            ],
+            cta: "Open the workspace"
+          },
+          {
+            kicker: "OUTPUT 2",
+            title: "Feddan report",
+            text: "Area of every class in feddan, hectares, km² and percent — for the whole study area and per parcel. One feddan is 4,200 m²; 1 km² is 238.1 feddan.",
+            points: [
+              "Feddan-first, geodesic on WGS84",
+              "Per-parcel areas for uploaded boundaries",
+              "Crop distribution chart beside the map"
+            ],
+            cta: "See a sample report"
+          },
+          {
+            kicker: "OUTPUT 3",
+            title: "Accuracy report",
+            text: "Overall accuracy, Kappa and per-class producer's, user's and F1 scores from the withheld validation points, plus the full confusion matrix.",
+            points: [
+              "Measured on 340 withheld points",
+              "Low crop-type scores are flagged, not hidden",
+              "Confusion matrix shows what mixes with what"
+            ],
+            cta: "How accuracy is measured"
+          },
+          {
+            kicker: "OUTPUT 4",
+            title: "Decision support",
+            text: "For crop classes, indicative yield and water figures per feddan to support planning — clearly labelled as estimates, never as measurements.",
+            points: [
+              "Indicative yield per feddan",
+              "Indicative water need per feddan",
+              "Always labelled indicative"
+            ],
+            cta: "Read the transparency note"
+          },
+          {
+            kicker: "AND EXPORTS",
+            title: "Exports",
+            text: "Take the result with you: the class table as CSV, the classified raster as GeoTIFF, and a printable report with the map, areas and validation matrix.",
+            points: [
+              "CSV class and parcel tables",
+              "GeoTIFF classified raster",
+              "Printable PDF-style report"
+            ],
+            cta: "Start a run"
+          }
+        ],
+        levelsEyebrow: "TWO LEVELS · TWO SEASONS",
+        levelsTitle: "One reliable land-cover map. Seasonal crop detail on top.",
+        levelsText: "Level 1 separates Water, Urban, Bare Land and Cropland reliably. Level 2 splits the cropland by season — and its lower measured accuracy is shown, not hidden.",
+        levelCards: [
+          {
+            tag: "LEVEL 1",
+            title: "Land cover",
+            classes: [
+              "Water",
+              "Urban",
+              "Bare Land",
+              "Cropland"
+            ],
+            value: "86.1%",
+            valueLabel: "overall accuracy",
+            meta: "Kappa 0.721 · 4 classes · all year"
+          },
+          {
+            tag: "LEVEL 2 · WINTER",
+            title: "Winter crops",
+            classes: [
+              "Wheat",
+              "Potato",
+              "Sugar Beet",
+              "Vegetables",
+              "Medicinal Plants",
+              "Citrus",
+              "Bare Land",
+              "Urban",
+              "Water"
+            ],
+            value: "41.9%",
+            valueLabel: "overall accuracy — low, as measured",
+            meta: "9 classes · Nov–Apr · 370 training / 279 validation points"
+          },
+          {
+            tag: "LEVEL 2 · SUMMER",
+            title: "Summer crops",
+            classes: [
+              "Maize",
+              "Vegetables",
+              "Medicinal Plants",
+              "Citrus",
+              "Grapes",
+              "Bare Land",
+              "Urban",
+              "Water"
+            ],
+            value: "Per run",
+            valueLabel: "measured on every run",
+            meta: "8 classes · May–Oct · 315 training / 247 validation points"
+          }
+        ],
+        band: [
+          {
+            value: "455",
+            label: "training points"
+          },
+          {
+            value: "340",
+            label: "validation points, withheld"
+          },
+          {
+            value: "11+",
+            label: "algorithms to compare"
+          },
+          {
+            value: "238.1",
+            label: "feddan per km²"
+          }
+        ],
+        ctaTitle: "Classify your own area",
+        ctaText: "Create a free demo account — every algorithm runs for real on Earth Engine."
+      },
+      workspace: {
+        searchPh: "Search a place or coordinates…",
+        step1: "STEP 1 OF 3 · STUDY AREA",
+        step2: "STEP 2 OF 3 · SETTINGS",
+        step3: "STEP 3 OF 3 · RESULTS",
+        newAnalysis: "New analysis",
+        earthEngine: "Earth Engine",
+        earthEngineLive: "Earth Engine live",
+        previewMode: "Preview mode",
+        uploadTitle: "Upload your study area",
+        dragNote: "Drag a file here — the map zooms to it automatically",
+        browse: "Browse files",
+        formats: "Accepted: .rar · .zip · .shp · .geojson · .kml · .csv · .xlsx",
+        shapefileNote: "Shapefiles: include .shp, .dbf, .prj (and .shx). Up to 50 MB.",
+        or: "or",
+        drawOnMap: "Draw on map",
+        borgElArab: "Borg El Arab",
+        coordinates: "Coordinates",
+        thenChoose: "THEN CHOOSE",
+        unlocks: "Unlocks after upload",
+        levelRow: "Level · land cover or crop type",
+        seasonRow: "Season & dates",
+        algorithmRow: "Algorithm",
+        noAreaTitle: "No study area yet",
+        noAreaText: "Upload a file and the map will find it for you",
+        locatedTemplate: "{file} located",
+        locatedSubTemplate: "Map zoomed to {place}",
+        fileMetaTemplate: "{parts} — {size}",
+        located: "Located",
+        governorate: "Governorate",
+        area: "Area",
+        also: "Also",
+        qesmBorg: "Qesm Borg El Arab",
+        alexandria: "Alexandria",
+        areaFeddan: "141,840.48 fd",
+        areaKm2: "595.73 km²",
+        levelTitle: "CLASSIFICATION LEVEL",
+        landCover: "Land cover",
+        landCoverSub: "4 classes · ~86%",
+        cropType: "Crop type",
+        cropTypeSub: "Seasonal · 9 classes",
+        cropTypeSubSummer: "Seasonal · 8 classes",
+        season: "SEASON",
+        dateRange: "{from} → {to}",
+        winter: "Winter",
+        summer: "Summer",
+        fullYear: "Full year",
+        custom: "Custom",
+        algorithm: "ALGORITHM",
+        compareAll: "Compare all",
+        algoMeta: "{trees} trees",
+        s2Scenes: "Sentinel-2 scenes",
+        s1Scenes: "Sentinel-1 scenes",
+        runTime: "Run time",
+        runTimeApprox: "≈ {seconds} s",
+        trainsNote: "Trains on 455 field points · validated on 340",
+        run: "Run classification",
+        running: "Running…",
+        resultsTitle: "{area} · {season} crops",
+        runMeta: "Run #{n} · {algo} · {level} · {from} → {to}",
+        resultsFile: "Results · {file}",
+        resultsArea: "{area} · {km2} km²",
+        newAnalysisBtn: "+ New analysis",
+        tabs: {
+          classification: "Classification",
+          satellite: "Satellite",
+          ndvi: "NDVI",
+          ab: "A/B"
+        },
+        levelToggleLand: "Land cover",
+        levelToggleCrop: "Crop type · {n} · {season}",
+        legendTitle: "LEGEND · {n} CLASSES",
+        opacity: "Overlay opacity",
+        insight: "{first} ({firstPct}%) and {second} ({secondPct}%) lead the {season} crops. Crop-type accuracy is low — check the land-cover level before deciding.",
+        insightGood: "{first} ({firstPct}%) leads this area, followed by {second} ({secondPct}%). Measured accuracy supports reading this map at face value.",
+        totalArea: "Total area",
+        feddanUnit: "feddan",
+        overallAccuracy: "Overall accuracy",
+        kappa: "Kappa",
+        low: "Low",
+        pointsShort: "{n} pts",
+        cropDistribution: "Crop distribution",
+        unitFeddan: "feddan",
+        unitHa: "ha",
+        unitKm2: "km²",
+        measuredAccuracy: "Measured accuracy",
+        cropTypeLabel: "crop type",
+        landCoverLevel: "Land-cover level",
+        confusionMatrix: "Confusion matrix",
+        confusionSize: "{n} × {n}",
+        fullReport: "Full report · yield & water",
+        seasonWindow: "Season window",
+        scenesLine: "{s2} S2 · {s1} S1 scenes",
+        ndviPeak: "{month} · NDVI peak",
+        csv: "CSV",
+        geotiff: "GeoTIFF",
+        printReport: "Print report",
+        parcel: {
+          ndviPeak: "NDVI peak · {month}",
+          area: "Parcel area",
+          classF1: "Class F1",
+          season: "Season",
+          ndviThisSeason: "NDVI this season",
+          coords: "{lat}° N · {lon}° E"
+        },
+        imageryCredit: "Imagery © Esri, Maxar, Earthstar Geographics"
+      },
+      settings: {
+        title: "Settings",
+        subtitle: "How you appear on exported reports, and what the workspace fills in for you before each run.",
+        railNote: "Settings apply to every new analysis. Runs already saved keep the values they were made with.",
+        rail: {
+          profile: "Profile",
+          preferences: "Preferences",
+          defaults: "Analysis defaults",
+          map: "Map",
+          notifications: "Notifications",
+          data: "Your data"
+        },
+        profile: {
+          title: "Profile",
+          help: "Your name and institution are printed on the PDF reports you export from a run.",
+          changePhoto: "Change photo",
+          fullName: "Full name",
+          role: "Role",
+          roles: [
+            "Student",
+            "Researcher",
+            "Agronomist",
+            "Planner",
+            "Other"
+          ],
+          institution: "Institution",
+          demoInstitution: "Faculty of Agriculture, Alexandria University",
+          email: "E-mail",
+          demoEmail: "Demo e-mail: demo@terrax.app",
+          change: "Change"
+        },
+        preferences: {
+          title: "Preferences",
+          help: "Arabic mirrors the whole interface right-to-left, maps and charts included.",
+          language: "Language",
+          english: "English",
+          arabic: "Arabic",
+          areaUnit: "Area unit",
+          units: [
+            "Feddan",
+            "Hectare",
+            "Square kilometre"
+          ],
+          feddanNote: "1 feddan = 4,200 m² = 0.42 ha · 1 km² = 238.1 feddan",
+          theme: "Theme",
+          themes: [
+            "Match my system",
+            "Light",
+            "Dark"
+          ],
+          themeNote: "The workspace map is always dark."
+        },
+        defaults: {
+          title: "Analysis defaults",
+          help: "What a new analysis starts with. You can still change everything per run.",
+          level: "Classification level",
+          levels: [
+            "Land cover — 4 classes",
+            "Crop type — seasonal"
+          ],
+          season: "Season",
+          seasons: [
+            "Winter (Nov–Apr)",
+            "Summer (May–Oct)",
+            "Full year",
+            "Custom range"
+          ],
+          algorithm: "Default algorithm",
+          trees: "Random Forest trees",
+          cloud: "Maximum cloud cover (%)",
+          cloudNote: "Scenes cloudier than this are left out of the composite."
+        },
+        map: {
+          title: "Map",
+          help: "How the workspace map opens before you touch it.",
+          basemap: "Default basemap",
+          basemaps: [
+            "Satellite",
+            "Streets",
+            "Hybrid",
+            "Dark"
+          ],
+          opacity: "Default overlay opacity",
+          opacityNote: "How strongly the classification covers the satellite image.",
+          showPoints: "Show reference points",
+          showPointsHelp: "The 455 training and 340 validation points, coloured by class."
+        },
+        notifications: {
+          title: "Notifications",
+          help: "Sent to {email}. Nothing else, and never marketing.",
+          runFinished: "A run has finished",
+          runFinishedHelp: "Classification or accuracy league runs can take a few minutes.",
+          lowAccuracy: "Low accuracy",
+          lowAccuracyHelp: "When a run scores below 60% overall accuracy.",
+          news: "New seasons and algorithms",
+          newsHelp: "A short note when something is added to the workspace."
+        },
+        data: {
+          title: "Your data",
+          help: "Runs are kept on the server while you are signed in.",
+          exportTitle: "Export everything",
+          exportHelp: "All {n} saved runs as GeoTIFF, CSV and a PDF summary.",
+          export: "Export",
+          deleteTitle: "Delete run history",
+          deleteHelp: "Removes the {n} saved runs and their maps. This can't be undone.",
+          deleteHistory: "Delete history",
+          logoutTitle: "Log out",
+          logoutHelp: "Signed in on this device since {date}.",
+          logout: "Log out"
+        },
+        unsavedOne: "{n} change not saved yet — {summary}.",
+        unsavedMany: "{n} changes not saved yet — {summary}.",
+        unsavedNone: "All changes saved.",
+        cancel: "Cancel",
+        saveChanges: "Save changes",
+        saved: "Settings saved."
+      },
+      help: {
+        eyebrow: "HELP CENTER",
+        title: "How can we help?",
+        subtitle: "Guides, answers and the method behind every number — in English and Arabic.",
+        searchPh: "Search the guide — e.g. “upload shapefile”, “kappa”, “winter classes”",
+        search: "Search",
+        popular: "Popular:",
+        chips: [
+          "Upload a shapefile",
+          "Why is crop accuracy low?",
+          "Export GeoTIFF",
+          "Feddan vs km²"
+        ],
+        topicsEyebrow: "BROWSE BY TOPIC",
+        topicsTitle: "Start where you are",
+        allArticles: "All 48 articles",
+        topics: [
+          {
+            title: "Getting started",
+            text: "Create an account or open the demo and run your first classification in under ten minutes.",
+            articles: "6 articles"
+          },
+          {
+            title: "Study areas & uploads",
+            text: "Shapefiles, GeoJSON, drawing tools and the built-in Borg El Arab boundary.",
+            articles: "9 articles"
+          },
+          {
+            title: "Levels & seasons",
+            text: "Land cover vs crop type, winter vs summer windows, and custom date ranges.",
+            articles: "7 articles"
+          },
+          {
+            title: "Algorithms",
+            text: "What each of the eleven algorithms does, its parameters, and when to use it.",
+            articles: "11 articles"
+          },
+          {
+            title: "Accuracy & reports",
+            text: "Overall accuracy, Kappa, PA/UA/F1 and the confusion matrix — explained simply.",
+            articles: "8 articles"
+          },
+          {
+            title: "Account & data",
+            text: "Run history, exports, language, units and what we store on the server.",
+            articles: "7 articles"
+          }
+        ],
+        stepsEyebrow: "STEP BY STEP",
+        stepsTitle: "The short path to a defensible table",
+        steps: [
+          {
+            title: "Create an account or open the demo",
+            text: "Name, e-mail and an 8+ character password. The demo needs nothing."
+          },
+          {
+            title: "Choose the classification level",
+            text: "Land cover is the reliable level; crop type adds seasonal detail."
+          },
+          {
+            title: "Pick a period",
+            text: "A whole season, a 4-month window or a custom range."
+          },
+          {
+            title: "Set the study area",
+            text: "Built-in Borg El Arab, a drawn shape, or an uploaded shapefile."
+          },
+          {
+            title: "Run and compare",
+            text: "Run one algorithm, then open the accuracy league."
+          },
+          {
+            title: "Export",
+            text: "CSV table, GeoTIFF raster and a printable report."
+          }
+        ],
+        faqEyebrow: "FREQUENTLY ASKED",
+        faqTitle: "Questions, answered",
+        faq: [
+          {
+            q: "Where do the training points come from?",
+            a: "Every supervised model trains on the professor's dedicated field sets for the Borg El Arab area: 455 training points and 340 strictly separate validation points, with 20 coordinate overlaps removed from the validation side so no point is ever on both sides. You can replace them with your own CSV — at least 20 points over 2 classes."
+          },
+          {
+            q: "Why are there two classification levels?",
+            a: "Level 1 (land cover: Water, Urban, Bare Land, Cropland) is measured at 86.1% overall accuracy with Kappa 0.721 — reliable enough to decide on. Level 2 (crop type) is harder: winter crops measure 41.9% because crop types overlap strongly in the Sentinel-1 + Sentinel-2 signal. Two levels let you read the reliable map first, then the seasonal detail with its honest score attached."
+          },
+          {
+            q: "Why are some classes missing in some periods?",
+            a: "Winter and summer crops never share one model. Winter windows (Nov–Apr) keep 9 classes and exclude Maize and Grapes; summer windows (May–Oct) keep 8 classes and exclude Wheat, Sugar Beet and Potato. A class that is not in the ground that season cannot be in the model — the workspace always shows which classes are competing."
+          },
+          {
+            q: "How is accuracy measured?",
+            a: "Only on the 340 withheld validation points the model never trained on, grouped by point so all pixels of one point stay on the same side. Overall accuracy is the share of validation pixels classified correctly; Kappa corrects that for chance agreement; PA (producer's accuracy / recall) and UA (user's accuracy / precision) score each class from the ground's and the map's point of view, F1 balances the two, and the confusion matrix shows exactly which classes get mixed up."
+          },
+          {
+            q: "Which algorithm should I use?",
+            a: "Start with Random Forest (300 trees) — the safest default on this sample set. There are 11 methods in all: 9 supervised (Random Forest, SVM, CART, Gradient Tree Boosting, Naive Bayes, MLP, k-NN and two minimum-distance classifiers), K-Means clustering with no labels, and the instant scan with no training. Use Compare all / the accuracy league to train the supervised methods on the same split and rank them by measured overall accuracy before you write the report."
+          },
+          {
+            q: "Are the yield and water numbers measurements?",
+            a: "No. They are indicative Egyptian planning figures per feddan, multiplied by the classified area of each crop — useful for first estimates and comparisons, and labelled indicative everywhere they appear. Treat them as planning numbers, not as measured yield or metered water."
+          }
+        ],
+        faqChips: [
+          "455 training",
+          "340 validation",
+          "20 overlaps removed"
+        ],
+        transparencyEyebrow: "TRANSPARENCY",
+        transparencyTitle: "What is real, and what is not",
+        transparency: [
+          {
+            tag: "LIVE CLASSIFICATION",
+            title: "Real runs on Earth Engine",
+            text: "With the Earth Engine key configured, every run is a real classification: real composites, real training, real measured accuracy."
+          },
+          {
+            tag: "PREVIEW MODE",
+            title: "Illustrative patterns",
+            text: "Without the key, the map shows an illustrative pattern so the interface stays explorable; nothing is classified for real."
+          },
+          {
+            tag: "INDICATIVE FIGURES",
+            title: "Yield & water are estimates",
+            text: "Decision-support yield and water figures are planning estimates per feddan — always labelled indicative, never measurements."
+          }
+        ],
+        talkEyebrow: "STILL STUCK?",
+        talkTitle: "Talk to the team",
+        talkText: "We usually reply within a day — in Arabic or English.",
+        contact: [
+          {
+            title: "E-mail us",
+            text: "Questions about a run, a number or your account.",
+            action: "Team e-mail: team@terrax.app"
+          },
+          {
+            title: "Report a bug",
+            text: "Something looks wrong on the map or in a report.",
+            action: "Open a report"
+          },
+          {
+            title: "Watch the tour",
+            text: "A 2-minute walkthrough of the workspace.",
+            action: "Play video"
+          }
+        ]
+      },
+      about: {
+        eyebrow: "ABOUT TERRAX",
+        title: "A clearer view of every feddan in Borg El Arab",
+        subtitle: "TerraX — AI-Powered Land & Crop Intelligence. Smarter Earth. Smarter Agriculture. A graduation project that turns open satellite imagery into land-cover and crop maps of Borg El Arab and Egyptian agricultural lands, measured in feddan and scored honestly.",
+        identityTitle: "What TerraX is",
+        identityText: "An Arabic-first platform for two-level classification: a reliable 4-class land-cover map (86.1% measured) and a seasonal crop-type map (9 winter classes at 41.9% measured, 8 summer classes scored per run). Every number comes from points the model never trained on.",
+        quote: "We measure honestly: every accuracy figure on this platform comes from points the model never trained on.",
+        values: [
+          {
+            title: "Honest accuracy",
+            text: "Validation points are strictly withheld; low crop-type numbers are published, not hidden."
+          },
+          {
+            title: "Arabic first",
+            text: "A full Arabic RTL interface with feddan-first reporting, mirrored in English LTR."
+          },
+          {
+            title: "Open data",
+            text: "Built on open Sentinel-1 and Sentinel-2 imagery processed in Google Earth Engine."
+          }
+        ],
+        methodTitle: "Method — the fusion pipeline",
+        methodText: "Sentinel-2 optical and Sentinel-1 radar are fused into one feature stack per pixel, so clouds and crop structure both leave a trace the classifier can learn from.",
+        methodSteps: [
+          "Sentinel-2 L2A + Sentinel-1 SAR",
+          "Cloud mask (60% max)",
+          "Monthly median composites",
+          "Feature stack — 72 bands",
+          "Train on 455 points",
+          "Validate on 340 withheld points",
+          "Feddan-first report"
+        ],
+        numbersTitle: "The project in numbers",
+        numbers: [
+          {
+            value: "141,840.48 feddan",
+            label: "Borg El Arab study area (595.73 km²)"
+          },
+          {
+            value: "86.1%",
+            label: "land-cover overall accuracy · Kappa 0.721"
+          },
+          {
+            value: "41.9%",
+            label: "winter crop-type overall accuracy, as measured"
+          },
+          {
+            value: "455 / 340",
+            label: "training / withheld validation points (20 overlaps removed)"
+          }
+        ],
+        teamTitle: "Team",
+        teamText: "A graduation-project team — names and roles are added here by the team.",
+        supervisor: "Supervisor — to be added by the team."
+      },
+      auth: {
+        welcomeBack: "WELCOME BACK",
+        welcomeTitle: "Welcome back to TerraX",
+        welcomeText: "Log in to open the workspace, your run history and your saved study areas.",
+        getStarted: "GET STARTED",
+        startedTitle: "Create your TerraX account",
+        startedText: "One minute, and the workspace is yours — Smarter Earth. Smarter Agriculture.",
+        demoNote: "Or open the demo account — nothing you run is stored."
+      }
+    },
     footer: {
-      links: "Delta Vision", credits: "Credits",
-      about: "Delta Vision turns Sentinel-2 imagery into two-level land-cover and crop maps of the Nile Delta, trained on the professor's 455-point field set and validated on 340 disjoint points, reported in feddan.",
+      links: "TerraX", credits: "Credits",
+      about: "TerraX turns Sentinel-1 and Sentinel-2 imagery into two-level land-cover and crop maps of Borg El Arab and Egyptian agricultural lands, trained on the professor's 455-point field set and validated on 340 disjoint points, reported in feddan.",
       data: "Imagery: Copernicus Sentinel-2 (ESA) processed on Google Earth Engine.",
       software: "Built as an Arabic-first single-page app with a serverless Earth Engine backend.",
       build: "Class scheme, reference statistics and this site all come from the same data file.",
-      rights: "© Delta Vision — graduation project."
+      rights: "© TerraX — graduation project."
     }
   };
 
   var ar = {
     meta: {
-      title: "TerraX — خرائط غطاء الأرض والمحاصيل لدلتا النيل",
-      description: "تصنيف Sentinel-2 على مستويين لدلتا النيل: 4 فئات لغطاء الأرض و11 فئة محاصيل بترشيح موسمي، و10 خوارزميات، والمساحات بالفدان."
+      title: "TerraX — خرائط غطاء الأرض والمحاصيل لبرج العرب",
+      description: "تصنيف Sentinel-1 وSentinel-2 على مستويين لبرج العرب والأراضي الزراعية المصرية: 4 فئات لغطاء الأرض و11 فئة محاصيل بترشيح موسمي، و11 خوارزمية، والمساحات بالفدان."
     },
     brand: { name: "TerraX", tagline: "ذكاء اصطناعي لخرائط الأرض والمحاصيل" },
     nav: {
@@ -642,12 +1447,12 @@
       toasts: { signedUp: "تم إنشاء الحساب. أهلًا بك يا {name}!", welcomed: "أهلًا بعودتك يا {name}.", loggedOut: "تم تسجيل خروجك." }
     },
     home: {
-      badge: "جديد — Sentinel-2 · Google Earth Engine · دلتا النيل",
-      title: "خرائط محاصيل دلتا النيل، مقاسة بالفدان.",
-      subtitle: "يصنّف دلتا فيجن صور Sentinel-2 على مستويين يُدرَّبان على أطقم البروفيسور المخصصة — 455 نقطة تدريب و340 نقطة تحقق منفصلة تمامًا: مستوى غطاء أرضي موثوق (مياه، عمران، أرض بور، أراضٍ زراعية)، ومستوى محاصيل مُرشَّح موسميًا تُعرض دقته الحقيقية المقاسة على طقم التحقق المحجوز — بلا أي تضخيم. ارسم منطقة دراسة أو ارفع بياناتك، واختر الفترة والخوارزمية، واقرأ النتيجة على الخريطة وفي الجدول.",
+      badge: "جديد — Sentinel-1 وSentinel-2 · Google Earth Engine · برج العرب",
+      title: "خرائط محاصيل برج العرب، مقاسة بالفدان.",
+      subtitle: "يصنّف TerraX صور Sentinel-2 على مستويين يُدرَّبان على أطقم البروفيسور المخصصة — 455 نقطة تدريب و340 نقطة تحقق منفصلة تمامًا: مستوى غطاء أرضي موثوق (مياه، عمران، أرض بور، أراضٍ زراعية)، ومستوى محاصيل مُرشَّح موسميًا تُعرض دقته الحقيقية المقاسة على طقم التحقق المحجوز — بلا أي تضخيم. ارسم منطقة دراسة أو ارفع بياناتك، واختر الفترة والخوارزمية، واقرأ النتيجة على الخريطة وفي الجدول.",
       ctaPrimary: "ابدأ التصنيف", ctaSecondary: "كيف يعمل؟",
       chipAlgo: "١١ خوارزمية", chipRes: "دقة 10 م", chipShp: "رفع SHP و CSV", chipLevels: "مستويان للتصنيف",
-      heroAlt: "حقول وقرية في دلتا النيل من الجو",
+      heroAlt: "حقول وأراضٍ زراعية في برج العرب من الجو",
       floatLabel: "فدان داخل منطقة الدراسة المدمجة برج العرب",
       stats: [
         { value: "4 + 11", label: "فئة على مستويين", text: "المستوى الأول — غطاء الأرض: مياه، عمران، أرض بور، أراضٍ زراعية. المستوى الثاني — المحاصيل: 11 فئة من عينات المرجع، مُرشَّحة موسميًا حتى لا تجتمع شتوية وصيفية في نموذج واحد أبدًا." },
@@ -655,7 +1460,7 @@
       ],
       slideAlt: "صورة {n} من {total}",
       slides: [
-        { kicker: "من المدار", title: "الدلتا كل خمسة أيام", text: "يقوم قمرا Sentinel-2 بزيارة كل بقعة من الدلتا كل خمسة أيام. يجمع دلتا فيجن مشاهد الموسم الخالية من السحب في حزمة صفات واحدة لكل بكسل." },
+        { kicker: "من المدار", title: "برج العرب كل خمسة أيام", text: "يقوم قمرا Sentinel-2 بزيارة كل بقعة من برج العرب كل خمسة أيام. يجمع TerraX مشاهد الموسم الخالية من السحب في حزمة صفات واحدة لكل بكسل." },
         { kicker: "في الحقل", title: "كل قطعة تحتفظ بهويتها", text: "ارفع حدود حقولك أو قريتك أو منطقتك كملف شكل أو GeoJSON؛ تُرسَم حدود كل قطعة على الخريطة وتُدرَج مساحتها بالفدان." },
         { kicker: "تدريب على نقاط حقيقية", title: "455 تدريب · 340 تحقق", text: "كل نموذج موجَّه يُدرَّب على أطقم البروفيسور: 455 نقطة تدريب، والتحقق على 340 نقطة منفصلة تمامًا (أُزيلت 20 نقطة متطابقة الإحداثيات من جهة التحقق). تُقاس الدقة على الطقم المحجوز، مجمّعة بالنقطة، قبل أن يصل أي رقم إلى الشاشة." },
         { kicker: "الشتوية · نوفمبر–أبريل", title: "9 فئات شتوية", text: "في الفصل الشتوي تنافس 9 فئات: القمح والبنجر والبطاطس والموالح والنباتات الطبية والخضروات والأرض البور والعمران والمياه — 370 تدريب / 279 تحقق، مع استبعاد الذرة والعنب قطعًا لخروجهما عن الموسم." },
@@ -674,10 +1479,10 @@
         ]
       },
       features: {
-        title: "مبني لسير عمل الدلتا",
+        title: "مبني لسير عمل برج العرب",
         text: "من الصورة إلى جدول يمكن الدفاع عنه في أربع خطوات — بالعربية أولًا.",
         cta: "افتح مساحة العمل",
-        note: "يشغّل دلتا فيجن نفس خط أنابيب محرك مشروع التخرج الكامن خلفه: Sentinel-2 L2A وقناع السحب SCL ووسائط شهرية، مع تقسيم البروفيسور المخصص (455 تدريب / 340 تحقق منفصلة).",
+        note: "يشغّل TerraX نفس خط أنابيب محرك مشروع التخرج الكامن خلفه: Sentinel-2 L2A وقناع السحب SCL ووسائط شهرية، مع تقسيم البروفيسور المخصص (455 تدريب / 340 تحقق منفصلة).",
         items: [
           { title: "ارفع ملف شكل أو GeoJSON", text: "ملف .shp مع .dbf و.prj و.cpg، أو .zip يجمعها، أو ملف .geojson — تُرسَم القطع على الخريطة بمساحاتها بالفدان." },
           { title: "اختر فترة لا موسمًا فقط", text: "مواسم كاملة أو نوافذ زراعية 4 أشهر (أكتوبر–يناير، فبراير–مايو، يونيو–سبتمبر)؛ والمدى المخصص يكتشف موسمه السائد ويرشّح الفئات تلقائيًا." },
@@ -738,7 +1543,7 @@
         crops: "المحاصيل",
         cropsSub: "موسمي",
         hint: "يُدرَّب المستويان على أطقم البروفيسور (455 تدريب / 340 تحقق). غطاء الأرض هو المستوى الموثوق؛ والمحاصيل تعرض دقتها الموسمية المقاسة فعلًا — التداخل الطيفي بين المحاصيل كبير، فاقرأ لوحة الدقة دائمًا.",
-        generalHint: "مياه · عمران · أرض بور · أراضٍ زراعية — المستوى صاحب أقوى دقة مقاسة (~85%).",
+        generalHint: "مياه · عمران · أرض بور · أراضٍ زراعية — المستوى صاحب أقوى دقة مقاسة (86.1٪ مقاسة).",
         cropsHint: "فئات المحاصيل الإحدى عشرة من طقم العينات، مُرشَّحة موسميًا بصرامة."
       },
       season: {
@@ -843,7 +1648,7 @@
         pngNoTiles: "انتهت صلاحية الطبقة المصنّفة — أعد التصنيف ثم صدّر الصورة.",
         pngFailed: "فشل تصدير الصورة ({err}).",
         tifOk: "تم تنزيل GeoTIFF: {size} بدقة {scale} م/بكسل", tifFailed: "فشل تنزيل GeoTIFF ({err}).",
-        printTitle: "دلتا فيجن — تقرير التصنيف",
+        printTitle: "TerraX — تقرير التصنيف",
         printIntro: "الخريطة المصنّفة كاملة، مساحات الفئات، ومصفوفة التحقق. مكدس خصائص دمج رادار Sentinel-1 + بصريات Sentinel-2.",
         geojsonOk: "تم تنزيل GeoJSON: {n} عنصرًا بمساحة {area} فدان", geojsonEmpty: "ارسم أو حمّل منطقة دراسة أولًا.",
         stageFetch: "جاري جلب صور Sentinel-2…", stageTrain: "جاري تدريب النموذج…", stageRender: "جاري إنتاج الخريطة…",
@@ -983,7 +1788,7 @@
       ],
       faq: [
         { q: "من أين تأتي نقاط التدريب؟", a: "أطقم البروفيسور المخصصة: 455 نقطة تدريب و340 نقطة تحقق منفصلة تمامًا في منطقة برج العرب، مدمجة في المحرك. ارفع CSV خاصًا بك (20 نقطة على فئتين فأكثر) لتتدرب على بياناتك بدلًا منها." },
-        { q: "لماذا مستويان للتصنيف؟", a: "يفصل طقم المرجع المياه والعمران والأرض البور والأراضي الزراعية بموثوقية (~85% مقاسة)، بينما تتداخل المحاصيل بقوة في إشارة Sentinel-2. المستوى الأول يمنحك الخريطة الموثوقة، والثاني يمنح التفصيل الموسمي بدقته الصادقة." },
+        { q: "لماذا مستويان للتصنيف؟", a: "يفصل طقم المرجع المياه والعمران والأرض البور والأراضي الزراعية بموثوقية (86.1٪ مقاسة)، بينما تتداخل المحاصيل بقوة في إشارة Sentinel-2. المستوى الأول يمنحك الخريطة الموثوقة، والثاني يمنح التفصيل الموسمي بدقته الصادقة." },
         { q: "لماذا تختفي بعض الفئات في بعض الفترات؟", a: "لا تجتمع شتوية وصيفية في نموذج واحد: نوافذ الشتاء تستبعد الذرة والعنب (يبقى 370 تدريب / 279 تحقق)، ونوافذ الصيف تستبعد القمح والبنجر والبطاطس (يبقى 315 تدريب / 247 تحقق). ويعرض شريط في مساحة العمل الفئات النشطة والمستبعدة دومًا." },
         { q: "كيف تُقاس الدقة؟", a: "تحدد أطقم البروفيسور المخصصة الجهة: 455 نقطة تدريب للتدريب و340 نقطة تحقق منفصلة للاختبار، بتجميع يُبقي بكسلات النقطة الواحدة في الجهة نفسها. وكل رقم دقة في التطبيق يأتي من نقاط التحقق المحجوزة وحدها." },
         { q: "أي خوارزمية أستخدم؟", a: "الغابة العشوائية أأمن اختيار افتراضي. ودوري الدقة يدرّب الخوارزميات الموجهة التسع على نفس التقسيم ويرتبها — جرّبه قبل كتابة التقرير." },
@@ -999,7 +1804,7 @@
     },
 
     report: {
-      title: "دلتا فيجن — تقرير التصنيف",
+      title: "TerraX — تقرير التصنيف",
       studyArea: "منطقة الدراسة", period: "الفترة", algorithm: "الخوارزمية", level: "المستوى",
       params: "المعاملات", generated: "تاريخ الإنشاء",
       disclaimer: "المساحات جيوديسية (WGS84). الدقة مقاسة على نقاط التحقق الـ340 المحجوزة. وأرقام الإنتاجية والمياه قيم تخطيطية استرشادية لا قياسات."
@@ -1007,14 +1812,14 @@
 
     tx: {
       tagline: "أرض أذكى. زراعة أذكى.",
-      project: "دلتا فيجن — مشروع التخرج",
+      project: "TerraX — مشروع التخرج",
       homeHonestTitle: "مبني على نقاط ميدانية حقيقية",
       homeHonestText: "نقاط تدريب عددها 455 نقطة، ونقاط تحقق محجوبة تمامًا عددها 340 نقطة (أُزيلت 20 نقطة متداخلة الإحداثيات). الدقة الكلية لغطاء الأرض 86.1% (كابا 0.721). دقة نوع المحصول أقل — وننشرها كما قِيست دون تضخيم.",
       homeLevelsTitle: "مستويان وموسمان",
       homeLevelsText: "المستوى الأول — غطاء الأرض (4 فئات). المستوى الثاني — نوع المحصول: الشتاء يحتفظ بـ 9 فئات (370 تدريب / 279 تحقق)؛ والصيف يحتفظ بـ 8 فئات (315 / 247). لا يجتمع محصول شتوي وصيفي في نموذج واحد أبدًا.",
       homeAreaNote: "منطقة الدراسة المدمجة: برج العرب — 141,840.48 فدان.",
       aboutCrumb: "الرئيسية / عن المشروع",
-      aboutTitle: "رؤية أوضح لكل فدان في الدلتا",
+      aboutTitle: "رؤية أوضح لكل فدان في برج العرب",
       aboutQuote: "نقيس بصدق: كل رقم دقة على هذه المنصة يأتي من نقاط لم يتدرب عليها النموذج أبدًا.",
       aboutV1T: "دقة صادقة", aboutV1: "نقاط التحقق محجوبة تمامًا؛ وأرقام دقة المحاصيل المنخفضة تُنشر ولا تُخفى.",
       aboutV2T: "العربية أولًا", aboutV2: "واجهة عربية كاملة من اليمين لليسار مع تقارير بالفدان أولًا، ومقابلة بالإنجليزية.",
@@ -1048,13 +1853,818 @@
       authOr: "أو", authTerms: "أوافق على شروط المشروع وملاحظة الخصوصية.",
       authRole: "الدور", authLang: "اللغة"
     },
+    tx2: {
+      heroTitleA: "خرائط محاصيل برج العرب، مقاسة",
+      heroTitleFeddan: "بالفدان.",
+      heroCta: "ابدأ التصنيف",
+      heroHow: "كيف يعمل",
+      heroStatAlgo: "خوارزمية",
+      heroStatRes: "دقة Sentinel",
+      heroStatClasses: "فئة غطاء أرض ومحصول",
+      classCitrus: "موالح",
+      classSugarBeet: "بنجر السكر",
+      classWheat: "قمح",
+      step1Title: "ارسم أو ارفع منطقة",
+      step1Text: "Shapefile أو GeoJSON أو مضلع مرسوم أو حدود برج العرب المدمجة.",
+      step2Title: "اختر المستوى والموسم",
+      step2Text: "غطاء أرض طوال العام، أو نوع محصول موسمي لنوافذ الشتاء والصيف.",
+      step3Title: "اختر خوارزمية",
+      step3Text: "Random Forest وSVM وGradient Boosting وثماني خوارزميات أخرى — أو قارنها كلها.",
+      step4Title: "اقرأ الخريطة والأرقام",
+      step4Text: "كل فئة بالفدان، مع دقة مقاسة وتقرير قابل للطباعة.",
+      fieldPoint1: "455 نقطة تدريب · 340 نقطة تحقق",
+      fieldPoint2: "منفصلة تمامًا — أُزيلت 20 نقطة متداخلة",
+      fieldPoint3: "المساحة بالفدان والهكتار وكم²",
+      oaLabel: "الدقة الكلية",
+      outputsSub: "تشغيل واحد يعطيك الخريطة وجدول الفدان والدقة المقاسة وأرقام القرار خلفها.",
+      outputMap: "خريطة التصنيف",
+      outputFeddan: "تقرير الفدان",
+      outputAccuracy: "تقرير الدقة",
+      outputDss: "دعم القرار",
+      outputExports: "التصدير",
+      classVegetables: "خضروات",
+      outputMapKicker: "المخرج 01",
+      outputMapText: "كل بكسل ملوّن حسب الفئة فوق خريطة القمر الصناعي، مع مفتاح يمكنك النقر عليه لعزل فئة واحدة وشريط A/B لمقارنة تشغيلين.",
+      outputMapPoint1: "عروض مشهد بالألوان الحقيقية وNDVI وNDWI",
+      outputMapPoint2: "GeoTIFF بدقة 10 م لأعمال GIS",
+      openWorkspace: "افتح مساحة العمل",
+      levelAllYear: "طوال العام",
+      levelLandCover: "غطاء الأرض",
+      classAgriculture: "زراعة",
+      classUrban: "عمران",
+      classWater: "مياه",
+      classBareLand: "أرض بور",
+      levelWinterWindow: "نوفمبر – أبريل",
+      levelWinter: "محاصيل الشتاء",
+      classPotato: "بطاطس",
+      levelSummerWindow: "مايو – أكتوبر",
+      levelSummer: "محاصيل الصيف",
+      classMaize: "ذرة",
+      classMedicinal: "نباتات طبية",
+      perRun: "لكل تشغيل",
+      perRunSub: "تُقاس على منطقتك",
+      bandTraining: "نقطة تدريب",
+      bandValidation: "نقطة تحقق",
+      bandAlgorithms: "خوارزمية للمقارنة",
+      bandFeddan: "فدان في كم²",
+      feddanMapped: "فدان مرسوم في برج العرب",
+      resultsWinterCrops: "محاصيل الشتاء",
+      locatedToast: "تم تحديد الموقع",
+      locatedToastSub: "قرّبت الخريطة إلى برج العرب، الإسكندرية",
+      legendTitle: "المفتاح",
+      insightText: "الموالح (13.8٪) وبنجر السكر (9.5٪) يتصدران محاصيل الشتاء. دقة نوع المحصول منخفضة — راجع مستوى غطاء الأرض قبل اتخاذ قرار.",
+      low: "⚠ منخفضة",
+      scenes: "مشهد",
+      trainValidate: "نقاط تدريب / تحقق",
+      helpTitleA: "كيف يمكننا",
+      helpTitleB: "مساعدتك؟",
+      popularUpload: "رفع Shapefile",
+      popularAccuracy: "لماذا دقة المحاصيل منخفضة؟",
+      popularExport: "تصدير GeoTIFF",
+      popularFeddan: "الفدان مقابل كم²",
+      topicStart: "البداية",
+      topicStartText: "أنشئ حسابًا أو افتح التجريبي وشغّل أول تصنيف في أقل من عشر دقائق.",
+      articles: "مقال",
+      topicAreas: "مناطق الدراسة والرفع",
+      topicAreasText: "Shapefiles وGeoJSON وأدوات الرسم وحدود برج العرب المدمجة.",
+      topicLevels: "المستويات والمواسم",
+      topicLevelsText: "غطاء الأرض مقابل نوع المحصول، نوافذ الشتاء والصيف، ونطاقات تاريخ مخصصة.",
+      topicAlgorithms: "الخوارزميات",
+      topicAlgorithmsText: "ماذا تفعل كل خوارزمية من الإحدى عشرة، ومعاملاتها، ومتى تستخدمها.",
+      topicAccuracy: "الدقة والتقارير",
+      topicAccuracyText: "الدقة الكلية وكابا وF1 ومصفوفة الالتباس — مشروحة ببساطة.",
+      topicAccount: "الحساب والبيانات",
+      topicAccountText: "سجل التشغيلات والتصدير واللغة والوحدات وما نخزّنه على الخادم.",
+      talkEmail: "راسلنا بالبريد",
+      talkEmailText: "أسئلة عن الطريقة أو البيانات أو حسابك.",
+      talkBug: "أبلغ عن خطأ",
+      talkBugText: "شيء يبدو غير صحيح على الخريطة أو في تقرير.",
+      openReport: "افتح تقريرًا ←",
+      talkTour: "شاهد الجولة",
+      talkTourText: "جولة من 3 دقائق في مساحة العمل.",
+      playVideo: "تشغيل الفيديو ←",
+      roleStudent: "طالب",
+      roleResearcher: "باحث",
+      roleGis: "محلل GIS",
+      roleAgri: "مهندس زراعي",
+      roleOther: "أخرى",
+      unitFeddan: "فدان",
+      unitHa: "هكتار",
+      themeSystem: "حسب النظام",
+      themeLight: "فاتح",
+      themeDark: "داكن",
+      levelCropType: "نوع المحصول",
+      seasonWinter: "شتاء",
+      seasonSummer: "صيف",
+      seasonFullYear: "عام كامل",
+      basemapSatellite: "قمر صناعي",
+      basemapHybrid: "هجين",
+      basemapStreets: "شوارع",
+      basemapDark: "داكن",
+      basemapNone: "بدون",
+      unsaved: "تغييران لم يُحفظا بعد — مستوى نوع المحصول، غطاء سحابي 60٪.",
+      footerLeague: "دوري الدقة",
+      footerHistory: "سجل التشغيلات",
+      footerTeam: "الفريق",
+      footerMethod: "الطريقة",
+      footerCredits: "الاعتمادات",
+      footerGuide: "الدليل",
+      footerFaq: "الأسئلة الشائعة",
+      footerContact: "اتصل بنا",
+      brand: {
+        name: "TerraX — تيرا إكس",
+        tagline: "ذكاء اصطناعي لخرائط الأرض والمحاصيل",
+        slogan: "أرض أذكى. زراعة أذكى.",
+        pillars: [
+          "تصنيف المحاصيل",
+          "خرائط غطاء الأرض",
+          "الزراعة الدقيقة",
+          "الرصد البيئي"
+        ],
+        demoUser: "مستخدم تجريبي",
+        demoInitials: "م ت — حساب تجريبي",
+        langToggle: "العربية"
+      },
+      nav: {
+        home: "الرئيسية",
+        workspace: "مساحة العمل",
+        about: "عن المشروع",
+        help: "المساعدة",
+        settings: "الإعدادات",
+        getStarted: "ابدأ الآن",
+        signIn: "تسجيل الدخول",
+        account: "الحساب"
+      },
+      footer: {
+        about: "TerraX — ذكاء اصطناعي لخرائط الأرض والمحاصيل. خرائط غطاء أرض ومحاصيل على مستويين لبرج العرب والأراضي الزراعية المصرية، مدرّبة على 455 نقطة ميدانية ومتحقَّقة على 340 نقطة محجوبة، ومقدَّمة بالفدان.",
+        slogan: "أرض أذكى. زراعة أذكى.",
+        productTitle: "المنتج",
+        product: [
+          "مساحة العمل",
+          "جدول الدقة",
+          "سجل التشغيلات",
+          "الإعدادات"
+        ],
+        projectTitle: "المشروع",
+        project: [
+          "عن المشروع",
+          "الفريق",
+          "المنهجية",
+          "الشكر والتقدير"
+        ],
+        helpTitle: "المساعدة",
+        help: [
+          "الدليل",
+          "الأسئلة الشائعة",
+          "تواصل معنا",
+          "العربية"
+        ],
+        rights: "© TerraX (تيرا إكس) — مشروع تخرج، 2025–2026.",
+        imagery: "الصور: كوبرنيكوس Sentinel-1 وSentinel-2 (وكالة الفضاء الأوروبية)، معالَجة على Google Earth Engine."
+      },
+      home: {
+        badge: "صور Sentinel-1 وSentinel-2 · محرك Google Earth Engine · برج العرب",
+        title: "خرائط محاصيل برج العرب، مقاسة بالفدان.",
+        subtitle: "يصنّف TerraX صور Sentinel-1 وSentinel-2 على مستويين — خريطة غطاء أرض موثوقة وخريطة محاصيل مُرشَّحة موسميًا — مدرّبًا على نقاط البروفيسور الميدانية الـ455 ومقاسًا على 340 نقطة تحقق محجوبة تمامًا. ارسم منطقة دراسة أو ارفعها، واختر الموسم والخوارزمية، واقرأ النتيجة على الخريطة وفي الجدول.",
+        ctaPrimary: "أنشئ حسابًا",
+        ctaSecondary: "افتح الحساب التجريبي",
+        stats: [
+          {
+            value: "11 خوارزمية",
+            label: "خوارزمية للمقارنة"
+          },
+          {
+            value: "10 أمتار",
+            label: "حجم البكسل"
+          },
+          {
+            value: "4 + 11 فئة",
+            label: "فئة على مستويين"
+          }
+        ],
+        floatLabel: "منطقة دراسة برج العرب",
+        floatValue: "141,840.48 فدان",
+        floatMeta: "595.73 كم² · مساحة جيوديسية (WGS84)",
+        floatCta: "افتح في مساحة العمل",
+        stepsEyebrow: "كيف يعمل",
+        stepsTitle: "من المدار إلى الفدان في أربع خطوات",
+        stepsSub: "نفس خط أنابيب محرك مشروع التخرج: دمج Sentinel-1 وSentinel-2، ومركّبات شهرية، وتقسيم البروفيسور المخصص للتدريب والتحقق.",
+        steps: [
+          {
+            title: "ارسم منطقة أو ارفعها",
+            text: "ارفع ملف شكل أو GeoJSON أو KML أو CSV، أو ارسم على الخريطة، أو ابدأ من حدود برج العرب المدمجة."
+          },
+          {
+            title: "اختر المستوى والموسم",
+            text: "غطاء الأرض لخريطة موثوقة، أو نوع المحصول للتفصيل الموسمي — شتاء أو صيف أو سنة كاملة أو مدى مخصص."
+          },
+          {
+            title: "اختر خوارزمية",
+            text: "واحدة من 11 طريقة، أو قارنها كلها على نفس النقاط في جدول الدقة."
+          },
+          {
+            title: "اقرأ الخريطة والأرقام",
+            text: "الفدان لكل فئة، والدقة المقاسة، ومصفوفة الالتباس، وتصدير CSV وGeoTIFF والطباعة."
+          }
+        ],
+        honestyEyebrow: "الدقة، مقاسة فعلًا",
+        honestyTitle: "مبني على نقاط ميدانية حقيقية، لا تخمينات",
+        honestyText: "كل نموذج موجَّه يُدرَّب على أطقم البروفيسور الميدانية المخصصة ويُقاس على نقاط لم يرها أبدًا. الرقم القوي والرقم الضعيف يُنشران معًا، كما قِيسا تمامًا.",
+        honestyPoints: [
+          "455 نقطة تدريب · 340 نقطة تحقق محجوبة تمامًا",
+          "أُزيلت 20 نقطة متداخلة الإحداثيات من جهة التحقق",
+          "غطاء الأرض: دقة كلية 86.1٪ · كابا 0.721",
+          "محاصيل الشتاء: 41.9٪ — تُنشر كما قِيست، دون أي تضخيم"
+        ],
+        honestyCta: "استكشف مساحة العمل",
+        honestyCardLabel: "غطاء الأرض",
+        honestyCardValue: "86.1٪",
+        honestyCardMeta: "الدقة الكلية · كابا 0.721 · 340 نقطة محجوبة",
+        outputsEyebrow: "ما تقدمه كل عملية تشغيل",
+        outputsTitle: "أربعة مخرجات لكل منطقة دراسة",
+        outputsTabs: [
+          "خريطة التصنيف",
+          "تقرير الفدان",
+          "تقرير الدقة",
+          "دعم القرار",
+          "التصدير"
+        ],
+        outputs: [
+          {
+            kicker: "المخرج الأول",
+            title: "خريطة التصنيف",
+            text: "كل بكسل ملوّن حسب فئته فوق صورة القمر الصناعي، مع مفتاح خريطة قابل للنقر وتحكم في الشفافية وشريط مقارنة يمسح بين الصورة والتصنيف.",
+            points: [
+              "عروض القمر الصناعي وNDVI والتصنيف",
+              "انقر أي قطعة لفحصها",
+              "حصص مفتاح الخريطة تتحدث مع كل تشغيل"
+            ],
+            cta: "افتح مساحة العمل"
+          },
+          {
+            kicker: "المخرج الثاني",
+            title: "تقرير الفدان",
+            text: "مساحة كل فئة بالفدان والهكتار والكم² والنسبة — لمنطقة الدراسة كاملة ولكل قطعة. الفدان 4,200 م²، والكيلومتر المربع 238.1 فدان.",
+            points: [
+              "بالفدان أولًا، ومساحات جيوديسية على WGS84",
+              "مساحات لكل قطعة من الحدود المرفوعة",
+              "رسم توزيع المحاصيل بجانب الخريطة"
+            ],
+            cta: "شاهد تقريرًا نموذجيًا"
+          },
+          {
+            kicker: "المخرج الثالث",
+            title: "تقرير الدقة",
+            text: "الدقة الكلية وكابا ودرجات المنتج والمستخدم وF1 لكل فئة من نقاط التحقق المحجوبة، مع مصفوفة الالتباس كاملة.",
+            points: [
+              "مقاسة على 340 نقطة محجوبة",
+              "درجات المحاصيل المنخفضة تُعلَّم ولا تُخفى",
+              "مصفوفة الالتباس تُظهر ما يختلط بماذا"
+            ],
+            cta: "كيف تُقاس الدقة"
+          },
+          {
+            kicker: "المخرج الرابع",
+            title: "دعم القرار",
+            text: "للفئات المحصولية: أرقام إنتاجية ومياه استرشادية للفدان لدعم التخطيط — موسومة بوضوح كتقديرات، لا كقياسات أبدًا.",
+            points: [
+              "إنتاجية استرشادية للفدان",
+              "احتياج مائي استرشادي للفدان",
+              "موسومة دائمًا بأنها استرشادية"
+            ],
+            cta: "اقرأ ملاحظة الشفافية"
+          },
+          {
+            kicker: "والتصدير أيضًا",
+            title: "التصدير",
+            text: "خذ النتيجة معك: جدول الفئات CSV، والنطاق المصنّف GeoTIFF، وتقرير قابل للطباعة بالخريطة والمساحات ومصفوفة التحقق.",
+            points: [
+              "جداول CSV للفئات والقطع",
+              "نطاق مصنّف GeoTIFF",
+              "تقرير قابل للطباعة"
+            ],
+            cta: "ابدأ عملية تشغيل"
+          }
+        ],
+        levelsEyebrow: "مستويان · موسمان",
+        levelsTitle: "خريطة غطاء أرض موثوقة واحدة. وتفصيل محاصيل موسمي فوقها.",
+        levelsText: "المستوى الأول يفصل المياه والعمران والأرض البور والأراضي الزراعية بموثوقية. والمستوى الثاني يقسّم الأراضي الزراعية حسب الموسم — ودقته المقاسة الأقل تُعرض ولا تُخفى.",
+        levelCards: [
+          {
+            tag: "المستوى الأول",
+            title: "غطاء الأرض",
+            classes: [
+              "مياه",
+              "عمران",
+              "أرض بور",
+              "أراضٍ زراعية"
+            ],
+            value: "86.1٪",
+            valueLabel: "الدقة الكلية",
+            meta: "كابا 0.721 · 4 فئات · طوال السنة"
+          },
+          {
+            tag: "المستوى الثاني · الشتاء",
+            title: "محاصيل الشتاء",
+            classes: [
+              "قمح",
+              "بطاطس",
+              "بنجر السكر",
+              "خضروات",
+              "نباتات طبية",
+              "موالح",
+              "أرض بور",
+              "عمران",
+              "مياه"
+            ],
+            value: "41.9٪",
+            valueLabel: "الدقة الكلية — منخفضة، كما قِيست",
+            meta: "9 فئات · نوفمبر–أبريل · 370 تدريب / 279 تحقق"
+          },
+          {
+            tag: "المستوى الثاني · الصيف",
+            title: "محاصيل الصيف",
+            classes: [
+              "ذرة",
+              "خضروات",
+              "نباتات طبية",
+              "موالح",
+              "عنب",
+              "أرض بور",
+              "عمران",
+              "مياه"
+            ],
+            value: "لكل تشغيل",
+            valueLabel: "تُقاس في كل عملية تشغيل",
+            meta: "8 فئات · مايو–أكتوبر · 315 تدريب / 247 تحقق"
+          }
+        ],
+        band: [
+          {
+            value: "455 نقطة",
+            label: "نقطة تدريب ميدانية"
+          },
+          {
+            value: "340 نقطة",
+            label: "نقطة تحقق محجوبة"
+          },
+          {
+            value: "11+ خوارزمية",
+            label: "خوارزمية للمقارنة"
+          },
+          {
+            value: "238.1 فدان",
+            label: "فدان في الكيلومتر المربع"
+          }
+        ],
+        ctaTitle: "صنّف منطقتك بنفسك",
+        ctaText: "أنشئ حسابًا تجريبيًا مجانيًا — كل خوارزمية تعمل فعلًا على Earth Engine."
+      },
+      workspace: {
+        searchPh: "ابحث عن مكان أو إحداثيات…",
+        step1: "الخطوة 1 من 3 · منطقة الدراسة",
+        step2: "الخطوة 2 من 3 · الإعدادات",
+        step3: "الخطوة 3 من 3 · النتائج",
+        newAnalysis: "تحليل جديد",
+        earthEngine: "Earth Engine — محرك الأرض",
+        earthEngineLive: "Earth Engine مباشر",
+        previewMode: "وضع المعاينة",
+        uploadTitle: "ارفع منطقة الدراسة",
+        dragNote: "اسحب ملفًا هنا — ستكبّر الخريطة عليه تلقائيًا",
+        browse: "تصفح الملفات",
+        formats: "الصيغ المقبولة: ‎.rar · .zip · .shp · .geojson · .kml · .csv · .xlsx",
+        shapefileNote: "ملفات الشكل: أرفق ‎.shp و.dbf و.prj (و.shx أيضًا). حتى 50 ميغابايت.",
+        or: "أو",
+        drawOnMap: "ارسم على الخريطة",
+        borgElArab: "برج العرب",
+        coordinates: "الإحداثيات",
+        thenChoose: "ثم اختر",
+        unlocks: "يُفتح بعد الرفع",
+        levelRow: "المستوى · غطاء الأرض أو نوع المحصول",
+        seasonRow: "الموسم والتواريخ",
+        algorithmRow: "الخوارزمية",
+        noAreaTitle: "لا منطقة دراسة بعد",
+        noAreaText: "ارفع ملفًا وستجده الخريطة لك",
+        locatedTemplate: "تم تحديد موقع {file}",
+        locatedSubTemplate: "كبّرت الخريطة على {place}",
+        fileMetaTemplate: "محتويات الملف: {parts} — الحجم {size}",
+        located: "الموقع",
+        governorate: "المحافظة",
+        area: "المساحة",
+        also: "وبالكيلومتر",
+        qesmBorg: "قسم برج العرب",
+        alexandria: "الإسكندرية",
+        areaFeddan: "141,840.48 فدان",
+        areaKm2: "595.73 كم²",
+        levelTitle: "مستوى التصنيف",
+        landCover: "غطاء الأرض",
+        landCoverSub: "4 فئات · نحو 86٪",
+        cropType: "نوع المحصول",
+        cropTypeSub: "موسمي · 9 فئات",
+        cropTypeSubSummer: "موسمي · 8 فئات",
+        season: "الموسم",
+        dateRange: "من {from} إلى {to}",
+        winter: "الشتاء",
+        summer: "الصيف",
+        fullYear: "سنة كاملة",
+        custom: "مخصص",
+        algorithm: "الخوارزمية",
+        compareAll: "قارن الكل",
+        algoMeta: "{trees} شجرة",
+        s2Scenes: "مشاهد Sentinel-2",
+        s1Scenes: "مشاهد Sentinel-1",
+        runTime: "زمن التشغيل",
+        runTimeApprox: "نحو {seconds} ثانية",
+        trainsNote: "يُدرَّب على 455 نقطة ميدانية · ويُتحقق على 340",
+        run: "شغّل التصنيف",
+        running: "جارٍ التشغيل…",
+        resultsTitle: "{area} · محاصيل {season}",
+        runMeta: "تشغيل رقم {n} · {algo} · {level} · من {from} إلى {to}",
+        resultsFile: "النتائج · {file}",
+        resultsArea: "{area} · {km2} كم²",
+        newAnalysisBtn: "+ تحليل جديد",
+        tabs: {
+          classification: "التصنيف",
+          satellite: "القمر الصناعي",
+          ndvi: "NDVI — مؤشر الخضرة",
+          ab: "مقارنة A/B"
+        },
+        levelToggleLand: "غطاء الأرض",
+        levelToggleCrop: "نوع المحصول · {n} فئات · {season}",
+        legendTitle: "مفتاح الخريطة · {n} فئات",
+        opacity: "شفافية الطبقة",
+        insight: "يتصدّر {first} ({firstPct}٪) و{second} ({secondPct}٪) محاصيل {season}. دقة نوع المحصول منخفضة — راجع مستوى غطاء الأرض قبل اتخاذ القرار.",
+        insightGood: "يتصدّر {first} ({firstPct}٪) هذه المنطقة، يليه {second} ({secondPct}٪). الدقة المقاسة تدعم قراءة هذه الخريطة كما هي.",
+        totalArea: "المساحة الكلية",
+        feddanUnit: "فدان",
+        overallAccuracy: "الدقة الكلية",
+        kappa: "كابا",
+        low: "منخفضة",
+        pointsShort: "{n} نقطة",
+        cropDistribution: "توزيع المحاصيل",
+        unitFeddan: "فدان",
+        unitHa: "هكتار",
+        unitKm2: "كم²",
+        measuredAccuracy: "الدقة المقاسة",
+        cropTypeLabel: "نوع المحصول",
+        landCoverLevel: "مستوى غطاء الأرض",
+        confusionMatrix: "مصفوفة الالتباس",
+        confusionSize: "مصفوفة {n} × {n}",
+        fullReport: "التقرير الكامل · الإنتاجية والمياه",
+        seasonWindow: "نافذة الموسم",
+        scenesLine: "{s2} مشهد S2 · {s1} مشهد S1",
+        ndviPeak: "{month} · ذروة مؤشر الخضرة",
+        csv: "تصدير CSV",
+        geotiff: "تنزيل GeoTIFF",
+        printReport: "طباعة التقرير",
+        parcel: {
+          ndviPeak: "ذروة NDVI · {month}",
+          area: "مساحة القطعة",
+          classF1: "درجة F1 للفئة",
+          season: "الموسم",
+          ndviThisSeason: "مؤشر الخضرة هذا الموسم",
+          coords: "{lat}° شمالًا · {lon}° شرقًا"
+        },
+        imageryCredit: "الصور © Esri وMaxar وEarthstar Geographics"
+      },
+      settings: {
+        title: "الإعدادات",
+        subtitle: "كيف يظهر اسمك على التقارير المصدّرة، وما تملؤه مساحة العمل عنك قبل كل عملية تشغيل.",
+        railNote: "تنطبق الإعدادات على كل تحليل جديد. أما التشغيلات المحفوظة فتحتفظ بالقيم التي أُنشئت بها.",
+        rail: {
+          profile: "الملف الشخصي",
+          preferences: "التفضيلات",
+          defaults: "إعدادات التحليل الافتراضية",
+          map: "الخريطة",
+          notifications: "الإشعارات",
+          data: "بياناتك"
+        },
+        profile: {
+          title: "الملف الشخصي",
+          help: "يُطبع اسمك وجهتك على تقارير PDF التي تصدّرها من أي عملية تشغيل.",
+          changePhoto: "غيّر الصورة",
+          fullName: "الاسم الكامل",
+          role: "الدور",
+          roles: [
+            "طالب",
+            "باحث",
+            "مهندس زراعي",
+            "مخطط",
+            "أخرى"
+          ],
+          institution: "الجهة",
+          demoInstitution: "كلية الزراعة، جامعة الإسكندرية",
+          email: "البريد الإلكتروني",
+          demoEmail: "البريد التجريبي: demo@terrax.app",
+          change: "تغيير"
+        },
+        preferences: {
+          title: "التفضيلات",
+          help: "العربية تعكس الواجهة كلها من اليمين إلى اليسار، بما فيها الخرائط والرسوم.",
+          language: "اللغة",
+          english: "الإنجليزية (English)",
+          arabic: "العربية",
+          areaUnit: "وحدة المساحة",
+          units: [
+            "فدان",
+            "هكتار",
+            "كيلومتر مربع"
+          ],
+          feddanNote: "الفدان = 4,200 م² = 0.42 هكتار · الكيلومتر المربع = 238.1 فدان",
+          theme: "المظهر",
+          themes: [
+            "حسب نظامي",
+            "فاتح",
+            "داكن"
+          ],
+          themeNote: "خريطة مساحة العمل داكنة دائمًا."
+        },
+        defaults: {
+          title: "إعدادات التحليل الافتراضية",
+          help: "بما يبدأ أي تحليل جديد. ويمكنك تغيير كل شيء في كل عملية تشغيل.",
+          level: "مستوى التصنيف",
+          levels: [
+            "غطاء الأرض — 4 فئات",
+            "نوع المحصول — موسمي"
+          ],
+          season: "الموسم",
+          seasons: [
+            "الشتاء (نوفمبر–أبريل)",
+            "الصيف (مايو–أكتوبر)",
+            "سنة كاملة",
+            "مدى مخصص"
+          ],
+          algorithm: "الخوارزمية الافتراضية",
+          trees: "عدد أشجار الغابة العشوائية",
+          cloud: "أقصى نسبة سحب (٪)",
+          cloudNote: "تُستبعد المشاهد الأكثر سحبًا من ذلك من المركّب."
+        },
+        map: {
+          title: "الخريطة",
+          help: "كيف تُفتح خريطة مساحة العمل قبل أن تلمسها.",
+          basemap: "خريطة الأساس الافتراضية",
+          basemaps: [
+            "قمر صناعي",
+            "شوارع",
+            "هجين",
+            "داكن"
+          ],
+          opacity: "شفافية الطبقة الافتراضية",
+          opacityNote: "مدى تغطية التصنيف لصورة القمر الصناعي.",
+          showPoints: "إظهار نقاط المرجع",
+          showPointsHelp: "نقاط التدريب الـ455 والتحقق الـ340، ملوّنة حسب الفئة."
+        },
+        notifications: {
+          title: "الإشعارات",
+          help: "تُرسل إلى {email}. لا شيء آخر، ولا تسويق أبدًا.",
+          runFinished: "انتهت عملية تشغيل",
+          runFinishedHelp: "قد تستغرق عمليات التصنيف أو جدول الدقة بضع دقائق.",
+          lowAccuracy: "دقة منخفضة",
+          lowAccuracyHelp: "عندما تقل الدقة الكلية لعملية تشغيل عن 60٪.",
+          news: "مواسم وخوارزميات جديدة",
+          newsHelp: "ملاحظة قصيرة عند إضافة شيء إلى مساحة العمل."
+        },
+        data: {
+          title: "بياناتك",
+          help: "تُحفظ التشغيلات على الخادم ما دمت مسجلًا دخولك.",
+          exportTitle: "تصدير كل شيء",
+          exportHelp: "كل التشغيلات المحفوظة وعددها {n} بصيغ GeoTIFF وCSV وملخص PDF.",
+          export: "تصدير",
+          deleteTitle: "حذف سجل التشغيلات",
+          deleteHelp: "يحذف التشغيلات المحفوظة وعددها {n} وخرائطها. ولا يمكن التراجع عن ذلك.",
+          deleteHistory: "احذف السجل",
+          logoutTitle: "تسجيل الخروج",
+          logoutHelp: "مسجل دخولك على هذا الجهاز منذ {date}.",
+          logout: "تسجيل الخروج"
+        },
+        unsavedOne: "تغيير واحد ({n}) لم يُحفظ بعد — {summary}.",
+        unsavedMany: "{n} تغييرات لم تُحفظ بعد — {summary}.",
+        unsavedNone: "تم حفظ كل التغييرات.",
+        cancel: "إلغاء",
+        saveChanges: "احفظ التغييرات",
+        saved: "تم حفظ الإعدادات."
+      },
+      help: {
+        eyebrow: "مركز المساعدة",
+        title: "كيف يمكننا مساعدتك؟",
+        subtitle: "أدلة وإجابات والمنهجية خلف كل رقم — بالإنجليزية والعربية.",
+        searchPh: "ابحث في الدليل — مثل: «رفع ملف شكل»، «كابا»، «فئات الشتاء»",
+        search: "ابحث",
+        popular: "شائع:",
+        chips: [
+          "رفع ملف شكل",
+          "لماذا دقة المحاصيل منخفضة؟",
+          "تصدير GeoTIFF",
+          "الفدان مقابل الكيلومتر المربع"
+        ],
+        topicsEyebrow: "تصفح حسب الموضوع",
+        topicsTitle: "ابدأ من حيث أنت",
+        allArticles: "كل المقالات الـ48",
+        topics: [
+          {
+            title: "البداية",
+            text: "أنشئ حسابًا أو افتح الحساب التجريبي وشغّل أول تصنيف لك في أقل من عشر دقائق.",
+            articles: "6 مقالات"
+          },
+          {
+            title: "مناطق الدراسة والرفع",
+            text: "ملفات الشكل وGeoJSON وأدوات الرسم وحدود برج العرب المدمجة.",
+            articles: "9 مقالات"
+          },
+          {
+            title: "المستويات والمواسم",
+            text: "غطاء الأرض مقابل نوع المحصول، ونوافذ الشتاء مقابل الصيف، والمدى الزمني المخصص.",
+            articles: "7 مقالات"
+          },
+          {
+            title: "الخوارزميات",
+            text: "ماذا تفعل كل خوارزمية من الإحدى عشرة، ومعاملاتها، ومتى تستخدمها.",
+            articles: "11 مقالًا"
+          },
+          {
+            title: "الدقة والتقارير",
+            text: "الدقة الكلية وكابا وPA/UA/F1 ومصفوفة الالتباس — مشروحة ببساطة.",
+            articles: "8 مقالات"
+          },
+          {
+            title: "الحساب والبيانات",
+            text: "سجل التشغيلات والتصدير واللغة والوحدات وما نحفظه على الخادم.",
+            articles: "7 مقالات"
+          }
+        ],
+        stepsEyebrow: "خطوة بخطوة",
+        stepsTitle: "الطريق القصير إلى جدول يمكن الدفاع عنه",
+        steps: [
+          {
+            title: "أنشئ حسابًا أو افتح الحساب التجريبي",
+            text: "الاسم والبريد وكلمة مرور من 8 أحرف فأكثر. والحساب التجريبي لا يحتاج شيئًا."
+          },
+          {
+            title: "اختر مستوى التصنيف",
+            text: "غطاء الأرض هو المستوى الموثوق؛ ونوع المحصول يضيف التفصيل الموسمي."
+          },
+          {
+            title: "اختر الفترة",
+            text: "موسم كامل أو نافذة أربعة أشهر أو مدى مخصص."
+          },
+          {
+            title: "حدّد منطقة الدراسة",
+            text: "برج العرب المدمجة، أو شكل مرسوم، أو ملف شكل مرفوع."
+          },
+          {
+            title: "شغّل وقارن",
+            text: "شغّل خوارزمية واحدة، ثم افتح جدول الدقة."
+          },
+          {
+            title: "صدّر",
+            text: "جدول CSV ونطاق GeoTIFF وتقرير قابل للطباعة."
+          }
+        ],
+        faqEyebrow: "الأسئلة الشائعة",
+        faqTitle: "أسئلة وإجاباتها",
+        faq: [
+          {
+            q: "من أين تأتي نقاط التدريب؟",
+            a: "كل نموذج موجَّه يُدرَّب على أطقم البروفيسور الميدانية المخصصة لمنطقة برج العرب: 455 نقطة تدريب و340 نقطة تحقق منفصلة تمامًا، مع إزالة 20 نقطة متداخلة الإحداثيات من جهة التحقق فلا تقع أي نقطة في الجهتين أبدًا. ويمكنك استبدالها بملف CSV خاص بك — 20 نقطة على فئتين على الأقل."
+          },
+          {
+            q: "لماذا يوجد مستويان للتصنيف؟",
+            a: "المستوى الأول (غطاء الأرض: مياه وعمران وأرض بور وأراضٍ زراعية) مقاس بدقة كلية 86.1٪ وكابا 0.721 — موثوق بما يكفي لاتخاذ قرار. والمستوى الثاني (نوع المحصول) أصعب: محاصيل الشتاء مقاسة بـ41.9٪ لأن المحاصيل تتداخل بقوة في إشارة Sentinel-1 وSentinel-2. المستويان يتيحان قراءة الخريطة الموثوقة أولًا، ثم التفصيل الموسمي بدرجته الصادقة مرفقة به."
+          },
+          {
+            q: "لماذا تختفي بعض الفئات في بعض الفترات؟",
+            a: "لا تجتمع محاصيل الشتاء والصيف في نموذج واحد أبدًا. نوافذ الشتاء (نوفمبر–أبريل) تحتفظ بـ9 فئات وتستبعد الذرة والعنب؛ ونوافذ الصيف (مايو–أكتوبر) تحتفظ بـ8 فئات وتستبعد القمح وبنجر السكر والبطاطس. فئة ليست مزروعة في ذلك الموسم لا يمكن أن تدخل النموذج — ومساحة العمل تُظهر دائمًا الفئات المتنافسة."
+          },
+          {
+            q: "كيف تُقاس الدقة؟",
+            a: "فقط على نقاط التحقق الـ340 المحجوبة التي لم يتدرب عليها النموذج أبدًا، مجمّعة بالنقطة بحيث تبقى كل بكسلات النقطة الواحدة في جهة واحدة. الدقة الكلية هي حصة بكسلات التحقق المصنّفة صحيحًا؛ وكابا تصححها من اتفاق الصدفة؛ وPA (دقة المنتج / الاسترجاع) وUA (دقة المستخدم / الضبط) تقيّمان كل فئة من منظور الأرض ومنظور الخريطة، وF1 توازن بينهما، ومصفوفة الالتباس تُظهر بدقة أي الفئات تختلط ببعضها."
+          },
+          {
+            q: "أي خوارزمية أستخدم؟",
+            a: "ابدأ بالغابة العشوائية (300 شجرة) — أأمن اختيار افتراضي على طقم العينات هذا. الطرق 11 في المجمل: 9 موجَّهة (الغابة العشوائية وSVM وشجرة CART وتعزيز الأشجار وبايز السذج وMLP وأقرب الجيران ومصنّفا أدنى مسافة)، وتجميع K-Means بلا فئات، والمسح الفوري بلا تدريب. استخدم «قارن الكل» أو جدول الدقة لتدريب الطرق الموجَّهة على نفس التقسيم وترتيبها بالدقة الكلية المقاسة قبل كتابة التقرير."
+          },
+          {
+            q: "هل أرقام الإنتاجية والمياه قياسات؟",
+            a: "لا. هي أرقام تخطيطية استرشادية مصرية للفدان، مضروبة في المساحة المصنّفة لكل محصول — مفيدة للتقديرات الأولى والمقارنات، وموسومة بأنها استرشادية في كل موضع تظهر فيه. تعامل معها كأرقام تخطيط، لا كإنتاجية مقاسة أو مياه بعدّاد."
+          }
+        ],
+        faqChips: [
+          "455 نقطة تدريب",
+          "340 نقطة تحقق",
+          "أُزيلت 20 نقطة متداخلة"
+        ],
+        transparencyEyebrow: "الشفافية",
+        transparencyTitle: "ما الحقيقي، وما ليس حقيقيًا",
+        transparency: [
+          {
+            tag: "تصنيف حي",
+            title: "تشغيلات حقيقية على Earth Engine",
+            text: "مع ضبط مفتاح Earth Engine، كل عملية تشغيل تصنيف حقيقي: مركّبات حقيقية وتدريب حقيقي ودقة مقاسة فعلًا."
+          },
+          {
+            tag: "وضع المعاينة",
+            title: "أنماط توضيحية",
+            text: "بلا المفتاح، تعرض الخريطة نمطًا توضيحيًا لتبقى الواجهة قابلة للاستكشاف؛ ولا يُصنَّف شيء فعليًا."
+          },
+          {
+            tag: "أرقام استرشادية",
+            title: "الإنتاجية والمياه تقديرات",
+            text: "أرقام الإنتاجية والمياه في دعم القرار تقديرات تخطيطية للفدان — موسومة دائمًا بأنها استرشادية، وليست قياسات أبدًا."
+          }
+        ],
+        talkEyebrow: "ما زلت محتارًا؟",
+        talkTitle: "تحدث إلى الفريق",
+        talkText: "نرد عادة خلال يوم — بالعربية أو الإنجليزية.",
+        contact: [
+          {
+            title: "راسلنا بالبريد",
+            text: "أسئلة عن عملية تشغيل أو رقم أو حسابك.",
+            action: "بريد الفريق: team@terrax.app"
+          },
+          {
+            title: "أبلغ عن خطأ",
+            text: "شيء يبدو خاطئًا على الخريطة أو في تقرير.",
+            action: "افتح بلاغًا"
+          },
+          {
+            title: "شاهد الجولة",
+            text: "جولة من دقيقتين في مساحة العمل.",
+            action: "شغّل الفيديو"
+          }
+        ]
+      },
+      about: {
+        eyebrow: "عن TerraX",
+        title: "رؤية أوضح لكل فدان في برج العرب",
+        subtitle: "TerraX — ذكاء اصطناعي لخرائط الأرض والمحاصيل. أرض أذكى. زراعة أذكى. مشروع تخرج يحوّل صور الأقمار الصناعية المفتوحة إلى خرائط غطاء أرض ومحاصيل لبرج العرب والأراضي الزراعية المصرية، مقاسة بالفدان ومقيّمة بصدق.",
+        identityTitle: "ما هو TerraX؟",
+        identityText: "منصة عربية أولًا للتصنيف على مستويين: خريطة غطاء أرض موثوقة من 4 فئات (86.1٪ مقاسة) وخريطة محاصيل موسمية (9 فئات شتوية بـ41.9٪ مقاسة، و8 فئات صيفية تُقيّم لكل تشغيل). وكل رقم يأتي من نقاط لم يتدرب عليها النموذج أبدًا.",
+        quote: "نقيس بصدق: كل رقم دقة على هذه المنصة يأتي من نقاط لم يتدرب عليها النموذج أبدًا.",
+        values: [
+          {
+            title: "دقة صادقة",
+            text: "نقاط التحقق محجوبة تمامًا؛ وأرقام دقة المحاصيل المنخفضة تُنشر ولا تُخفى."
+          },
+          {
+            title: "العربية أولًا",
+            text: "واجهة عربية كاملة من اليمين لليسار مع تقارير بالفدان أولًا، ومقابلة بالإنجليزية."
+          },
+          {
+            title: "بيانات مفتوحة",
+            text: "مبني على صور Sentinel-1 وSentinel-2 المفتوحة والمُعالجة في Google Earth Engine."
+          }
+        ],
+        methodTitle: "المنهجية — خط دمج البيانات",
+        methodText: "تُدمج بصريات Sentinel-2 ورادار Sentinel-1 في حزمة خصائص واحدة لكل بكسل، فتترك السحب وبنية المحصول أثرًا يتعلم منه المصنّف.",
+        methodSteps: [
+          "صور Sentinel-2 ورادار Sentinel-1",
+          "قناع السحب (60٪ كحد أقصى)",
+          "مركّبات وسيطة شهرية",
+          "حزمة خصائص — 72 نطاقًا",
+          "التدريب على 455 نقطة",
+          "التحقق على 340 نقطة محجوبة",
+          "تقرير بالفدان أولًا"
+        ],
+        numbersTitle: "المشروع في أرقام",
+        numbers: [
+          {
+            value: "141,840.48 فدان",
+            label: "منطقة دراسة برج العرب (595.73 كم²)"
+          },
+          {
+            value: "86.1٪",
+            label: "الدقة الكلية لغطاء الأرض · كابا 0.721"
+          },
+          {
+            value: "41.9٪",
+            label: "الدقة الكلية لمحاصيل الشتاء، كما قِيست"
+          },
+          {
+            value: "455 / 340 نقطة",
+            label: "نقاط تدريب / تحقق محجوبة (أُزيلت 20 متداخلة)"
+          }
+        ],
+        teamTitle: "الفريق",
+        teamText: "فريق مشروع تخرج — يضيف الفريق الأسماء والأدوار هنا.",
+        supervisor: "المشرف — يضيفه الفريق لاحقًا."
+      },
+      auth: {
+        welcomeBack: "أهلًا بعودتك",
+        welcomeTitle: "أهلًا بعودتك إلى TerraX",
+        welcomeText: "سجّل دخولك لتفتح مساحة العمل وسجل تشغيلاتك ومناطق دراستك المحفوظة.",
+        getStarted: "ابدأ الآن",
+        startedTitle: "أنشئ حسابك في TerraX",
+        startedText: "دقيقة واحدة وتصبح مساحة العمل لك — أرض أذكى. زراعة أذكى.",
+        demoNote: "أو افتح الحساب التجريبي — لا يُحفظ شيء مما تشغّله."
+      }
+    },
     footer: {
-      links: "دلتا فيجن", credits: "الفضل",
-      about: "يحوّل دلتا فيجن صور Sentinel-2 إلى خرائط غطاء أرض ومحاصيل لدلتا النيل على مستويين، مدرّبة على نقاط البروفيسور الـ455 ومتحقَّقة على 340 نقطة منفصلة، ومقدَّمة بالفدان.",
+      links: "TerraX — تيرا إكس", credits: "الفضل",
+      about: "يحوّل TerraX صور Sentinel-1 وSentinel-2 إلى خرائط غطاء أرض ومحاصيل لبرج العرب والأراضي الزراعية المصرية على مستويين، مدرّبة على نقاط البروفيسور الـ455 ومتحقَّقة على 340 نقطة منفصلة، ومقدَّمة بالفدان.",
       data: "الصور: كوبرنيكوس Sentinel-2 (ESA) معالَجة على Google Earth Engine.",
       software: "مبني كتطبيق صفحة واحدة عربي أولًا مع خلفية Earth Engine بلا خادم.",
       build: "نظام الفئات وإحصاءات المرج وهذا الموقع كلها من ملف البيانات نفسه.",
-      rights: "© دلتا فيجن — مشروع تخرج."
+      rights: "© TerraX (تيرا إكس) — مشروع تخرج."
     }
   };
 

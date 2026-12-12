@@ -1,5 +1,5 @@
 /*
- * Delta Vision — app.js
+ * TerraX — app.js
  * The single-page front end: hash routing, landing-page widgets, the demo auth flow,
  * the workspace (shapefile upload, drawing, the preview classification, feddan results),
  * and the static Algorithms / Data-upload / Guide pages.
@@ -153,7 +153,7 @@
       d.appendChild(el("span", "stat-text", s.text));
       stats.appendChild(d);
     });
-    $("#hero-feddan").textContent = feddan(G.geometryAreaM2({ type: "Polygon", coordinates: [D.BOURJ.ring] }));
+    $("#hero-feddan").textContent = "141,840.48"; // exact geodesic area of digitized polygon (static, per identity spec)
 
     // carousel: the same five photos, crossfading under the caption block
     var slides = t("home.slides"), total = slides.length;
@@ -262,6 +262,7 @@
 
   // ---------------------------------------------------------------- auth UI
   function renderNavAuth() {
+    var nu = $("#tx2-nav-user"); if (nu) nu.hidden = !!authSession();
     var box = $("#nav-auth"); box.innerHTML = "";
     var langBtn = el("button", "lang-btn");
     langBtn.id = "lang-btn"; langBtn.type = "button"; langBtn.textContent = t("nav.langLabel");
@@ -1087,6 +1088,7 @@
   }
 
   function renderAoiSummary() {
+    tx2SyncWorkspace();
     var box = $("#aoi-summary");
     if (!state.aoi) { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false; box.innerHTML = "";
@@ -1184,6 +1186,7 @@
     renderSamples();
     updateSamplesUI();
     renderResults();
+    tx2SyncWorkspace();
   }
 
   /** enforce From < To on the custom inputs: an inverted pair is swapped back
@@ -2261,6 +2264,7 @@
   }
 
   function renderResults() {
+    tx2SyncWorkspace();
     var body = $("#results-body"), empty = $("#results-empty");
     if (!state.results) { body.hidden = true; empty.hidden = false; renderLegend(); return; }
     body.hidden = false; empty.hidden = true;
@@ -2747,7 +2751,7 @@
       var out = buildComposedCanvas(work, r);
       out.toBlob(function (blob) {
         if (!blob) { toast(t("ws.results.pngFailed", { err: "toBlob" }), true); return; }
-        downloadBlob("delta_vision_map_" + stamp() + ".png", blob, "image/png");
+        downloadBlob("terrax_map_" + stamp() + ".png", blob, "image/png");
         toast(t("common.download") + " · PNG " + out.width + "×" + out.height + " px");
       }, "image/png");
     }, function (err) {
@@ -2938,7 +2942,7 @@
     if (r.oa != null && r.kappa != null) bits.push("OA " + fmt(r.oa * 100, 1) + "% · kappa " + fmt(r.kappa, 3));
     bits.push((r.dateFrom || "") + " → " + (r.dateTo || ""));
     if (state.aoi && state.aoi.name) bits.push(state.aoi.name);
-    bits.push("Delta Vision · Sentinel-2");
+    bits.push("TerraX · Sentinel-2");
     c2.font = "500 " + capSize + "px " + canvasFont();
     c2.fillStyle = "#555";
     c2.fillText(bits.filter(Boolean).join("  ·  "), isAr ? out.width - pad : pad, out.height - Math.round(capSize * 0.9));
@@ -3097,7 +3101,7 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.blob();
     }).then(function (blob) {
-      downloadBlob("delta_vision_" + (r.scheme === "crops" ? "crops" : "landcover") + "_" + r.algorithm + "_" + stamp() + ".tif", blob, "image/tiff");
+      downloadBlob("terrax_" + (r.scheme === "crops" ? "crops" : "landcover") + "_" + r.algorithm + "_" + stamp() + ".tif", blob, "image/tiff");
       toast(t("ws.results.tifOk", { size: fmtBytes(blob.size), scale: r.downloadScaleM || 30 }));
     }).catch(function (e) {
       // CORS or a stale token: fall back to a plain navigation download
@@ -3133,7 +3137,7 @@
       })
     };
     var blob = new Blob([JSON.stringify(fc)], { type: "application/geo+json" });
-    downloadBlob("delta_vision_aoi_" + stamp() + ".geojson", blob, "application/geo+json");
+    downloadBlob("terrax_aoi_" + stamp() + ".geojson", blob, "application/geo+json");
     var total = feddan(state.aoi.areaM2);
     toast(t("ws.results.geojsonOk", { n: fc.features.length, area: total }));
   }
@@ -3240,7 +3244,7 @@
       ["period", (per.dateFrom || r.dateFrom) + ".." + (per.dateTo || r.dateTo)],
       ["study_area", state.aoi.name || ""], ["mode", state.results && state.results.mode === "live" ? "live" : "preview"], ["exported", new Date().toISOString()]
     ].map(function (kv) { return csvCell("# " + kv[0] + ": " + kv[1]); });
-    downloadText("delta_vision_" + (r.scheme === "crops" ? "crops" : "landcover") + "_" + r.algorithm + "_" + stamp() + ".csv", "\ufeff" + meta.concat(lines).join("\n"), "text/csv");
+    downloadText("terrax_" + (r.scheme === "crops" ? "crops" : "landcover") + "_" + r.algorithm + "_" + stamp() + ".csv", "\ufeff" + meta.concat(lines).join("\n"), "text/csv");
     toast(t("common.download"));
   }
   function parcelsCsv() {
@@ -3249,7 +3253,7 @@
     var lines = ["parcel,area_feddan,area_km2"].concat(parcels.map(function (p) {
       return [csvCell(p.name), feddan(p.areaM2), fmt(G.m2ToKm2(p.areaM2), 4)].join(",");
     }));
-    downloadText("delta_vision_parcels_" + stamp() + ".csv", "\ufeff" + lines.join("\n"), "text/csv");
+    downloadText("terrax_parcels_" + stamp() + ".csv", "\ufeff" + lines.join("\n"), "text/csv");
     toast(t("common.download"));
   }
   function templateCsv() {
@@ -3257,7 +3261,7 @@
     var demo = [[29.81, 30.88, "WHT"], [29.83, 30.89, "Wheat"], [29.86, 30.87, 1], [29.87, 30.90, "Sugar Beet"], [29.90, 30.88, 10]];
     lines = lines.concat(demo.map(function (r) { return r.join(","); }));
     lines.push("# " + t("ws.samples.csvHint"));
-    downloadText("delta_vision_samples_template.csv", "\ufeff" + lines.join("\n"), "text/csv");
+    downloadText("terrax_samples_template.csv", "\ufeff" + lines.join("\n"), "text/csv");
   }
   function updateReportHead() {
     var rh = $("#report-head"); if (!rh) return;
@@ -3734,6 +3738,8 @@
       });
     }
     initSettingsForm();
+    tx2SettingsSyncFromLegacy();
+    tx2RenderOutput(0);
   }
   function initSettingsForm() {
     var algoSel = $("#set-algo");
@@ -3927,9 +3933,227 @@
     window.addEventListener("scroll", function () {
       $("#nav").classList.toggle("is-scrolled", window.scrollY > 8);
     }, { passive: true });
+    initTx2();
     route();
     observeReveals();
     assignImages();
+  }
+
+
+  // ---------------------------------------------------------------- TerraX v2 UI wiring
+  function tx2SyncWorkspace() {
+    var step = state.results ? 3 : (state.aoi ? 2 : 1);
+    var lab = $("#tx2-step-label"); if (lab) lab.textContent = t("tx2.workspace.step" + step);
+    var prog = $("#tx2-progress");
+    if (prog) Array.prototype.forEach.call(prog.children, function (s, i) { s.classList.toggle("is-on", i < step); });
+    var empty = $("#tx2-map-empty"); if (empty) empty.hidden = !!state.aoi;
+    var locked = $("#tx2-locked"); if (locked) locked.classList.toggle("is-unlocked", !!state.aoi);
+    var cfg = $("#tx2-config-cards"); if (cfg) cfg.hidden = !state.aoi;
+    var toastEl = $("#tx2-located-toast"); if (toastEl) toastEl.hidden = !state.aoi;
+    if (state.aoi) {
+      var fd = $("#tx2-area-fd"), km = $("#tx2-area-km"), loc = $("#tx2-located"), gov = $("#tx2-gov");
+      if (fd) fd.textContent = feddan(state.aoi.areaM2) + " fd";
+      if (km) km.textContent = fmt(G.m2ToKm2(state.aoi.areaM2), 2) + " km²";
+      if (loc) loc.textContent = state.aoi.name || t("tx2.workspace.qesmBorg");
+      if (gov) gov.textContent = t("tx2.workspace.alexandria");
+      var fc = $("#tx2-file-card");
+      if (fc) { fc.hidden = false; var fn = fc.querySelector("b"); if (fn && state.aoi.name) fn.textContent = state.aoi.name; }
+    }
+    var per = currentPeriod();
+    var sr = $("#tx2-season-range");
+    if (sr && per) sr.textContent = t("tx2.workspace.dateRange", { from: per.dateFrom, to: per.dateTo });
+    var r = state.results;
+    ["#tx2-insight", "#tx2-kpi-grid", "#tx2-season-window", "#tx2-results-title"].forEach(function (id) {
+      var n = $(id); if (n) n.hidden = !r;
+    });
+    if (r) {
+      var totalM2 = totalAreaM2(r);
+      var ka = $("#tx2-kpi-area"); if (ka) ka.textContent = feddan(totalM2, 0);
+      var ko = $("#tx2-kpi-oa"); if (ko) ko.textContent = typeof r.oa === "number" ? fmt(r.oa * 100, 1) + "%" : "—";
+      var kk = $("#tx2-kpi-kappa"); if (kk) kk.textContent = typeof r.kappa === "number" ? fmt(r.kappa, 3) : "—";
+      var low = $("#tx2-low-badge"); if (low) low.hidden = !(typeof r.oa === "number" && r.oa < 0.6);
+      var sorted = r.classes.slice().sort(function (a, b) { return b.percent - a.percent; });
+      var ins = $("#tx2-insight p");
+      if (ins && sorted.length > 1) {
+        var lowAcc = typeof r.oa === "number" && r.oa < 0.6;
+        ins.textContent = t(lowAcc ? "tx2.workspace.insight" : "tx2.workspace.insightGood", {
+          first: sorted[0].name, firstPct: fmt(sorted[0].percent, 1),
+          second: sorted[1].name, secondPct: fmt(sorted[1].percent, 1),
+          season: t("ws.season." + r.season)
+        });
+      }
+      var rt = $("#tx2-results-title h2, #tx2-results-title b, #tx2-results-title");
+      if (rt && rt.id === "tx2-results-title" && !rt.children.length) rt.textContent = (state.aoi && state.aoi.name ? state.aoi.name : "Borg El Arab") + " · " + t("ws.season." + r.season);
+      var lc = $("#tx2-lc-bar");
+      if (lc) {
+        var pct = r.scheme === "general" && typeof r.oa === "number" ? r.oa * 100 : 86.1;
+        lc.style.setProperty("--tx2-lc", pct + "%");
+        var lcv = lc.querySelector("b, .num"); if (lcv) lcv.textContent = fmt(pct, 1) + "%";
+      }
+      var sw = $("#tx2-season-window .tx2-season-dates, #tx2-season-window small");
+      if (sw) sw.textContent = r.dateFrom + " → " + r.dateTo;
+    }
+    var navUser = $("#tx2-nav-user");
+    if (navUser) navUser.hidden = !!authSession();
+  }
+
+  function tx2RenderOutput(idx) {
+    var panel = $("#tx2-output-panel"); if (!panel) return;
+    var outs = t("tx2.home.outputs");
+    if (!Array.isArray(outs) || !outs[idx]) return;
+    var o = outs[idx];
+    panel.innerHTML = "";
+    panel.appendChild(el("span", "kicker", o.kicker));
+    panel.appendChild(el("h3", "serif", o.title));
+    panel.appendChild(el("p", null, o.text));
+    var ul = el("ul", "tx2-check-list");
+    (o.points || []).forEach(function (p) { ul.appendChild(el("li", null, p)); });
+    panel.appendChild(ul);
+    var a = el("a", "btn btn-dark", o.cta); a.href = "#/workspace"; panel.appendChild(a);
+    $$("#tx2-output-tabs [data-output]").forEach(function (b, i) {
+      b.classList.toggle("is-on", i === idx); b.setAttribute("aria-selected", String(i === idx));
+    });
+  }
+
+  function tx2SettingsSyncFromLegacy() {
+    var map2 = [["#tx2-set-name", "#set-name"], ["#tx2-set-role", "#set-role"], ["#tx2-set-inst", "#set-inst"],
+      ["#tx2-set-email", "#set-email"], ["#tx2-set-unit", "#set-unit"], ["#tx2-set-theme", "#set-theme"],
+      ["#tx2-set-cloud", "#set-cloud"], ["#tx2-set-basemap", "#set-basemap"], ["#tx2-set-opacity", "#set-opacity"]];
+    map2.forEach(function (p) { var a = $(p[0]), b = $(p[1]); if (a && b) { if (b.value) a.value = b.value; else b.value = a.value; } });
+    var unitEl = $("#tx2-set-unit"); if (unitEl) unitEl.value = state.secondUnit || "km2";
+    var themeEl = $("#tx2-set-theme"); if (themeEl && themeEl.value === "light") themeEl.value = "system";
+    var algo = $("#tx2-set-algo");
+    if (algo && !algo.options.length) {
+      I.ALGORITHMS.forEach(function (al) { var o = el("option", null, t("algo.names." + al.key)); o.value = al.key; algo.appendChild(o); });
+    }
+    if (algo) algo.value = state.algorithm;
+    var lvl = $("#tx2-set-level"); if (lvl) lvl.value = currentScheme();
+    var sea = $("#tx2-set-season"); if (sea && sea.querySelector('option[value="' + state.season + '"]')) sea.value = state.season;
+    var en = $("#tx2-lang-en"), ar = $("#tx2-lang-ar");
+    if (en) en.checked = state.lang === "en"; if (ar) ar.checked = state.lang === "ar";
+    [["#tx2-notif-run", "#set-n1"], ["#tx2-notif-low", "#set-n2"], ["#tx2-notif-news", "#set-n3"]].forEach(function (p) {
+      var a = $(p[0]), b = $(p[1]); if (a && b) a.checked = b.checked;
+    });
+    tx2UnsavedUpdate();
+  }
+  function tx2SettingsDirty() {
+    var pairs = [["#tx2-set-name", "#set-name"], ["#tx2-set-role", "#set-role"], ["#tx2-set-inst", "#set-inst"],
+      ["#tx2-set-email", "#set-email"], ["#tx2-set-unit", "#set-unit"], ["#tx2-set-theme", "#set-theme"],
+      ["#tx2-set-cloud", "#set-cloud"], ["#tx2-set-basemap", "#set-basemap"], ["#tx2-set-opacity", "#set-opacity"]];
+    var dirty = [];
+    pairs.forEach(function (p) { var a = $(p[0]), b = $(p[1]); if (!a || !b) return; var av = String(a.value), bv = String(b.value); if (p[0] === "#tx2-set-theme" && av === "system" && bv === "light") return; if (p[0] === "#tx2-set-unit" && av === state.secondUnit) return; if (av !== bv) dirty.push(p[0]); });
+    var algo = $("#tx2-set-algo"); if (algo && algo.value !== state.algorithm) dirty.push("algo");
+    var lvl = $("#tx2-set-level"); if (lvl && lvl.value !== currentScheme()) dirty.push("level");
+    var sea = $("#tx2-set-season"); if (sea && sea.value !== state.season) dirty.push("season");
+    var wantLang = $("#tx2-lang-ar") && $("#tx2-lang-ar").checked ? "ar" : "en";
+    if (wantLang !== state.lang) dirty.push("lang");
+    [["#tx2-notif-run", "#set-n1"], ["#tx2-notif-low", "#set-n2"], ["#tx2-notif-news", "#set-n3"]].forEach(function (p) {
+      var a = $(p[0]), b = $(p[1]); if (a && b && a.checked !== b.checked) dirty.push(p[0]);
+    });
+    return dirty;
+  }
+  function tx2UnsavedUpdate() {
+    var bar = $("#tx2-unsaved-bar"); if (!bar) return;
+    var dirty = tx2SettingsDirty();
+    bar.hidden = !dirty.length;
+    var txt = $("#tx2-unsaved-text");
+    if (txt && dirty.length) txt.textContent = t(dirty.length === 1 ? "tx2.settings.unsavedOne" : "tx2.settings.unsavedMany", { n: dirty.length, summary: "" });
+  }
+  function tx2SettingsSave() {
+    var pairs = [["#tx2-set-name", "#set-name"], ["#tx2-set-role", "#set-role"], ["#tx2-set-inst", "#set-inst"],
+      ["#tx2-set-email", "#set-email"], ["#tx2-set-unit", "#set-unit"], ["#tx2-set-theme", "#set-theme"],
+      ["#tx2-set-cloud", "#set-cloud"], ["#tx2-set-basemap", "#set-basemap"], ["#tx2-set-opacity", "#set-opacity"],
+      ["#tx2-set-algo", "#set-algo"]];
+    pairs.forEach(function (p) { var a = $(p[0]), b = $(p[1]); if (a && b) b.value = a.value; });
+    [["#tx2-notif-run", "#set-n1"], ["#tx2-notif-low", "#set-n2"], ["#tx2-notif-news", "#set-n3"]].forEach(function (p) {
+      var a = $(p[0]), b = $(p[1]); if (a && b) b.checked = a.checked;
+    });
+    var lang = $("#set-lang"); if (lang) lang.value = $("#tx2-lang-ar") && $("#tx2-lang-ar").checked ? "ar" : "en";
+    var lvl = $("#tx2-set-level"); if (lvl) state.scheme = lvl.value;
+    var sea = $("#tx2-set-season"); if (sea) state.season = sea.value;
+    var unit = $("#tx2-set-unit");
+    if (unit && (unit.value === "ha" || unit.value === "km2")) state.secondUnit = unit.value;
+    savePrefs();
+    saveSettingsForm();
+    tx2SettingsSyncFromLegacy();
+    tx2SyncWorkspace();
+  }
+
+  function initTx2() {
+    $$("#tx2-output-tabs [data-output]").forEach(function (b, i) {
+      b.addEventListener("click", function () { tx2RenderOutput(i); });
+    });
+    tx2RenderOutput(0);
+    var draw = $("#tx2-draw-btn");
+    if (draw) draw.addEventListener("click", function () {
+      var tab = document.querySelector('#aoi-tabs .tab[data-tab="draw"]'); if (tab) tab.click();
+      startDrawing("poly");
+    });
+    var borg = $("#tx2-borg-btn"); if (borg) borg.addEventListener("click", loadSampleAoi);
+    var coords = $("#tx2-coords-btn");
+    if (coords) coords.addEventListener("click", function () {
+      var tab = document.querySelector('#aoi-tabs .tab[data-tab="bbox"]') || document.querySelector('#aoi-tabs .tab[data-tab="circle"]');
+      if (tab) tab.click();
+      var panel = $("#panel-bbox") || $("#panel-circle"); if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    var searchForm = $("#tx2-map-search");
+    if (searchForm) searchForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var q = ($("#tx2-map-search-input") || {}).value || "";
+      var m = q.match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);
+      if (m && map) { map.setView([parseFloat(m[1]), parseFloat(m[2])], 12); }
+      else if (/borg|borj|برج/i.test(q)) loadSampleAoi();
+      else toast(t("tx2.workspace.searchPh"), true);
+    });
+    var gt = $("#tx2-geotiff-btn"); if (gt) gt.addEventListener("click", function () { exportGeotiff(); });
+    $$("#tx2-unit-toggle [data-unit]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#tx2-unit-toggle [data-unit]").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+        var u = b.getAttribute("data-unit");
+        if (u === "ha" || u === "km2") { state.secondUnit = u; var sel = $("#unit-second"); if (sel) sel.value = u; savePrefs(); renderResults(); }
+      });
+    });
+    var play = $("#tx2-season-play");
+    if (play) play.addEventListener("click", function () {
+      var ndvi = document.querySelector('#scene-seg button[data-scene="ndvi"]');
+      if (ndvi && !$("#scene-seg").hidden) ndvi.click(); else toast(t("tx2.workspace.seasonWindow"));
+    });
+    // Help: search filters FAQ + topics, chips/topics drive the search
+    var hs = $("#help-search");
+    function helpFilter(q) {
+      q = (q || "").trim().toLowerCase();
+      $$("#help-faq details").forEach(function (d) { d.hidden = !!q && d.textContent.toLowerCase().indexOf(q) < 0; });
+      $$("#tx2-help-topics [data-topic]").forEach(function (c) { c.hidden = !!q && c.textContent.toLowerCase().indexOf(q) < 0; });
+    }
+    if (hs) hs.addEventListener("input", function () { helpFilter(hs.value); });
+    var hform = $("#tx2-help-search");
+    if (hform) hform.addEventListener("submit", function (ev) { ev.preventDefault(); helpFilter(hs ? hs.value : ""); var f = $("#help-faq"); if (f) f.scrollIntoView({ behavior: "smooth" }); });
+    $$("[data-query]").forEach(function (chip) {
+      chip.addEventListener("click", function () { if (hs) { hs.value = chip.getAttribute("data-query"); helpFilter(hs.value); } });
+    });
+    $$("#tx2-help-topics [data-topic]").forEach(function (card) {
+      card.addEventListener("click", function () { var f = $("#help-faq"); if (f) f.scrollIntoView({ behavior: "smooth" }); });
+    });
+    // Settings wiring
+    $$("[data-anchor]").forEach(function (a) {
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        $$("[data-anchor]").forEach(function (x) { x.classList.toggle("is-active", x === a); });
+        var target = document.getElementById(a.getAttribute("data-anchor"));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    $$("#view-settings input, #view-settings select").forEach(function (n) {
+      n.addEventListener("input", tx2UnsavedUpdate); n.addEventListener("change", tx2UnsavedUpdate);
+    });
+    var save = $("#tx2-set-save"); if (save) save.addEventListener("click", tx2SettingsSave);
+    var cancel = $("#tx2-set-cancel"); if (cancel) cancel.addEventListener("click", tx2SettingsSyncFromLegacy);
+    var exp = $("#tx2-export-all"); if (exp) exp.addEventListener("click", function () { var b = $("#set-export"); if (b) b.click(); });
+    var del = $("#tx2-delete-history"); if (del) del.addEventListener("click", function () { var b = $("#set-clear-history"); if (b) b.click(); });
+    var out = $("#tx2-logout"); if (out) out.addEventListener("click", function () { var b = $("#set-logout"); if (b) b.click(); else { authLogout(); renderNavAuth(); location.hash = "#/login"; } });
+    var chPhoto = $("#tx2-change-photo"); if (chPhoto) chPhoto.addEventListener("click", function () { toast(t("tx2.settings.profile.changePhoto")); });
+    var chEmail = $("#tx2-change-email"); if (chEmail) chEmail.addEventListener("click", function () { var e = $("#tx2-set-email"); if (e) { e.focus(); e.select(); } });
+    tx2SyncWorkspace();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

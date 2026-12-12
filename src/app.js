@@ -3869,12 +3869,16 @@
     var team = $("#about-team");
     if (team) {
       team.innerHTML = "";
-      for (var i = 1; i <= 12; i++) {
-        var c = el("div", "tx-member");
-        c.appendChild(el("span", "step-num num", String(i)));
-        c.appendChild(el("span", null, t("tx.aboutTeamTitle") + " " + i));
+      String(t("tx.aboutMembers")).split("|").forEach(function (entry, i) {
+        var parts = entry.split("~");
+        var c = el("div", "tx-member" + (i === 0 ? " tx-member-lead" : ""));
+        c.appendChild(el("span", "step-num num", String(i + 1)));
+        var body = el("span", "tx-member-body");
+        body.appendChild(el("b", null, parts[0] || ""));
+        if (parts[1]) body.appendChild(el("small", null, parts[1]));
+        c.appendChild(body);
         team.appendChild(c);
-      }
+      });
     }
     var hs = $("#help-steps");
     if (hs) {

@@ -3110,6 +3110,16 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
   background: rgba(200, 230, 77, 0.3); font-family: var(--tx2-serif); color: var(--tx2-ink);
 }
 .tx2-about .tx-note { color: var(--tx2-muted); font-size: 0.9rem; margin-top: 18px; }
+.tx2-about .tx-member-body b { display: block; line-height: 1.35; }
+.tx2-about .tx-member-body small { display: block; margin-top: 2px; color: var(--tx2-muted); font-size: .78rem; font-weight: 500; }
+.tx2-about .tx-member-lead { outline: 2px solid rgba(200,230,77,.7); }
+.tx2-about .tx-sup-title { margin: 30px 0 14px; font-family: var(--tx2-serif); font-size: 1.35rem; color: var(--tx2-ink); }
+.tx2-about .tx-supervisors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tx2-about .tx-supervisor { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; background: var(--tx2-dark, #0d1f16); color: #f4f4ec; border: 1px solid rgba(200,230,77,.35); }
+.tx2-about .tx-supervisor b { display: block; font-size: 1.05rem; }
+.tx2-about .tx-supervisor small { display: block; margin-top: 3px; color: #c8e64d; font-size: .82rem; letter-spacing: .04em; }
+.tx2-about .tx-sup-avatar { width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: rgba(200,230,77,.18); color: #c8e64d; font-family: var(--tx2-serif); font-weight: 700; }
+@media (max-width: 640px) { .tx2-about .tx-supervisors { grid-template-columns: minmax(0,1fr); } }
 
 /* ---------------------------------------------------------- AUTH */
 .tx2-auth .auth-wrap {

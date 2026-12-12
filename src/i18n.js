@@ -588,8 +588,8 @@
       aboutSteps: "Sentinel-2 L2A + Sentinel-1 SAR|Cloud mask (60% max)|Monthly median composites|Feature stack — 72 bands|Train on 455 points|Validate on 340 withheld points|Feddan-first report",
       aboutAlgoTitle: "Algorithms & measured league",
       aboutTeamTitle: "Team",
-      aboutTeamText: "Twelve graduation-project members — names and roles are added here by the team.",
-      aboutSup: "Supervisor — to be added by the team.",
+      aboutTeamText: "Twelve graduation-project members building TerraX together.", aboutMembers: "Hassan Yehia Hassan~Tech Lead & Integrator|Donia Karam Abdelkarim~Interaction Modeling|Youssef Mohamed Abdallah~Interaction Modeling|Omar Badr Kamel~Class Diagram|Ali Mahmoud Ibrahim~Team Member|Nour Elden Emad Mahmoud~Data-Driven Modeling|Marwan Ahmed Fathy~Data Modeling|Marwan Mohamed Mostafa~Team Member|Youssef Mohamed Zamzam~Team Member|Omar Ashraf Ezzat~Team Member|Ali Abdelmonem Ali~Team Member|Hassan Abdallah Abdallah~Team Member",
+      aboutSupTitle: "Project Supervisors", aboutSupRole: "Project Supervisor", aboutSup1: "Dr. Mohamed El Adham", aboutSup2: "Dr. Amr Ibrahim",
       helpEyebrow: "HELP CENTER",
       helpTitle: "How can we help?",
       helpSearchPh: "Search the guide…",
@@ -1436,8 +1436,8 @@
           }
         ],
         teamTitle: "Team",
-        teamText: "A graduation-project team — names and roles are added here by the team.",
-        supervisor: "Supervisor — to be added by the team."
+        teamText: "A twelve-member graduation-project team building TerraX together.",
+        supervisor: "Supervisors: Dr. Mohamed El Adham & Dr. Amr Ibrahim"
       },
       auth: {
         welcomeBack: "WELCOME BACK",
@@ -1859,8 +1859,8 @@
       aboutSteps: "صور Sentinel-2 و Sentinel-1 الرادارية|قناع السحب (60% كحد أقصى)|مركّبات وسيطة شهرية|حزمة خصائص — 72 نطاقًا|التدريب على 455 نقطة|التحقق على 340 نقطة محجوبة|تقرير بالفدان أولًا",
       aboutAlgoTitle: "الخوارزميات وجدول الدقة المقاسة",
       aboutTeamTitle: "الفريق",
-      aboutTeamText: "اثنا عشر عضوًا في مشروع التخرج — يضيف الفريق الأسماء والأدوار هنا.",
-      aboutSup: "المشرف — يضيفه الفريق لاحقًا.",
+      aboutTeamText: "اثنا عشر عضوًا في مشروع التخرج يبنون TerraX معًا.", aboutMembers: "حسن يحيى حسن~قائد تقني ومسؤول التكامل|دنيا كرم عبد الكريم~نمذجة التفاعل|يوسف محمد عبد الله~نمذجة التفاعل|عمر بدر كامل~مخطط الفئات|علي محمود إبراهيم~عضو فريق|نور الدين عماد محمود~النمذجة المعتمدة على البيانات|مروان أحمد فتحي~نمذجة البيانات|مروان محمد مصطفى~عضو فريق|يوسف محمد زمزم~عضو فريق|عمر أشرف عزت~عضو فريق|علي عبد المنعم علي~عضو فريق|حسن عبد الله عبد الله~عضو فريق",
+      aboutSupTitle: "مشرفا المشروع", aboutSupRole: "مشرف المشروع", aboutSup1: "د. محمد الأدهم", aboutSup2: "د. عمرو إبراهيم",
       helpEyebrow: "مركز المساعدة",
       helpTitle: "كيف يمكننا مساعدتك؟",
       helpSearchPh: "ابحث في الدليل…",
@@ -2707,8 +2707,8 @@
           }
         ],
         teamTitle: "الفريق",
-        teamText: "فريق مشروع تخرج — يضيف الفريق الأسماء والأدوار هنا.",
-        supervisor: "المشرف — يضيفه الفريق لاحقًا."
+        teamText: "فريق مشروع تخرج من اثني عشر عضوًا يبنون TerraX معًا.",
+        supervisor: "المشرفان: د. محمد الأدهم ود. عمرو إبراهيم"
       },
       auth: {
         welcomeBack: "أهلًا بعودتك",

@@ -189,13 +189,15 @@ values.**
 | `MAILJET_API_KEY`, `MAILJET_SECRET_KEY`, `MAILJET_FROM_EMAIL`, `MAILJET_FROM_NAME` | verification-code email via Mailjet |
 | `BREVO_API_KEY`, `BREVO_FROM_EMAIL`, `BREVO_FROM_NAME` | verification-code email via Brevo |
 | `RESEND_API_KEY`, `RESEND_FROM` | verification-code email via Resend |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `SMTP_STARTTLS` | verification-code email via generic SMTP |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `SMTP_FROM_NAME`, `SMTP_STARTTLS` | verification-code email via SMTP (Gmail: `smtp.gmail.com`, port 465 implicit TLS or 587 STARTTLS, app password) |
 | `DV_TRACE` | optional API tracing flag |
 | `PROJ4_PATH` | optional proj4 path override for tests |
 
-Verification emails try the configured senders in order: **Elastic Email →
-Mailjet → Brevo → Resend → SMTP**. At least one sender must be configured for
-real signups; otherwise signup fails closed by design.
+Verification emails try each configured sender in order until one succeeds:
+**SMTP (Gmail) → Elastic Email → Mailjet → Brevo → Resend**. A restricted or
+failing provider falls through to the next sender; signup only fails if every
+configured sender fails. At least one sender must be configured for real
+signups; otherwise signup fails closed by design.
 
 ## Tests
 

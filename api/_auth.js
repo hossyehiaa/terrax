@@ -150,10 +150,10 @@ async function lastCodeAgeSec(db, email) {
 /* ---------------- mail sender ---------------- */
 function senderConfigured() {
   return Boolean(
+    (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) ||
     (process.env.ELASTICEMAIL_API_KEY && process.env.ELASTICEMAIL_FROM_EMAIL) ||
     (process.env.MAILJET_API_KEY && process.env.MAILJET_SECRET_KEY && process.env.MAILJET_FROM_EMAIL) ||
-    process.env.BREVO_API_KEY || process.env.RESEND_API_KEY ||
-    (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS));
+    (process.env.BREVO_API_KEY && process.env.BREVO_FROM_EMAIL) || process.env.RESEND_API_KEY);
 }
 async function sendViaElasticEmail(to, subject, text, html) {
   const r = await fetch("https://api.elasticemail.com/v4/emails", {
@@ -211,11 +211,12 @@ function smtpSend(to, subject, text) {
   return new Promise((resolve, reject) => {
     const host = process.env.SMTP_HOST, port = Number(process.env.SMTP_PORT || 587);
     const user = process.env.SMTP_USER, pass = process.env.SMTP_PASS;
-    const from = process.env.SMTP_FROM || process.env.RESEND_FROM || user;
+    const from = process.env.SMTP_FROM ||
+      (process.env.SMTP_FROM_NAME ? process.env.SMTP_FROM_NAME + " <" + user + ">" : user);
     const fromAddr = (String(from).match(/<([^>]+)>/) || [null, from])[1];
     let sock = port === 465 ? tls.connect(port, host, { servername: host }) : net.connect(port, host);
     let buf = "", step = 0, upgraded = port === 465;
-    const fail = (e) => { try { sock.destroy(); } catch (_) {} reject(Object.assign(e instanceof Error ? e : new Error(String(e)), { code: "EMAIL_SEND_FAILED" })); };
+    const fail = (e) => { clearTimeout(timer); try { sock.destroy(); } catch (_) {} reject(Object.assign(e instanceof Error ? e : new Error(String(e)), { code: "EMAIL_SEND_FAILED" })); };
     const timer = setTimeout(() => fail(new Error("smtp timeout")), 15000);
     const send = (line) => sock.write(line + "\r\n");
     const body = ["From: " + from, "To: " + to, "Subject: " + subject, "MIME-Version: 1.0", "Content-Type: text/plain; charset=utf-8", "", text, "."].join("\r\n");
@@ -254,12 +255,26 @@ async function sendVerificationEmail(email, code, name) {
   const subject = "TerraX verification code: " + code;
   const text = "Hello " + (name || "") + ",\n\nYour TerraX verification code is " + code + ". It expires in 10 minutes.\nIf you did not create a TerraX account, ignore this e-mail.\n\nTerraX — AI-Powered Land & Crop Intelligence";
   const html = "<div style=\"font-family:Arial,sans-serif\"><h2>TerraX</h2><p>Your verification code is:</p><p style=\"font-size:32px;letter-spacing:6px\"><b>" + code + "</b></p><p>It expires in 10 minutes. If you did not create a TerraX account, ignore this e-mail.</p></div>";
-  if (process.env.ELASTICEMAIL_API_KEY && process.env.ELASTICEMAIL_FROM_EMAIL) return sendViaElasticEmail(email, subject, text, html);
-  if (process.env.MAILJET_API_KEY && process.env.MAILJET_SECRET_KEY && process.env.MAILJET_FROM_EMAIL) return sendViaMailjet(email, subject, text, html);
-  if (process.env.BREVO_API_KEY && process.env.BREVO_FROM_EMAIL) return sendViaBrevo(email, subject, text, html);
-  if (process.env.RESEND_API_KEY) return sendViaResend(email, subject, text, html);
-  if (process.env.SMTP_HOST) return smtpSend(email, subject, text);
-  throw Object.assign(new Error("no sender"), { code: "EMAIL_SENDER_NOT_CONFIGURED" });
+  /* Try every configured sender in order until one succeeds: a restricted
+     provider (e.g. Elastic without card verification) must not break signup
+     when another sender can deliver. Gmail SMTP first when configured. */
+  const chain = [];
+  if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS)
+    chain.push(["smtp", () => smtpSend(email, subject, text)]);
+  if (process.env.ELASTICEMAIL_API_KEY && process.env.ELASTICEMAIL_FROM_EMAIL)
+    chain.push(["elasticemail", () => sendViaElasticEmail(email, subject, text, html)]);
+  if (process.env.MAILJET_API_KEY && process.env.MAILJET_SECRET_KEY && process.env.MAILJET_FROM_EMAIL)
+    chain.push(["mailjet", () => sendViaMailjet(email, subject, text, html)]);
+  if (process.env.BREVO_API_KEY && process.env.BREVO_FROM_EMAIL)
+    chain.push(["brevo", () => sendViaBrevo(email, subject, text, html)]);
+  if (process.env.RESEND_API_KEY)
+    chain.push(["resend", () => sendViaResend(email, subject, text, html)]);
+  if (!chain.length) throw Object.assign(new Error("no sender"), { code: "EMAIL_SENDER_NOT_CONFIGURED" });
+  for (const [name, send] of chain) {
+    try { return await send(); }
+    catch (e) { console.error("[mail] sender failed:", name, e && e.message); }
+  }
+  throw Object.assign(new Error("all senders failed"), { code: "EMAIL_SEND_FAILED" });
 }
 
 /* ---------------- rate limiting (DB-backed) ---------------- */

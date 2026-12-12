@@ -98,6 +98,24 @@ const ok = (c, n, x) => { if (c) { pass++; console.log("  PASS " + n); } else { 
     process.env.ELASTICEMAIL_API_KEY = "ek";
     try { await A.sendVerificationEmail("user@gmail.com", "123456", "User"); ok(false, "elasticemail failure throws EMAIL_SEND_FAILED"); }
     catch (e) { ok(e.code === "EMAIL_SEND_FAILED", "elasticemail failure throws EMAIL_SEND_FAILED"); }
+    // Fallthrough: first sender fails, second succeeds (Elastic restricted -> Mailjet delivers)
+    const ftCalls = [];
+    global.fetch = async (url) => { ftCalls.push(url); return url.includes("elasticemail") ? { ok: false, status: 403, json: async () => ({}) } : { ok: true, status: 200, json: async () => ({}) }; };
+    await A.sendVerificationEmail("user@gmail.com", "123456", "User");
+    ok(ftCalls.length === 2 && ftCalls[0].includes("elasticemail") && ftCalls[1].includes("mailjet"),
+       "first sender fails, second succeeds");
+    // SMTP (Gmail) is tried first; unreachable SMTP falls through to Elastic
+    Object.assign(process.env, { SMTP_HOST: "127.0.0.1", SMTP_PORT: "1", SMTP_USER: "terrax@gmail.com", SMTP_PASS: "app-password" });
+    ok(A.senderConfigured(), "smtp env = configured");
+    ftCalls.length = 0;
+    await A.sendVerificationEmail("user@gmail.com", "123456", "User");
+    ok(ftCalls.length === 2 && ftCalls[0].includes("elasticemail") && ftCalls[1].includes("mailjet"),
+       "smtp tried first and fails, chain falls through to mailjet");
+    // All configured senders fail -> EMAIL_SEND_FAILED, every sender attempted
+    let attempts = 0;
+    global.fetch = async () => { attempts++; return { ok: false, status: 500, json: async () => ({}) }; };
+    try { await A.sendVerificationEmail("user@gmail.com", "123456", "User"); ok(false, "all senders fail throws"); }
+    catch (e) { ok(e.code === "EMAIL_SEND_FAILED" && attempts === 4, "all senders fail throws after trying each (smtp+elastic+mailjet+brevo/resend)"); }
     global.fetch = savedFetch;
     for (const k of Object.keys(process.env)) if (!(k in savedEnv)) delete process.env[k];
     Object.assign(process.env, savedEnv);

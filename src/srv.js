@@ -51,7 +51,7 @@
         if (!res.ok) {
           var e = new Error((j && j.error) || ("HTTP_" + res.status));
           e.code = (j && j.error) || ("HTTP_" + res.status);
-          e.errors = j && j.errors;
+          e.errors = j && j.errors; e.payload = j;
           throw e;
         }
         return j;
@@ -87,59 +87,73 @@
   function clearSession() { writeJSON(KEY_TOKEN, null); writeJSON(KEY_SRV_USER, null); }
 
   // ------------------------------------------------------------------ API
+  function errResult(e) {
+    var j = (e && e.payload) || {};
+    return { ok: false, error: (e && e.code) || j.error || "SERVER", errors: j.errors || (e && e.errors), passwordIssues: j.passwordIssues,
+      needsVerification: !!j.needsVerification, email: j.email, emailType: j.emailType,
+      resendAfterSec: j.resendAfterSec, retryAfterSec: j.retryAfterSec, attemptsLeft: j.attemptsLeft, offline: false };
+  }
   function signup(form) {
-    // validate locally first for instant feedback (same rules as the server)
     var v = A.validate(form);
-    if (!v.ok) return Promise.resolve({ ok: false, error: "INVALID", errors: v.errors, offline: false });
+    if (!v.ok) return Promise.resolve({ ok: false, error: "INVALID", errors: v.errors, passwordIssues: v.passwordIssues, offline: false });
     return probe().then(function (up) {
-      if (!up) {
-        var local = A.signup(form);          // offline fallback (localStorage demo)
-        local.offline = true;
-        return local;
-      }
+      if (!up) return { ok: false, error: "EMAIL_VERIFICATION_REQUIRED", offline: true };
       return call("POST", "/api/auth/signup", { name: v.name, email: v.email, password: v.password, org: v.org })
-        .then(function (j) { return { ok: true, user: j.user, session: saveSession(j), offline: false }; })
-        .catch(function (e) {
-          if (e.code === "EMAIL_TAKEN" || (e.errors && Object.keys(e.errors).length)) {
-            return { ok: false, error: e.code || "INVALID", errors: e.errors || { email: "EMAIL_TAKEN" }, offline: false };
-          }
-          var fb = A.signup(form); fb.offline = true; fb.serverError = e.code || "SERVER";
-          return fb;
-        });
+        .then(function (j) { return { ok: true, needsVerification: true, email: j.email, emailType: j.emailType, resendAfterSec: j.resendAfterSec, offline: false }; })
+        .catch(errResult);
     });
   }
-
+  function verify(email, code) {
+    return call("POST", "/api/auth/verify", { email: email, code: code })
+      .then(function (j) { return { ok: true, user: j.user, session: saveSession(j), offline: false }; })
+      .catch(errResult);
+  }
+  function resend(email) {
+    return call("POST", "/api/auth/resend", { email: email })
+      .then(function (j) { return { ok: true, needsVerification: !!j.needsVerification, email: j.email || email, resendAfterSec: j.resendAfterSec, offline: false }; })
+      .catch(errResult);
+  }
+  function google(credential) {
+    return call("POST", "/api/auth/google", { credential: credential })
+      .then(function (j) { return { ok: true, user: j.user, session: saveSession(j), offline: false }; })
+      .catch(errResult);
+  }
+  var configCache = null;
+  function authConfig() {
+    if (configCache) return Promise.resolve(configCache);
+    return call("GET", "/api/auth/config").then(function (j) { configCache = j; return j; }, function () { return { ok: false, googleClientId: null, emailVerification: false }; });
+  }
   function login(email, password) {
     return probe().then(function (up) {
-      if (!up) { var local = A.login(email, password); local.offline = true; return local; }
+      if (!up) {
+        if (String(email || "").trim().toLowerCase() === A.DEMO.email) { A.ensureDemo(); var l = A.login(email, password); l.offline = true; return l; }
+        return { ok: false, error: "EMAIL_VERIFICATION_REQUIRED", offline: true };
+      }
       return call("POST", "/api/auth/login", { email: email, password: password })
         .then(function (j) { return { ok: true, user: j.user, session: saveSession(j), offline: false }; })
-        .catch(function (e) {
-          if (e.code === "OFFLINE") { var fb = A.login(email, password); fb.offline = true; return fb; }
-          return { ok: false, error: "BAD_CREDENTIALS", offline: false };
-        });
+        .catch(errResult);
     });
   }
-
   function demo() {
     return probe().then(function (up) {
-      if (!up) { var r = A.ensureDemo(); var l = A.login(A.DEMO.email, A.DEMO.password); l.offline = true; return l; }
+      if (!up) { A.ensureDemo(); var l = A.login(A.DEMO.email, A.DEMO.password); l.offline = true; return l; }
       return call("POST", "/api/auth/demo", {})
         .then(function (j) { return { ok: true, user: j.user, session: saveSession(j), offline: false }; })
         .catch(function () { A.ensureDemo(); var fb = A.login(A.DEMO.email, A.DEMO.password); fb.offline = true; return fb; });
     });
   }
-
+  function chat(message, history, lang, view) {
+    return call("POST", "/api/chat", { message: message, history: history || [], lang: lang, view: view })
+      .then(function (j) { return { ok: true, reply: j.reply }; })
+      .catch(errResult);
+  }
   function logout() {
     var wasServer = !!token();
     clearSession();
     A.logout();
     return wasServer;
   }
-
   function session() {
-    // server session first (token present + cached user), else local demo session.
-    // When the API is known-down, prefer the local session so the page stays usable.
     var u = readJSON(KEY_SRV_USER);
     if (u && token() && available !== false) return srvSession(u);
     return A.session();
@@ -191,7 +205,7 @@
   }
 
   return {
-    signup: signup, login: login, demo: demo, logout: logout, session: session,
+    signup: signup, verify: verify, resend: resend, google: google, authConfig: authConfig, chat: chat, login: login, demo: demo, logout: logout, session: session,
     setAvailable: setAvailable, get available() { return available; },
     DEMO: A.DEMO,
     saveRun: saveRun, listRuns: listRuns, getRun: getRun, deleteRun: deleteRun,

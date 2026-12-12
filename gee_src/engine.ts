@@ -255,7 +255,7 @@ export interface RunResult {
 }
 
 export interface CompareSummaryRow {
-  algorithm: AlgoKey; oa: number | null; kappa: number | null; nVal: number;
+  algorithm: AlgoKey; oa: number | null; kappa: number | null; nVal: number; error?: string;
 }
 
 export class GEEError extends Error {
@@ -587,6 +587,27 @@ const MINDIST_BANDS = [
   "NDVI_p10", "NDVI_p50", "NDVI_p90", "NDVI_mean", "NDVI_stdDev",
   "B4", "B8", "B11", "B12",
 ];
+
+/** Distance-based classifiers (SVM-RBF, k-NN, Euclidean minimum distance)
+ *  and Naive Bayes run on this decorrelated subset instead of the full
+ *  64–96-band stack: standardizing every band builds a huge per-feature
+ *  graph that times out / runs out of memory in Earth Engine (the league
+ *  showed them as "failed"), and 72 collinear bands add noise, not signal,
+ *  to a distance. Naive Bayes additionally needs non-negative inputs —
+ *  raw SAR dB and index bands are negative, which collapsed it to 0%. */
+const DIST_BANDS = [
+  "NDVI_p10", "NDVI_p50", "NDVI_p90", "NDVI_mean", "NDVI_stdDev", "NDVI_amp",
+  "B3", "B4", "B8", "B11", "B12",
+  "EVI_median", "NDMI_median", "NDRE_median",
+];
+/** shift z-scores to strictly positive for smileNaiveBayes */
+function nbShiftTable(table: any, bands: any) {
+  const idx = ee.List.sequence(0, bands.size().subtract(1));
+  return table.map((f: any) => {
+    const vals = idx.map((i: any) => ee.Number(f.get(ee.String(bands.get(i)))).add(5).max(0.01));
+    return ee.Feature(f.geometry(), f.toDictionary().combine(ee.Dictionary.fromLists(bands, vals), true));
+  });
+}
 
 export function resolvePeriod(input: PeriodInput): {
   start: string; end: string; season: SeasonKey; family: SeasonFamily;
@@ -1494,22 +1515,25 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
     // full monthly stack (21–45 highly collinear bands) is rank-deficient for
     // 360 reference points, so it runs on the 9 decorrelated seasonal summary
     // bands — pre-checked so it fails friendly, never opaquely server-side.
-    const distBased = DISTANCE_BASED.includes(input.algorithm);
+    const distBased = DISTANCE_BASED.includes(input.algorithm) || input.algorithm === "nb";
     const inputProperties = input.algorithm === "mindist_m"
       ? ee.List(MINDIST_BANDS)
-      : feats.bandNames();
-    // distance-based classifiers (SVM-RBF, k-NN, minimum distance) run on the
-    // z-scored stack — the statistics come from the TRAINING rows only
+      : distBased ? ee.List(DIST_BANDS) : feats.bandNames();
     const std = distBased ? standardize(feats, train, inputProperties) : null;
+    const isNb = input.algorithm === "nb";
+    const prepTable = (t: any) => {
+      const z = std ? std.mapTable(t) : t;
+      return isNb ? nbShiftTable(z, inputProperties) : z;
+    };
     const classifier = input.algorithm === "mlp"
-      ? null // hybrid: trained in Node below, applied via mlpClassifyImage
-      : makeClassifier(input.algorithm, { rfTrees, knnK, nBands: totalBands }).train({
-          features: std ? std.mapTable(train) : train,
+      ? null
+      : makeClassifier(input.algorithm, { rfTrees, knnK, nBands: DIST_BANDS.length }).train({
+          features: prepTable(train),
           classProperty: "class", inputProperties,
         });
     classified = input.algorithm === "mlp"
-      ? null // assigned after training
-      : (std ? std.featsStd : feats).classify(classifier!).clip(aoi);
+      ? null
+      : (std ? (isNb ? std.featsStd.add(5).max(0.01) : std.featsStd) : feats).classify(classifier!).clip(aoi);
     vis = { min: "1", max: visMax, palette: paletteCsv };
 
     if (input.algorithm === "mindist_m") {
@@ -1545,7 +1569,7 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
       }
     } else {
       // the withheld rows go through the same standardization as the training rows
-      const cm = (std ? std.mapTable(val) : val)
+      const cm = prepTable(val)
         .classify(classifier!).errorMatrix("class", "classification");
       // the accuracy evaluation only depends on the trained classifier, so it
       // runs concurrently with the tiles / areas / download round trips below;
@@ -1879,14 +1903,19 @@ async function compareAllOnce(input: PeriodInput & {
         const cm = mlpConfusion(model, mlpData.valRows);
         oa = cm.oa; kappa = cm.kappa;
       } else {
-        const distBased = DISTANCE_BASED.includes(key);
-        const inputProperties = key === "mindist_m" ? ee.List(MINDIST_BANDS) : feats.bandNames();
+        const distBased = DISTANCE_BASED.includes(key) || key === "nb";
+        const inputProperties = key === "mindist_m" ? ee.List(MINDIST_BANDS)
+          : distBased ? ee.List(DIST_BANDS) : feats.bandNames();
         const std = distBased ? standardize(feats, train, inputProperties) : null;
-        const classifier = makeClassifier(key, { rfTrees, knnK, nBands: totalBands }).train({
-          features: std ? std.mapTable(train) : train,
+        const prep = (t: any) => {
+          const z = std ? std.mapTable(t) : t;
+          return key === "nb" ? nbShiftTable(z, inputProperties) : z;
+        };
+        const classifier = makeClassifier(key, { rfTrees, knnK, nBands: DIST_BANDS.length }).train({
+          features: prep(train),
           classProperty: "class", inputProperties,
         });
-        const cm = (std ? std.mapTable(val) : val)
+        const cm = prep(val)
           .classify(classifier).errorMatrix("class", "classification");
         const acc = await p<any>((cb) => ee.Dictionary({
           oa: cm.accuracy(), kappa: cm.kappa(), nTrain: train.size(), nVal: val.size(),
@@ -1900,7 +1929,7 @@ async function compareAllOnce(input: PeriodInput & {
       // must not kill the whole comparison — mark it as failed and continue.
       console.error(`compareAll: algorithm ${key} failed:`,
         String((err as Error)?.message ?? err).slice(0, 200));
-      summary.push({ algorithm: key, oa: null, kappa: null, nVal: 0 });
+      summary.push({ algorithm: key, oa: null, kappa: null, nVal: 0, error: String((err as Error)?.message ?? err).slice(0, 160) });
     }
   }
   if (!nSampled) throw new GEEError("samples_outside_aoi");

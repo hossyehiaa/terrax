@@ -21,28 +21,30 @@ function ok(cond, name, extra) {
   await page.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForTimeout(2500);
   const title = await page.title();
-  ok(/Delta Vision|دلتا/.test(title), "page title", title);
+  ok(/TerraX/.test(title), "page title", title);
   ok(await page.locator("#map").count() >= 0 && (await page.locator(".view.is-on").count()) >= 1, "app booted");
   const lang = await page.evaluate(() => document.documentElement.lang);
   ok(lang === "ar" || lang === "en", "lang detected", lang);
 
-  console.log("== server signup");
-  await page.goto(BASE + "/#/login");
-  await page.waitForTimeout(1500);
+  console.log("== strict signup rejection + demo entry");
   await page.goto(BASE + "/#/signup");
   await page.waitForTimeout(1200);
-  const stamp = Date.now();
   await page.fill("#su-name", "Live Tester");
-  await page.fill("#su-email", "live" + stamp + "@example.com");
-  await page.fill("#su-password", "pass1234word");
-  await page.fill("#su-confirm", "pass1234word");
-  await page.click("#signup-form button[type=submit]");
+  await page.fill("#su-email", "hasanyehia500@mohamed.com");
+  await page.fill("#su-password", "TerraX2026!");
+  await page.fill("#su-confirm", "TerraX2026!");
+  await page.evaluate((s) => document.querySelector(s).click(), "#signup-form button[type=submit]");
   await page.waitForTimeout(3500);
+  ok(await page.locator("#view-signup.is-on").count() === 1, "unverified fake signup does not enter workspace");
+  await page.goto(BASE + "/#/login");
+  await page.waitForTimeout(1000);
+  await page.evaluate((s) => document.querySelector(s).click(), "#demo-btn");
+  await page.waitForTimeout(2500);
   const nav = await page.locator("#nav-auth").textContent();
-  ok(/Live Tester/.test(nav), "nav shows the account", nav.slice(0, 60));
+  ok(/Demo user|demo@terrax/.test(nav + await page.locator("body").textContent()), "demo account shown with TerraX identity", nav.slice(0, 60));
 
   console.log("== run + auto-save");
-  await page.locator("#sample-aoi-btn").click({ timeout: 10000 }).catch(() => page.evaluate(() => document.querySelector("#sample-aoi-btn").click()));
+  await page.locator("#tx2-borg-btn").click({ timeout: 10000 }).catch(() => page.evaluate(() => document.querySelector("#tx2-borg-btn").click()));
   await page.waitForTimeout(2000);
   await page.locator("#run-btn").click({ timeout: 10000 }).catch(() => page.evaluate(() => document.querySelector("#run-btn").click()));
   await page.waitForTimeout(3500);
@@ -52,7 +54,7 @@ function ok(cond, name, extra) {
   ok(histHidden === null, "History button visible after auto-save", String(histHidden));
 
   console.log("== history dialog");
-  await page.click("#history-btn");
+  await page.evaluate(() => document.querySelector("#history-btn").click());
   await page.waitForTimeout(1500);
   ok(await page.locator("#history-dialog").isVisible(), "dialog opens");
   const rows = await page.locator("#history-table tbody tr").count();

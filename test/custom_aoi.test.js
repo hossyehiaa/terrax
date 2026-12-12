@@ -107,13 +107,13 @@ const RUN_BORJ = {
   await page.waitForTimeout(400);
   const stamp = Date.now();
   // demo login skips signup round trips
-  await page.click("#demo-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#demo-btn");
   await page.waitForTimeout(2500);
 
   console.log("== 1. Baseline Borj run, then upload the custom AOI");
-  await page.click("#sample-aoi-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#tx2-borg-btn");
   await page.waitForTimeout(1200);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1600);
   const borjTiles = await page.locator('.leaflet-tile[src*="tiles.test/borj"]').count();
   ok(borjTiles > 0, "baseline Borj run shows the Borj overlay", String(borjTiles));
@@ -135,7 +135,7 @@ const RUN_BORJ = {
   ok((await page.locator('.leaflet-tile[src*="tiles.test/borj"]').count()) === 0, "the live Borj tile overlay was removed");
 
   console.log("== 2. run on the custom AOI — the request carries the actual geometry");
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1600);
   ok(calls.run === 2, "a second run fired", String(calls.run));
   const sent = calls.lastAoiGeo;
@@ -161,7 +161,7 @@ const RUN_BORJ = {
     inp.dispatchEvent(new Event("change", { bubbles: true }));
   }, OTHER_AOI_SAME_NAME);
   await page.waitForTimeout(800);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1600);
   ok(calls.run === 3, "same-name different-geometry run fired (no client cache hit)", String(calls.run));
   const sent2 = JSON.stringify(calls.lastAoiGeo || {});
@@ -200,7 +200,7 @@ const RUN_BORJ = {
     inp.dispatchEvent(new Event("change", { bubbles: true }));
   }, huge);
   await page.waitForTimeout(800);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1600);
   ok(calls.run === 4, "the huge-geometry run fired", String(calls.run));
   const sent3 = calls.lastAoiGeo;
@@ -259,7 +259,7 @@ const RUN_BORJ = {
   }, CUSTOM_AOI);
   await page.waitForTimeout(800);
   nextRunError = "bad_aoi_geometry";
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1200);
   const toastTxt = await page.locator("#toast").textContent();
   ok(/AOI|منطقة|polygon/i.test(toastTxt) || /bad_aoi/i.test(toastTxt), "the custom-AOI failure surfaces a visible error", toastTxt.slice(0, 120));

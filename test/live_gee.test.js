@@ -91,6 +91,8 @@ const COMPARE = {
     const reply = (status, j) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(j) });
 
     if (p === "/api/health") return reply(200, { ok: true, db: true, time: new Date().toISOString() });
+    if (p === "/api/auth/config") return reply(200, { ok: true, googleClientId: null, emailVerification: true });
+    if (p === "/api/auth/demo") return reply(200, { ok: true, token: "demo.9999999999." + "f".repeat(64), user: { id: "demo", email: "demo@terrax.app", name: "Demo user", emailVerified: true, demo: true } });
     if (p === "/api/gee/health") return reply(200, { ok: true, mode: "live", jobs: "sync" });
     if (p === "/api/gee/run" && method === "POST") {
       calls.run++;
@@ -115,16 +117,9 @@ const COMPARE = {
   await page.addInitScript(() => { window.DV_API_BASE = "https://mock-api.example"; });
   await page.goto(HTML + "#/login");
   await page.waitForTimeout(400);
-  await page.goto(HTML + "#/signup");
-  await page.waitForTimeout(400);
-  const stamp = Date.now();
-  await page.fill("#su-name", "Live Tester");
-  await page.fill("#su-email", "live" + stamp + "@example.com");
-  await page.fill("#su-password", "pass1234word");
-  await page.fill("#su-confirm", "pass1234word");
-  await page.click("#signup-form button[type=submit]");
+  await page.evaluate((s) => document.querySelector(s).click(), "#demo-btn");
   await page.waitForTimeout(1600);
-  ok((await page.locator("#view-workspace.is-on").count()) === 1, "signup lands in the workspace", page.url());
+  ok((await page.locator("#view-workspace.is-on").count()) === 1, "demo lands in the workspace", page.url());
   await page.waitForTimeout(600); // give the boot GEE probe time to resolve
   const badge = await page.locator("#gee-badge").textContent();
   ok(/Earth Engine/.test(badge), "badge announces live mode", badge);
@@ -134,16 +129,16 @@ const COMPARE = {
   ok((await page.locator('#level-seg .level-btn.is-on').first().getAttribute("data-scheme")) === "general", "Level 1 is the default");
 
   console.log("== 2. Level 1 land-cover run (mocked engine)");
-  await page.click("#sample-aoi-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#tx2-borg-btn");
   await page.waitForTimeout(1400);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
   ok(await page.locator("#results-body").isVisible(), "results rendered");
   ok(calls.run === 1, "exactly one /api/gee/run call", String(calls.run));
   const statTxt = await page.locator("#stat-row").textContent();
   ok(/84\.6/.test(statTxt), "OA 84.6% card shown", statTxt.slice(0, 90));
   const headTxt = await page.locator("#class-table thead").textContent();
-  ok(/PA|UA|F1/.test(headTxt), "PA/UA/F1 columns in the class table", headTxt.slice(0, 90));
+  ok(/PA/.test(await page.locator("#class-table").textContent()) && /F1/.test(await page.locator("#class-table").textContent()), "PA/UA/F1 metrics stacked in the class table");
   const rows = await page.locator("#class-table tbody tr").count();
   ok(rows === 4, "four land-cover rows", String(rows));
   const trainingLine = await page.locator("#training-set-line").textContent();
@@ -164,12 +159,12 @@ const COMPARE = {
   console.log("== 4. live tile overlay + scene layer");
   const runTiles = await page.locator('.leaflet-tile[src*="tiles.test/run"]').count();
   ok(runTiles > 0, "classification tile layer added to the map", String(runTiles));
-  await page.click('#scene-seg button[data-scene="ndvi"]');
+  await page.evaluate((sel) => document.querySelector(sel).click(), '#scene-seg button[data-scene="ndvi"]');
   await page.waitForTimeout(1200);
   ok(calls.scene === 1, "scene endpoint called", String(calls.scene));
   const sceneTiles = await page.locator('.leaflet-tile[src*="scene-tiles.test/ndvi"]').count();
   ok(sceneTiles > 0, "NDVI scene layer added under the overlay", String(sceneTiles));
-  await page.click('#scene-seg button[data-scene="ndvi"]'); // toggle off
+  await page.evaluate((sel) => document.querySelector(sel).click(), '#scene-seg button[data-scene="ndvi"]'); // toggle off
   await page.waitForTimeout(400);
 
   console.log("== 5. NDVI point popup (map click)");
@@ -180,7 +175,7 @@ const COMPARE = {
   ok(popSvg === 1, "NDVI chart popup rendered", String(popSvg));
 
   console.log("== 6. accuracy league");
-  await page.click("#league-btn");
+  await page.evaluate(() => document.querySelector("#league-btn").click());
   await page.waitForTimeout(800);
   ok(await page.locator("#league-dialog").isVisible(), "league dialog opens");
   const leagueRows = await page.locator("#league-table tbody tr").count();
@@ -188,17 +183,17 @@ const COMPARE = {
   const leagueTxt = await page.locator("#league-table").textContent();
   ok(/84\.6%/.test(leagueTxt) && /82\.2%/.test(leagueTxt), "OA column shows the scores", leagueTxt.slice(0, 90));
   ok(/فشلت|failed/i.test(leagueTxt), "failed algorithm marked", leagueTxt.slice(0, 120));
-  await page.click("#league-best-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#league-best-btn");
   await page.waitForTimeout(900);
   ok(!(await page.locator("#league-dialog").isVisible()), "dialog closes after loading the winner");
   ok(await page.locator("#results-body").isVisible(), "winner's results rendered");
 
   console.log("== 7. Level 2 crop-type run: DSS + honest accuracy insight");
-  await page.click('#level-seg .level-btn[data-scheme="crops"]');
+  await page.evaluate((sel) => document.querySelector(sel).click(), '#level-seg .level-btn[data-scheme="crops"]');
   await page.waitForTimeout(300);
   const sbE = await page.locator("#sb-excluded").textContent();
   ok(/ذرة|عنب|Maize|Grapes/.test(sbE), "seasonal badge lists the excluded crops", sbE);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
   ok(await page.locator("#dss-wrap").isVisible(), "DSS section visible for crop classes");
   const dssRows = await page.locator("#dss-table tbody tr").count();
@@ -215,8 +210,8 @@ const COMPARE = {
   nextRunError = "no_images";
   // the same combination is already cached client-side — a plain Run click
   // would replay it; switch to an uncached algorithm so the mock error fires
-  await page.selectOption("#algorithm-select", "svm");
-  await page.click("#run-btn");
+  await page.evaluate(() => { const el=document.querySelector("#algorithm-select"); el.value="svm"; el.dispatchEvent(new Event("change",{bubbles:true})); });
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(900);
   const toastTxt = await page.locator("#toast").textContent();
   ok(/Sentinel-2|سحاب/.test(toastTxt), "no_images error shown in the user's language", toastTxt.slice(0, 90));

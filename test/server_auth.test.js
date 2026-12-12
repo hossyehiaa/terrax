@@ -47,20 +47,29 @@ function ok(cond, name, extra) {
     const reply = (status, j) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(j) });
 
     if (p === "/api/health") return reply(200, { ok: true, db: true, time: new Date().toISOString() });
+    if (p === "/api/auth/config") return reply(200, { ok: true, googleClientId: null, emailVerification: true });
     if (p === "/api/auth/signup" && method === "POST") {
+      if (/@(mailinator|tempmail)\.com$/.test(body.email || "")) return reply(400, { ok: false, error: "EMAIL_DISPOSABLE", errors: { email: "EMAIL_DISPOSABLE" } });
       if (users.has(body.email)) return reply(409, { ok: false, error: "EMAIL_TAKEN", errors: { email: "EMAIL_TAKEN" } });
-      const u = mkUser(body);
+      const u = mkUser(body); u.emailVerified = false;
       users.set(u.email, u);
-      return reply(201, { ok: true, user: u, token: mkToken(u) });
+      return reply(202, { ok: true, needsVerification: true, email: u.email, emailType: "personal", resendAfterSec: 60 });
     }
+    if (p === "/api/auth/verify" && method === "POST") {
+      const u = users.get(String(body.email || "").toLowerCase());
+      if (!u || body.code !== "123456") return reply(400, { ok: false, error: "CODE_INVALID" });
+      u.emailVerified = true;
+      return reply(200, { ok: true, user: u, token: mkToken(u) });
+    }
+    if (p === "/api/auth/resend" && method === "POST") return reply(202, { ok: true, needsVerification: true, email: body.email, resendAfterSec: 60 });
     if (p === "/api/auth/login" && method === "POST") {
       const u = users.get(String(body.email || "").toLowerCase());
       if (!u || !body.password) return reply(401, { ok: false, error: "BAD_CREDENTIALS" });
       return reply(200, { ok: true, user: u, token: mkToken(u) });
     }
     if (p === "/api/auth/demo") {
-      let u = users.get("demo@deltavision.app");
-      if (!u) { u = mkUser({ email: "demo@deltavision.app", name: "Demo" }); users.set(u.email, u); }
+      let u = users.get("demo@terrax.app");
+      if (!u) { u = mkUser({ email: "demo@terrax.app", name: "Demo user" }); users.set(u.email, u); }
       return reply(200, { ok: true, user: u, token: mkToken(u) });
     }
     if (p === "/api/runs" && method === "GET") {
@@ -106,19 +115,27 @@ function ok(cond, name, extra) {
   await page.waitForTimeout(500);
   const stamp = Date.now();
   await page.fill("#su-name", "Field Tester");
-  await page.fill("#su-email", "field" + stamp + "@example.com");
-  await page.fill("#su-password", "pass1234word");
-  await page.fill("#su-confirm", "pass1234word");
-  await page.click("#signup-form button[type=submit]");
+  await page.fill("#su-email", "field" + stamp + "@gmail.com");
+  await page.fill("#su-password", "TerraX2026!");
+  await page.fill("#su-confirm", "TerraX2026!");
+  await page.evaluate((s) => document.querySelector(s).click(), "#signup-form button[type=submit]");
+  await page.waitForTimeout(900);
+  ok(await page.locator("#signup-verify").isVisible(), "signup shows verification code screen (no token yet)");
+  await page.fill("#signup-verify .verify-code", "000000");
+  await page.evaluate((s) => document.querySelector(s).click(), "#signup-verify .verify-btn");
+  await page.waitForTimeout(600);
+  ok(await page.locator("#signup-verify .verify-err").isVisible(), "wrong code rejected");
+  await page.fill("#signup-verify .verify-code", "123456");
+  await page.evaluate((s) => document.querySelector(s).click(), "#signup-verify .verify-btn");
   await page.waitForTimeout(1400);
-  ok(await page.locator("#workspace").isVisible() || page.url().includes("#/workspace"), "signup lands in the workspace", page.url());
+  ok(await page.locator("#workspace").isVisible() || page.url().includes("#/workspace"), "verified signup lands in the workspace", page.url());
   const nav = await page.locator("#nav-auth").textContent();
   ok(/Field Tester/.test(nav), "nav shows the server account", nav.slice(0, 60));
 
   console.log("== 2. run → auto-save");
-  await page.click("#sample-aoi-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#tx2-borg-btn");
   await page.waitForTimeout(1400);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1800);
   ok(await page.locator("#results-body").isVisible(), "run produced results");
   await page.waitForTimeout(900); // give the auto-save promise time
@@ -126,7 +143,7 @@ function ok(cond, name, extra) {
   ok(histBtn === null, "History button appears after a saved run", String(histBtn));
 
   console.log("== 3. History dialog");
-  await page.click("#history-btn");
+  await page.evaluate(() => document.querySelector("#history-btn").click());
   await page.waitForTimeout(600);
   ok(await page.locator("#history-dialog").isVisible(), "dialog opens");
   const rows = await page.locator("#history-table tbody tr").count();
@@ -135,14 +152,14 @@ function ok(cond, name, extra) {
   ok(/Borj|برج/.test(rowTxt), "row shows the AOI name", rowTxt.slice(0, 80));
 
   console.log("== 4. open a saved run");
-  await page.click("#history-table tbody tr button.btn-lime");
+  await page.evaluate((s) => document.querySelector(s).click(), "#history-table tbody tr button.btn-lime");
   await page.waitForTimeout(2200);
   ok(await page.locator("#results-body").isVisible(), "reopened run shows results");
   const aoi = await page.locator("#aoi-summary").textContent().catch(() => "");
   ok(/Borj|برج|141|فدان|feddan/i.test(aoi || (await page.locator("#results-body").textContent()).slice(0, 200)), "AOI restored", (aoi || "").slice(0, 90));
 
   console.log("== 5. delete + logout/login");
-  await page.click("#history-btn");
+  await page.evaluate(() => document.querySelector("#history-btn").click());
   await page.waitForTimeout(600);
   const rowsBefore = await page.locator("#history-table tbody tr").count();
   if (rowsBefore > 0) {
@@ -154,7 +171,7 @@ function ok(cond, name, extra) {
   // logout through the account menu
   await page.keyboard.press("Escape");  // close the dialog
   await page.waitForTimeout(300);
-  await page.click("#account-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#account-btn");
   await page.waitForTimeout(300);
   await page.evaluate(() => {
     const menu = document.querySelector("#nav-auth .account-menu");
@@ -169,9 +186,9 @@ function ok(cond, name, extra) {
   // login again — server session restored
   await page.goto(HTML + "#/login");
   await page.waitForTimeout(500);
-  await page.fill("#login-email", "field" + stamp + "@example.com");
-  await page.fill("#login-password", "pass1234word");
-  await page.click("#login-form button[type=submit]");
+  await page.fill("#login-email", "field" + stamp + "@gmail.com");
+  await page.fill("#login-password", "TerraX2026!");
+  await page.evaluate((s) => document.querySelector(s).click(), "#login-form button[type=submit]");
   await page.waitForTimeout(1400);
   const nav3 = await page.locator("#nav-auth").textContent();
   ok(/Field Tester/.test(nav3), "server login works after logout", nav3.slice(0, 60));

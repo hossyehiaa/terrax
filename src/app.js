@@ -113,6 +113,7 @@
     }
     if (next) { location.hash = "#/" + next; return; }
     VIEWS.forEach(function (v) { var node = $("#view-" + v); if (node) node.classList.toggle("is-on", v === name); });
+    document.body.classList.toggle("is-workspace", name === "workspace");
     if (name === "workspace") onWorkspaceEnter();
     if (name === "about" || name === "help" || name === "settings") renderTxPages();
     var links = $$("#nav-links a");
@@ -345,9 +346,140 @@
   function clearErrors(form) { $$("#" + form.id + " .field").forEach(function (f) { f.classList.remove("has-err"); }); $$("[data-err]").forEach(function (n) { n.textContent = ""; }); var fe = form.querySelector(".form-err"); if (fe) fe.hidden = true; }
   function formError(form, msg) { var fe = form.querySelector(".form-err"); if (fe) { fe.textContent = msg; fe.hidden = false; } }
 
+  function authErrText(code) {
+    var k = "tx.authx.err" + code;
+    var v = t(k);
+    return v !== k ? v : t("common.unknownError", { code: code || "?" });
+  }
+  var verifyState = { email: "", timer: null };
+  function showVerify(panelId, formId, email, resendAfterSec) {
+    verifyState.email = email;
+    var panel = $(panelId), form = $(formId);
+    if (!panel) return;
+    if (form) form.hidden = true;
+    panel.hidden = false;
+    panel.querySelector(".verify-text").textContent = t("tx.authx.verifyText", { email: email });
+    var err = panel.querySelector(".verify-err"); err.hidden = true;
+    var codeInput = panel.querySelector(".verify-code"); codeInput.value = "";
+    startResendCountdown(panel, resendAfterSec == null ? 60 : resendAfterSec);
+    setTimeout(function () { codeInput.focus(); }, 60);
+  }
+  function startResendCountdown(panel, sec) {
+    var btn = panel.querySelector(".verify-resend");
+    clearInterval(verifyState.timer);
+    var left = Math.max(0, Math.round(sec || 0));
+    function paint() {
+      btn.disabled = left > 0;
+      btn.textContent = left > 0 ? t("tx.authx.resendIn", { s: left }) : t("tx.authx.resend");
+    }
+    paint();
+    if (left > 0) verifyState.timer = setInterval(function () { left--; paint(); if (left <= 0) clearInterval(verifyState.timer); }, 1000);
+  }
+  function wireVerifyPanel(panelId, formId) {
+    var panel = $(panelId); if (!panel) return;
+    panel.querySelector(".verify-btn").addEventListener("click", function () {
+      var btn = this; btn.disabled = true;
+      var code = panel.querySelector(".verify-code").value.trim();
+      var done = function (res) {
+        btn.disabled = false;
+        if (res.ok) { panel.hidden = true; var f = $(formId); if (f) f.hidden = false; afterLogin(t("common.toasts.signedUp", { name: res.user.name })); }
+        else { var e = panel.querySelector(".verify-err"); e.textContent = authErrText(res.error); e.hidden = false; }
+      };
+      if (S && S.verify) S.verify(verifyState.email, code).then(done);
+      else done({ ok: false, error: "EMAIL_VERIFICATION_REQUIRED" });
+    });
+    panel.querySelector(".verify-resend").addEventListener("click", function () {
+      var btn = this; btn.disabled = true;
+      var done = function (res) {
+        if (res.ok) { toast(t("tx.authx.codeSent")); startResendCountdown(panel, res.resendAfterSec == null ? 60 : res.resendAfterSec); }
+        else { var e = panel.querySelector(".verify-err"); e.textContent = authErrText(res.error); e.hidden = false; startResendCountdown(panel, res.resendAfterSec || 0); }
+      };
+      if (S && S.resend) S.resend(verifyState.email).then(done);
+      else done({ ok: false, error: "EMAIL_VERIFICATION_REQUIRED" });
+    });
+    panel.querySelector(".verify-code").addEventListener("input", function () { this.value = this.value.replace(/[^0-9]/g, "").slice(0, 6); });
+  }
+  var googleLoaded = false;
+  function initGoogleButtons() {
+    if (!S || !S.authConfig || googleLoaded) return;
+    S.authConfig().then(function (cfg) {
+      if (!cfg || !cfg.googleClientId) return;
+      googleLoaded = true;
+      var sc = document.createElement("script");
+      sc.src = "https://accounts.google.com/gsi/client"; sc.async = true; sc.defer = true;
+      sc.onload = function () {
+        if (!window.google || !google.accounts) return;
+        google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: function (resp) {
+          S.google(resp.credential).then(function (res) {
+            if (res.ok) afterLogin(t("common.toasts.welcomed", { name: res.user.name }));
+            else toast(authErrText(res.error), true);
+          });
+        }});
+        ["#google-login", "#google-signup"].forEach(function (sel) {
+          var slot = $(sel); if (!slot) return;
+          slot.hidden = false; slot.innerHTML = "";
+          google.accounts.id.renderButton(slot, { theme: "outline", size: "large", width: 320, text: "continue_with", locale: state.lang === "ar" ? "ar" : "en" });
+        });
+      };
+      document.head.appendChild(sc);
+    });
+  }
+  var chatHistory = [];
+  function initChat() {
+    var fab = $("#tx-chat-fab"), panel = $("#tx-chat-panel");
+    if (!fab || !panel || fab.dataset.done) return;
+    fab.dataset.done = "1";
+    var msgs = $("#tx-chat-msgs");
+    function bubble(text, who) {
+      var d = el("div", "tx-chat-msg " + who, text);
+      msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+      return d;
+    }
+    function greet() {
+      if (msgs.children.length) return;
+      var sess = authSession();
+      bubble(sess ? t("tx.authx.chatHello", { name: sess.name || sess.email }) : t("tx.authx.chatLogin"), "bot");
+    }
+    fab.addEventListener("click", function () {
+      panel.hidden = !panel.hidden;
+      fab.setAttribute("aria-expanded", String(!panel.hidden));
+      if (!panel.hidden) { greet(); $("#tx-chat-input").focus(); }
+    });
+    $("#tx-chat-close").addEventListener("click", function () { panel.hidden = true; fab.setAttribute("aria-expanded", "false"); });
+    function send(text) {
+      text = String(text || "").trim().slice(0, 2000);
+      if (!text) return;
+      bubble(text, "me");
+      var sess = authSession();
+      if (!sess || !S || !S.chat) { bubble(t("tx.authx.chatLogin"), "bot"); return; }
+      var wait = bubble("…", "bot");
+      S.chat(text, chatHistory, state.lang, state.view || location.hash).then(function (res) {
+        if (res.ok) {
+          wait.textContent = res.reply;
+          chatHistory.push({ role: "user", content: text }, { role: "assistant", content: res.reply });
+          chatHistory = chatHistory.slice(-10);
+        } else {
+          wait.textContent = res.error === "CHAT_NOT_CONFIGURED" ? t("tx.authx.chatNotConfigured")
+            : res.error === "AUTH" ? t("tx.authx.chatLogin") : t("tx.authx.chatError");
+        }
+        msgs.scrollTop = msgs.scrollHeight;
+      });
+    }
+    $("#tx-chat-form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var input = $("#tx-chat-input");
+      send(input.value); input.value = "";
+    });
+    $$("#tx-chat-chips [data-chat-chip]").forEach(function (chip) {
+      chip.addEventListener("click", function () { send(chip.textContent.trim()); });
+    });
+  }
   function initAuthForms() {
     $("#demo-email").textContent = A.DEMO.email;
     $("#demo-password").textContent = A.DEMO.password;
+    wireVerifyPanel("#login-verify", "#login-form");
+    wireVerifyPanel("#signup-verify", "#signup-form");
+    initGoogleButtons();
 
     var lf = $("#login-form");
     lf.addEventListener("submit", function (ev) {
@@ -361,9 +493,18 @@
       submitBtn.disabled = true;
       authLogin(email, password).then(function (res) {
         submitBtn.disabled = false;
-        if (res.ok) { afterLogin(t("common.toasts.welcomed", { name: res.user.name || res.user.email })); }
-        else if (res.error === "BAD_CREDENTIALS" || res.error === "STORAGE") { formError(lf, t("login.error." + res.error)); }
-        else formError(lf, t("common.unknownError", { code: res.error || "?" }));
+        if (res.ok) afterLogin(t("common.toasts.welcomed", { name: res.user.name || res.user.email }));
+        else if (res.error === "EMAIL_NOT_VERIFIED" || res.needsVerification) {
+          formError(lf, authErrText("EMAIL_NOT_VERIFIED"));
+          showVerify("#login-verify", "#login-form", res.email || email, 0);
+          if (S && S.resend) S.resend(res.email || email).then(function (r) {
+            var panel = $("#login-verify");
+            if (r.ok) startResendCountdown(panel, r.resendAfterSec == null ? 60 : r.resendAfterSec);
+            else if (r.error !== "RATE_LIMITED") { var e = panel.querySelector(".verify-err"); e.textContent = authErrText(r.error); e.hidden = false; }
+          });
+        }
+        else if (res.error === "BAD_CREDENTIALS") formError(lf, t("login.error.BAD_CREDENTIALS"));
+        else formError(lf, authErrText(res.error));
       });
     });
     $("#demo-btn").addEventListener("click", function () {
@@ -375,6 +516,31 @@
       });
     });
 
+    // live email-type hint + password checklist/meter
+    var emailInput = $("#su-email"), pwInput = $("#su-password");
+    function paintEmailType() {
+      var hint = $("#su-email-type"); if (!hint) return;
+      var em = A.validateEmail(emailInput.value);
+      hint.textContent = !emailInput.value.trim() ? "" : em.ok ? t(em.type === "organizational" ? "tx.authx.emailOrg" : "tx.authx.emailPersonal") : authErrText(em.error);
+      hint.classList.toggle("is-bad", !!emailInput.value.trim() && !em.ok);
+    }
+    function paintPassword() {
+      var pw = pwInput.value;
+      var issues = A.passwordIssues(pw, { email: emailInput.value, name: $("#su-name").value });
+      var rules = { length: issues.indexOf("length") < 0 && issues.indexOf("tooLong") < 0,
+        classes: issues.indexOf("classes") < 0,
+        common: issues.indexOf("common") < 0 && issues.indexOf("containsEmail") < 0 && issues.indexOf("containsName") < 0 };
+      $$("#pw-checklist li").forEach(function (li) { li.classList.toggle("is-ok", !!rules[li.getAttribute("data-rule")]); });
+      var score = (rules.length ? 1 : 0) + (rules.classes ? 1 : 0) + (rules.common ? 1 : 0) + (pw.length >= 14 ? 1 : 0);
+      var fill = $("#pw-meter-fill");
+      if (fill) { fill.style.width = (pw ? Math.max(12, score * 25) : 0) + "%"; fill.className = score >= 3 ? "is-strong" : score === 2 ? "is-fair" : "is-weak"; }
+      var lab = $("#pw-strength-label");
+      if (lab) lab.textContent = pw ? t(score >= 3 ? "tx.authx.strengthStrong" : score === 2 ? "tx.authx.strengthFair" : "tx.authx.strengthWeak") : "";
+    }
+    emailInput.addEventListener("input", paintEmailType);
+    pwInput.addEventListener("input", paintPassword);
+    $("#su-name").addEventListener("input", paintPassword);
+
     var sf = $("#signup-form");
     sf.addEventListener("submit", function (ev) {
       ev.preventDefault(); clearErrors(sf);
@@ -384,18 +550,15 @@
       submitBtn.disabled = true;
       authSignup({ name: name, email: email, password: password, org: org, confirm: confirm }).then(function (res) {
         submitBtn.disabled = false;
-        if (res.ok) {
-          if (res.session) afterLogin(t("common.toasts.signedUp", { name: res.user.name }));
-          else {
-            // offline fallback path: open the local session synchronously
-            A.login(email, password);
-            afterLogin(t("common.toasts.signedUp", { name: res.user.name }));
-          }
-        }
-        else if (res.errors) {
-          Object.keys(res.errors).forEach(function (k) { fieldError(sf, k, t("signup.error." + k)); });
-          if (res.error === "STORAGE" || res.error === "EMAIL_TAKEN") formError(sf, t("signup.error." + res.error));
-        } else if (res.error) { formError(sf, t("signup.error." + res.error) !== "signup.error." + res.error ? t("signup.error." + res.error) : t("common.unknownError", { code: res.error })); }
+        if (res.ok && res.needsVerification) showVerify("#signup-verify", "#signup-form", res.email || email, res.resendAfterSec);
+        else if (res.ok && res.session) afterLogin(t("common.toasts.signedUp", { name: res.user.name }));
+        else if (res.errors && Object.keys(res.errors).length) {
+          Object.keys(res.errors).forEach(function (k) {
+            var code = res.errors[k];
+            fieldError(sf, k, k === "email" ? authErrText(code) : k === "password" ? authErrText("PASSWORD_WEAK") : t("signup.error." + k));
+          });
+          if (res.error === "EMAIL_TAKEN") formError(sf, t("signup.error.EMAIL_TAKEN"));
+        } else formError(sf, authErrText(res.error));
       });
     });
   }
@@ -2239,7 +2402,8 @@
           if (i === bestIdx) td0.appendChild(tag);
         }
         tr.appendChild(td0);
-        td(tr, row.oa != null ? fmt(row.oa * 100, 1) + "%" : t("ws.league.failed"), "num");
+        var oaCell = td(tr, row.oa != null ? fmt(row.oa * 100, 1) + "%" : t("ws.league.failed"), "num");
+        if (row.oa == null && row.error) { oaCell.title = row.error; tr.title = row.error; }
         td(tr, row.kappa != null ? fmt(row.kappa, 3) : "—", "num");
         tbody.appendChild(tr);
       });
@@ -2319,12 +2483,6 @@
     var th3 = el("th", null, secondUnitLabel()); th3.className = "num";
     var th4 = el("th", null, t("ws.results.percent")); th4.className = "num";
     trh.appendChild(th1); trh.appendChild(th2); trh.appendChild(th3); trh.appendChild(th4);
-    if (liveAcc) {
-      var th5 = el("th", null, t("ws.results.pa")); th5.className = "num";
-      var th6 = el("th", null, t("ws.results.ua")); th6.className = "num";
-      var th7 = el("th", null, t("ws.results.f1")); th7.className = "num";
-      trh.appendChild(th5); trh.appendChild(th6); trh.appendChild(th7);
-    }
     thead.appendChild(trh); table.appendChild(thead);
     var tbody = el("tbody");
     r.classes.forEach(function (c) {
@@ -2337,12 +2495,14 @@
       td0.appendChild(cell); tr.appendChild(td0);
       td(tr, feddan(c.areaM2), "num");
       td(tr, secondUnitValue(c.areaM2), "num");
-      var tdp = td(tr, fmt(c.percent, 1) + "%", "num");
+      var tdp = td(tr, fmt(c.percent, 1) + "%", "num share-cell");
       tdp.appendChild(barEl(c.percent, c.color, Math.max.apply(null, r.classes.map(function (x) { return x.percent; }))));
       if (liveAcc) {
-        td(tr, c.pa != null ? fmt(c.pa * 100, 1) + "%" : "—", "num");
-        td(tr, c.ua != null ? fmt(c.ua * 100, 1) + "%" : "—", "num");
-        td(tr, c.f1 != null ? fmt(c.f1, 3) : "—", "num");
+        var met = el("small", "class-metrics",
+          t("ws.results.pa") + " " + (c.pa != null ? fmt(c.pa * 100, 1) + "%" : "—") + " · " +
+          t("ws.results.ua") + " " + (c.ua != null ? fmt(c.ua * 100, 1) + "%" : "—") + " · " +
+          t("ws.results.f1") + " " + (c.f1 != null ? fmt(c.f1, 3) : "—"));
+        td0.appendChild(met);
       }
       tbody.appendChild(tr);
     });
@@ -3873,7 +4033,7 @@
     applyModeBadge();
     renderNavAuth();
     renderHome();
-    initAuthForms();
+    initAuthForms(); initChat();
     initMap();
     initUploadTab();
     initSamples();
@@ -4072,10 +4232,11 @@
       ["#tx2-set-email", "#set-email"], ["#tx2-set-unit", "#set-unit"], ["#tx2-set-theme", "#set-theme"],
       ["#tx2-set-cloud", "#set-cloud"], ["#tx2-set-basemap", "#set-basemap"], ["#tx2-set-opacity", "#set-opacity"]];
     map2.forEach(function (p) { var a = $(p[0]), b = $(p[1]); if (a && b) { if (b.value) a.value = b.value; else b.value = a.value; } });
-    // Display identity: demo credential keeps its real login domain internally,
-    // but the UI shows the TerraX identity (demo@terrax.app / Demo user).
-    var em = $("#tx2-set-email"); if (em && /@deltavision\.app$/i.test(em.value)) em.value = "demo@terrax.app";
-    var nm = $("#tx2-set-name"); if (nm && nm.value === "Demo") nm.value = "Demo user";
+    var sess0 = authSession();
+    if (sess0 && sess0.email === A.DEMO.email) {
+      var em = $("#tx2-set-email"); if (em) em.value = A.DEMO.email;
+      var nm = $("#tx2-set-name"); if (nm) nm.value = A.DEMO.name;
+    }
     var unitEl = $("#tx2-set-unit"); if (unitEl) unitEl.value = state.secondUnit || "km2";
     var themeEl = $("#tx2-set-theme"); if (themeEl && themeEl.value === "light") themeEl.value = "system";
     var algo = $("#tx2-set-algo");
@@ -4198,19 +4359,49 @@
     });
     // Help: search filters FAQ + topics, chips/topics drive the search
     var hs = $("#help-search");
+    var TOPIC_FAQ = { "getting-started": 0, "study-areas": 0, "levels-seasons": 2, "algorithms": 4, "accuracy-reports": 3, "account-data": 3 };
+    var CHIP_FAQ = { "upload shapefile": 0, "crop accuracy": 1, "export geotiff": 3, "feddan": 6 };
+    function normHelp(x) {
+      return String(x || "").toLowerCase().replace(/[\u064b-\u0652]/g, "").replace(/إ|أ|آ/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+    }
     function helpFilter(q) {
-      q = (q || "").trim().toLowerCase();
-      $$("#help-faq details").forEach(function (d) { d.hidden = !!q && d.textContent.toLowerCase().indexOf(q) < 0; });
-      $$("#tx2-help-topics [data-topic]").forEach(function (c) { c.hidden = !!q && c.textContent.toLowerCase().indexOf(q) < 0; });
+      var words = normHelp(q).split(/\s+/).filter(Boolean);
+      var anyFaq = false;
+      $$("#help-faq details").forEach(function (d) {
+        var hit = !words.length || words.some(function (w) { return normHelp(d.textContent).indexOf(w) >= 0; });
+        d.hidden = !hit; if (hit) anyFaq = true;
+      });
+      $$("#tx2-help-topics [data-topic]").forEach(function (c) {
+        c.hidden = !!words.length && !words.some(function (w) { return normHelp(c.textContent).indexOf(w) >= 0; });
+      });
+      return anyFaq;
+    }
+    function openFaq(idx) {
+      var items = $$("#help-faq details");
+      items.forEach(function (d, i) { d.hidden = false; d.open = i === idx; });
+      var target = items[idx];
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
     }
     if (hs) hs.addEventListener("input", function () { helpFilter(hs.value); });
     var hform = $("#tx2-help-search");
-    if (hform) hform.addEventListener("submit", function (ev) { ev.preventDefault(); helpFilter(hs ? hs.value : ""); var f = $("#help-faq"); if (f) f.scrollIntoView({ behavior: "smooth" }); });
+    if (hform) hform.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (helpFilter(hs ? hs.value : "")) {
+        var first = $$("#help-faq details").filter(function (d) { return !d.hidden; })[0];
+        if (first) { first.open = true; first.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      } else toast(t("common.noResults") !== "common.noResults" ? t("common.noResults") : (state.lang === "ar" ? "لا توجد نتائج مطابقة" : "No matching answers"));
+    });
     $$("[data-query]").forEach(function (chip) {
-      chip.addEventListener("click", function () { if (hs) { hs.value = chip.getAttribute("data-query"); helpFilter(hs.value); } });
+      chip.addEventListener("click", function () {
+        if (hs) hs.value = chip.textContent.trim();
+        openFaq(CHIP_FAQ[chip.getAttribute("data-query")] || 0);
+      });
     });
     $$("#tx2-help-topics [data-topic]").forEach(function (card) {
-      card.addEventListener("click", function () { var f = $("#help-faq"); if (f) f.scrollIntoView({ behavior: "smooth" }); });
+      card.setAttribute("tabindex", "0"); card.setAttribute("role", "button");
+      var go = function () { if (hs) hs.value = ""; openFaq(TOPIC_FAQ[card.getAttribute("data-topic")] || 0); };
+      card.addEventListener("click", go);
+      card.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } });
     });
     // Settings wiring
     $$("[data-anchor]").forEach(function (a) {

@@ -266,7 +266,19 @@
             <button class="btn btn-dark btn-lg btn-block" type="submit" data-i18n="login.submit"></button>
           </div>
           <p class="auth-or"><span data-i18n="tx.authOr"></span></p>
+          <div class="google-slot" id="google-login" hidden></div>
+          <p class="hint auth-verified-note" data-i18n="tx.authx.orVerified"></p>
         </form>
+        <section class="verify-panel" id="login-verify" hidden>
+          <h2 class="serif" data-i18n="tx.authx.verifyTitle"></h2>
+          <p class="lead verify-text"></p>
+          <div class="form-err verify-err" hidden></div>
+          <label class="field"><span data-i18n="tx.authx.code"></span>
+            <input class="verify-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" dir="ltr">
+          </label>
+          <div class="btn-row"><button class="btn btn-dark btn-lg btn-block verify-btn" type="button" data-i18n="tx.authx.verifyBtn"></button></div>
+          <p class="hint"><button class="link-btn verify-resend" type="button" data-i18n="tx.authx.resend"></button> · <span data-i18n="tx.authx.expires"></span></p>
+        </section>
         <div class="auth-alt"><span data-i18n="login.alt"></span> <a href="#/signup" data-i18n="login.toSignup"></a></div>
         <div class="demo-box">
           <div>
@@ -310,12 +322,19 @@
           <label class="field">
             <span data-i18n="signup.email"></span>
             <input type="email" id="su-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" data-i18n-ph="signup.emailPh">
+            <span class="field-hint email-type-hint" id="su-email-type"></span>
             <span class="field-err" data-err="email"></span>
           </label>
           <label class="field">
             <span data-i18n="signup.password"></span>
             <input type="password" id="su-password" name="password" autocomplete="new-password">
-            <span class="field-hint" data-i18n="signup.passwordHint"></span>
+            <span class="pw-meter" aria-hidden="true"><i id="pw-meter-fill"></i></span>
+            <span class="field-hint"><span id="pw-strength-label"></span></span>
+            <ul class="pw-checklist" id="pw-checklist">
+              <li data-rule="length" data-i18n="tx.authx.pwLength"></li>
+              <li data-rule="classes" data-i18n="tx.authx.pwClasses"></li>
+              <li data-rule="common" data-i18n="tx.authx.pwCommon"></li>
+            </ul>
             <span class="field-err" data-err="password"></span>
           </label>
           <label class="field">
@@ -331,7 +350,20 @@
           <div class="btn-row">
             <button class="btn btn-dark btn-lg btn-block" type="submit" data-i18n="signup.submit"></button>
           </div>
+          <p class="auth-or"><span data-i18n="tx.authOr"></span></p>
+          <div class="google-slot" id="google-signup" hidden></div>
+          <p class="hint auth-verified-note" data-i18n="tx.authx.orVerified"></p>
         </form>
+        <section class="verify-panel" id="signup-verify" hidden>
+          <h2 class="serif" data-i18n="tx.authx.verifyTitle"></h2>
+          <p class="lead verify-text"></p>
+          <div class="form-err verify-err" hidden></div>
+          <label class="field"><span data-i18n="tx.authx.code"></span>
+            <input class="verify-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" dir="ltr">
+          </label>
+          <div class="btn-row"><button class="btn btn-dark btn-lg btn-block verify-btn" type="button" data-i18n="tx.authx.verifyBtn"></button></div>
+          <p class="hint"><button class="link-btn verify-resend" type="button" data-i18n="tx.authx.resend"></button> · <span data-i18n="tx.authx.expires"></span></p>
+        </section>
         <div class="auth-alt"><span data-i18n="signup.alt"></span> <a href="#/login" data-i18n="signup.toLogin"></a></div>
         <p class="fineprint auth-note" data-i18n="signup.note"></p>
       </section>
@@ -1132,5 +1164,25 @@
 /*__I18N__*/
 /*__APP__*/
 </script>
+
+<div class="tx-chat" id="tx-chat">
+  <button class="tx-chat-fab" id="tx-chat-fab" type="button" aria-label="TerraX assistant" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="12" r="1.2" fill="currentColor"/><circle cx="12.5" cy="12" r="1.2" fill="currentColor"/><circle cx="16.5" cy="12" r="1.2" fill="currentColor"/></svg>
+  </button>
+  <section class="tx-chat-panel" id="tx-chat-panel" hidden aria-label="TerraX assistant">
+    <header><div><b data-i18n="tx.authx.chatTitle"></b><small data-i18n="tx.authx.chatSub"></small></div>
+      <button class="tx-chat-close" id="tx-chat-close" type="button" aria-label="Close">×</button></header>
+    <div class="tx-chat-msgs" id="tx-chat-msgs"></div>
+    <div class="tx-chat-chips" id="tx-chat-chips">
+      <button type="button" data-chat-chip="1" data-i18n="tx.authx.chatChip1"></button>
+      <button type="button" data-chat-chip="2" data-i18n="tx.authx.chatChip2"></button>
+      <button type="button" data-chat-chip="3" data-i18n="tx.authx.chatChip3"></button>
+    </div>
+    <form class="tx-chat-form" id="tx-chat-form">
+      <input id="tx-chat-input" maxlength="2000" autocomplete="off" data-i18n-ph="tx.authx.chatPh">
+      <button type="submit" data-i18n="tx.authx.chatSend"></button>
+    </form>
+  </section>
+</div>
 </body>
 </html>

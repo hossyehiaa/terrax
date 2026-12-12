@@ -270,7 +270,7 @@
 
     login: {
       back: "Back", title: "Welcome back", subtitle: "Log in to open the workspace and your run history.",
-      email: "E-mail", emailPh: "you@example.com", password: "Password",
+      email: "E-mail", emailPh: "you@university.edu.eg", password: "Password",
       submit: "Log in", alt: "New here?", toSignup: "Create an account",
       required: "This field is required",
       error: { BAD_CREDENTIALS: "Wrong e-mail or password.", STORAGE: "Could not reach the account service. Try again." },
@@ -280,7 +280,7 @@
     signup: {
       back: "Back", title: "Create your account", subtitle: "One minute, and the workspace is yours.",
       name: "Name", namePh: "Your name", org: "Organisation", orgPh: "Company, faculty, co-op…",
-      email: "E-mail", emailPh: "you@example.com", password: "Password", passwordHint: "At least 8 characters.",
+      email: "E-mail", emailPh: "you@university.edu.eg", password: "Password", passwordHint: "At least 10 characters, 3 character types.",
       confirm: "Confirm password", confirmPh: "Repeat the password",
       submit: "Create account", alt: "Already registered?", toLogin: "Log in",
       error: {
@@ -288,7 +288,7 @@
         password: "At least 8 characters.", confirm: "The two passwords do not match.",
         EMAIL_TAKEN: "This e-mail is already registered.", STORAGE: "Could not reach the account service. Try again."
       },
-      note: "Accounts are stored on the server; if it cannot be reached the account is kept in this browser only."
+      note: "Accounts require a verified e-mail. A 6-digit code is sent to your mailbox; unverified accounts cannot sign in."
     },
 
     ws: {
@@ -611,7 +611,38 @@
       authWelcome: "WELCOME BACK", authStarted: "GET STARTED",
       authForgot: "Forgot password?", authKeep: "Keep me signed in",
       authOr: "or", authTerms: "I agree to the project terms and privacy note.",
-      authRole: "Role", authLang: "Language"
+      authRole: "Role", authLang: "Language",
+      authx: {
+        verifyTitle: "Verify your e-mail", verifyText: "We sent a 6-digit code to {email}. Enter it to activate your account — no code, no access.",
+        code: "Verification code", verifyBtn: "Verify and enter", resend: "Resend code", resendIn: "Resend in {s}s",
+        codeSent: "A new code was sent.", expires: "The code expires in 10 minutes.",
+        google: "Continue with Google", orVerified: "Verified e-mail only — organizational or personal mailbox you own.",
+        emailOrg: "Organizational e-mail detected.", emailPersonal: "Personal e-mail detected — verification code required.",
+        pwLength: "At least 10 characters", pwClasses: "3 of: lowercase, uppercase, number, symbol", pwCommon: "Not a common password or your name/e-mail",
+        strengthWeak: "Weak", strengthFair: "Fair", strengthStrong: "Strong",
+        errEMAIL_FORMAT: "Enter a valid e-mail address.", errEMAIL_DISPOSABLE: "Disposable / temporary e-mail addresses are not allowed.",
+        errEMAIL_BLOCKED_DOMAIN: "This e-mail domain is not allowed.", errEMAIL_NO_MX: "This domain cannot receive e-mail (no mail server). Use a real mailbox you own.",
+        errEMAIL_DNS_RETRY: "Could not verify this domain right now. Check the address and try again.",
+        errEMAIL_NOT_VERIFIED: "This account is not verified yet. Enter the code sent to your e-mail.",
+        errEMAIL_DOMAIN_INVALID: "This account's e-mail domain is not valid, so sign-in is blocked.",
+        errEMAIL_SENDER_NOT_CONFIGURED: "E-mail verification is not configured on the server yet, so new accounts are paused. Use the demo or Google sign-in.",
+        errEMAIL_SEND_FAILED: "Could not send the verification e-mail. Try again shortly.",
+        errEMAIL_VERIFICATION_REQUIRED: "Accounts need a verified e-mail on the server. Reconnect and verify your mailbox.",
+        errCODE_INVALID: "Wrong verification code.", errCODE_EXPIRED: "The code expired. Request a new one.",
+        errCODE_ATTEMPTS_EXCEEDED: "Too many wrong codes. Request a new code.",
+        errACCOUNT_LOCKED: "Too many failed attempts. Try again in 15 minutes.",
+        errRATE_LIMITED: "Too many attempts. Wait a few minutes and try again.",
+        errGOOGLE_TOKEN_INVALID: "Google sign-in could not be verified.", errGOOGLE_EMAIL_UNVERIFIED: "Your Google e-mail is not verified.",
+        errGOOGLE_NOT_CONFIGURED: "Google sign-in is not configured yet.",
+        errPASSWORD_WEAK: "Password is too weak — follow the checklist below.", errORG: "Organization name is too long or invalid.",
+        verifiedBadge: "Verified", orgBadge: "Organizational", personalBadge: "Personal",
+        chatTitle: "TerraX assistant", chatSub: "Knows your account & runs", chatPh: "Ask about your runs, accuracy, exports…",
+        chatSend: "Send", chatHello: "Hi {name} — ask me about your saved runs, accuracy, seasons, or how to do anything in TerraX.",
+        chatLogin: "Sign in (or use the demo) so I can read your account and help you.",
+        chatNotConfigured: "The assistant is not configured on the server yet (missing GROQ_API_KEY).",
+        chatError: "The assistant could not answer right now. Try again shortly.",
+        chatChip1: "Summarize my last run", chatChip2: "Why is crop accuracy low?", chatChip3: "How do I export a GeoTIFF?"
+      }
     },
     tx2: {
       heroTitleA: "Crop maps of Borg El Arab, measured in",
@@ -1509,7 +1540,7 @@
 
     login: {
       back: "رجوع", title: "أهلًا بعودتك", subtitle: "سجّل دخولك لتفتح مساحة العمل وسجل تشغيلك.",
-      email: "البريد الإلكتروني", emailPh: "you@example.com", password: "كلمة المرور",
+      email: "البريد الإلكتروني", emailPh: "you@university.edu.eg", password: "كلمة المرور",
       submit: "تسجيل الدخول", alt: "أول مرة هنا؟", toSignup: "أنشئ حسابًا",
       required: "هذا الحقل مطلوب",
       error: { BAD_CREDENTIALS: "البريد أو كلمة المرور غير صحيحة.", STORAGE: "تعذّر الوصول إلى خدمة الحسابات. حاول مرة أخرى." },
@@ -1519,7 +1550,7 @@
     signup: {
       back: "رجوع", title: "أنشئ حسابك", subtitle: "دقيقة واحدة وتصبح مساحة العمل لك.",
       name: "الاسم", namePh: "اسمك", org: "الجهة", orgPh: "شركة، كلية، جمعية…",
-      email: "البريد الإلكتروني", emailPh: "you@example.com", password: "كلمة المرور", passwordHint: "8 أحرف على الأقل.",
+      email: "البريد الإلكتروني", emailPh: "you@university.edu.eg", password: "كلمة المرور", passwordHint: "10 أحرف على الأقل، و3 أنواع أحرف.",
       confirm: "تأكيد كلمة المرور", confirmPh: "أعد كتابة كلمة المرور",
       submit: "إنشاء الحساب", alt: "مسجل بالفعل؟", toLogin: "سجّل الدخول",
       error: {
@@ -1527,7 +1558,7 @@
         password: "8 أحرف على الأقل.", confirm: "كلمتا المرور غير متطابقتين.",
         EMAIL_TAKEN: "هذا البريد مسجل بالفعل.", STORAGE: "تعذّر الوصول إلى خدمة الحسابات. حاول مرة أخرى."
       },
-      note: "تُحفظ الحسابات على الخادم؛ وإن تعذّر الوصول إليه يُحفظ الحساب في هذا المتصفح فقط."
+      note: "الحسابات تتطلب بريدًا موثّقًا. يُرسل رمز من 6 أرقام إلى بريدك، والحساب غير الموثّق لا يستطيع الدخول."
     },
 
     ws: {
@@ -1851,7 +1882,38 @@
       authWelcome: "أهلًا بعودتك", authStarted: "ابدأ الآن",
       authForgot: "نسيت كلمة المرور؟", authKeep: "ابقني مسجلًا",
       authOr: "أو", authTerms: "أوافق على شروط المشروع وملاحظة الخصوصية.",
-      authRole: "الدور", authLang: "اللغة"
+      authRole: "الدور", authLang: "اللغة",
+      authx: {
+        verifyTitle: "تحقق من بريدك الإلكتروني", verifyText: "أرسلنا رمزًا من 6 أرقام إلى {email}. أدخله لتفعيل حسابك — بلا رمز لا يوجد دخول.",
+        code: "رمز التحقق", verifyBtn: "تحقق وادخل", resend: "إعادة إرسال الرمز", resendIn: "إعادة الإرسال بعد {s} ثانية",
+        codeSent: "تم إرسال رمز جديد.", expires: "ينتهي الرمز خلال 10 دقائق.",
+        google: "المتابعة باستخدام Google", orVerified: "بريد موثّق فقط — بريد جهة عمل/جامعة أو بريد شخصي تملكه فعلًا.",
+        emailOrg: "تم التعرف على بريد جهة/منظمة.", emailPersonal: "تم التعرف على بريد شخصي — رمز التحقق مطلوب.",
+        pwLength: "10 أحرف على الأقل", pwClasses: "3 من: صغير، كبير، رقم، رمز", pwCommon: "ليست كلمة شائعة ولا تحتوي اسمك/بريدك",
+        strengthWeak: "ضعيفة", strengthFair: "متوسطة", strengthStrong: "قوية",
+        errEMAIL_FORMAT: "أدخل بريدًا إلكترونيًا صحيحًا.", errEMAIL_DISPOSABLE: "البريد المؤقت/الوهمي غير مسموح به.",
+        errEMAIL_BLOCKED_DOMAIN: "نطاق البريد هذا غير مسموح به.", errEMAIL_NO_MX: "هذا النطاق لا يستقبل البريد (لا يوجد خادم بريد). استخدم بريدًا حقيقيًا تملكه.",
+        errEMAIL_DNS_RETRY: "تعذّر التحقق من النطاق الآن. راجع العنوان وحاول مرة أخرى.",
+        errEMAIL_NOT_VERIFIED: "هذا الحساب غير موثّق بعد. أدخل الرمز المرسل إلى بريدك.",
+        errEMAIL_DOMAIN_INVALID: "نطاق بريد هذا الحساب غير صالح، لذلك تم منع الدخول.",
+        errEMAIL_SENDER_NOT_CONFIGURED: "خدمة إرسال رموز التحقق غير مهيأة على الخادم بعد، فإنشاء الحسابات متوقف مؤقتًا. استخدم الحساب التجريبي أو Google.",
+        errEMAIL_SEND_FAILED: "تعذّر إرسال بريد التحقق. حاول بعد قليل.",
+        errEMAIL_VERIFICATION_REQUIRED: "الحسابات تحتاج بريدًا موثّقًا على الخادم. اتصل بالإنترنت ووثّق بريدك.",
+        errCODE_INVALID: "رمز التحقق غير صحيح.", errCODE_EXPIRED: "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.",
+        errCODE_ATTEMPTS_EXCEEDED: "محاولات خاطئة كثيرة. اطلب رمزًا جديدًا.",
+        errACCOUNT_LOCKED: "محاولات فاشلة كثيرة. حاول بعد 15 دقيقة.",
+        errRATE_LIMITED: "محاولات كثيرة. انتظر قليلًا وحاول مرة أخرى.",
+        errGOOGLE_TOKEN_INVALID: "تعذّر التحقق من تسجيل دخول Google.", errGOOGLE_EMAIL_UNVERIFIED: "بريد Google الخاص بك غير موثّق.",
+        errGOOGLE_NOT_CONFIGURED: "تسجيل دخول Google غير مهيأ بعد.",
+        errPASSWORD_WEAK: "كلمة المرور ضعيفة — اتبع القائمة بالأسفل.", errORG: "اسم الجهة طويل أو غير صالح.",
+        verifiedBadge: "موثّق", orgBadge: "جهة/منظمة", personalBadge: "شخصي",
+        chatTitle: "مساعد TerraX", chatSub: "يعرف حسابك وتشغيلاتك", chatPh: "اسأل عن تشغيلاتك أو الدقة أو التصدير…",
+        chatSend: "إرسال", chatHello: "أهلًا {name} — اسألني عن تشغيلاتك المحفوظة أو الدقة أو المواسم أو أي حاجة في TerraX.",
+        chatLogin: "سجّل دخولك (أو استخدم الحساب التجريبي) عشان أقدر أقرأ حسابك وأساعدك.",
+        chatNotConfigured: "المساعد غير مهيأ على الخادم بعد (GROQ_API_KEY غير موجود).",
+        chatError: "المساعد مقدرش يرد دلوقتي. جرّب بعد شوية.",
+        chatChip1: "لخّص آخر تشغيل ليا", chatChip2: "ليه دقة المحاصيل قليلة؟", chatChip3: "إزاي أصدّر GeoTIFF؟"
+      }
     },
     tx2: {
       heroTitleA: "خرائط محاصيل برج العرب، مقاسة",

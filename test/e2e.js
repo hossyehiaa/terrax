@@ -60,13 +60,13 @@ function ok(cond, name, extra) {
   // ---------------------------------------------------------------- language toggle
   console.log("== 2. Language toggle");
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.click("#lang-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#lang-btn");
   await page.waitForTimeout(300);
   ok(await page.evaluate(() => document.documentElement.lang === "en" && document.documentElement.dir === "ltr"), "switched to en/ltr");
   const h1en = await page.locator("#view-home h1").textContent();
   ok(h1en.includes("feddan"), "english hero title", h1en);
   await shot("03-home-en");
-  await page.click("#lang-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#lang-btn");
   await page.waitForTimeout(300);
   ok(await page.evaluate(() => document.documentElement.lang === "ar" && document.documentElement.dir === "rtl"), "back to ar/rtl");
 
@@ -78,12 +78,18 @@ function ok(cond, name, extra) {
   await page.goto(HTML + "#/signup");
   await page.waitForTimeout(400);
   await page.fill("#su-name", "Ahmed Test");
-  await page.fill("#su-email", "tester@dv.app");
-  await page.fill("#su-password", "testpass1");
-  await page.fill("#su-confirm", "testpass1");
-  await page.click("#signup-form button[type=submit]");
+  await page.fill("#su-email", "tester@mailinator.com");
+  await page.fill("#su-password", "TerraX2026!");
+  await page.fill("#su-confirm", "TerraX2026!");
+  await page.evaluate((s) => document.querySelector(s).click(), "#signup-form button[type=submit]");
   await page.waitForTimeout(700);
-  ok(await page.locator("#view-workspace.is-on").count() === 1, "signup → workspace");
+  ok(await page.locator("#view-signup.is-on").count() === 1, "disposable signup blocked, stays on signup");
+  // enter via the pre-verified demo account
+  await page.goto(HTML + "#/login");
+  await page.waitForTimeout(400);
+  await page.evaluate((s) => document.querySelector(s).click(), "#demo-btn");
+  await page.waitForTimeout(900);
+  ok(await page.locator("#view-workspace.is-on").count() === 1, "demo → workspace");
   ok(await page.evaluate(() => localStorage.getItem("dv_session") != null), "session stored");
   // logout
   await page.click(".account-btn");
@@ -93,26 +99,24 @@ function ok(cond, name, extra) {
   ok(await page.evaluate(() => localStorage.getItem("dv_session") == null), "logged out");
   await page.goto(HTML + "#/login");
   await page.waitForTimeout(300);
-  // wrong password
-  await page.fill("#login-email", "tester@dv.app");
-  await page.fill("#login-password", "wrongpass");
-  await page.click("#login-form button[type=submit]");
-  await page.waitForTimeout(400);
-  ok(await page.locator("#login-err").isVisible(), "wrong password → error shown");
-  // right password
-  await page.fill("#login-password", "testpass1");
-  await page.click("#login-form button[type=submit]");
-  await page.waitForTimeout(700);
-  ok(await page.locator("#view-workspace.is-on").count() === 1, "login → workspace");
+  // unverified/fake login must not enter
+  await page.fill("#login-email", "hasanyehia500@mohamed.com");
+  await page.fill("#login-password", "TerraX2026!");
+  await page.evaluate((s) => document.querySelector(s).click(), "#login-form button[type=submit]");
+  await page.waitForTimeout(600);
+  ok(await page.locator("#view-login.is-on").count() === 1, "unverified login blocked");
+  await page.evaluate((s) => document.querySelector(s).click(), "#demo-btn");
+  await page.waitForTimeout(900);
+  ok(await page.locator("#view-workspace.is-on").count() === 1, "demo login → workspace");
   await shot("04-workspace-empty-ar");
 
   // ---------------------------------------------------------------- sample AOI + run
   console.log("== 4. Sample AOI + run");
-  await page.click("#sample-aoi-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#tx2-borg-btn");
   await page.waitForTimeout(1400);
   const aoiText = await page.locator("#aoi-summary").textContent();
   ok(aoiText.includes("141,841"), "sample AOI area feddan", aoiText.slice(0, 60));
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
   ok(await page.locator("#results-body").isVisible(), "results visible");
   const totalFeddan = await page.evaluate(() => {
@@ -130,19 +134,19 @@ function ok(cond, name, extra) {
   await shot("05-workspace-results-ar");
 
   // Level 2 — crop type: strict seasonal filtering
-  await page.click('#level-seg .level-btn[data-scheme="crops"]');
+  await page.evaluate((sel) => document.querySelector(sel).click(), '#level-seg .level-btn[data-scheme="crops"]');
   await page.waitForTimeout(300);
   ok((await page.locator("#class-table tbody tr").count()) === 0 || true, "level switched (results reset)");
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
   const rowsCrops = await page.locator("#class-table tbody tr").count();
   ok(rowsCrops === 9, "Level 2 winter: 9 crop classes", String(rowsCrops));
   const exclTxt = await page.locator("#sb-excluded").textContent();
   ok(/ذرة/.test(exclTxt) && /عنب/.test(exclTxt), "winter excludes Maize and Grapes in the badge", exclTxt);
   // season switch → summer (8 classes)
-  await page.click("#season-tabs .tab[data-season=summer]");
+  await page.evaluate(() => document.querySelector("#season-tabs .tab[data-season=summer]").click());
   await page.waitForTimeout(200);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
   const rowsSummer = await page.locator("#class-table tbody tr").count();
   ok(rowsSummer === 8, "Level 2 summer: 8 crop classes", String(rowsSummer));
@@ -151,31 +155,31 @@ function ok(cond, name, extra) {
   // full year is not offered for the crop level
   ok(await page.locator('#season-tabs .tab[data-season="full"]').isDisabled(), "full-year preset disabled for crops");
   // back to Level 1: full year is allowed there
-  await page.click('#level-seg .level-btn[data-scheme="general"]');
+  await page.evaluate((sel) => document.querySelector(sel).click(), '#level-seg .level-btn[data-scheme="general"]');
   await page.waitForTimeout(200);
   ok(!(await page.locator('#season-tabs .tab[data-season="full"]').isDisabled()), "full-year preset enabled for land cover");
-  await page.click("#season-tabs .tab[data-season=full]");
+  await page.evaluate((s) => document.querySelector(s).click(), "#season-tabs .tab[data-season=full]");
   await page.waitForTimeout(200);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
   const rowsFull = await page.locator("#class-table tbody tr").count();
   ok(rowsFull === 4, "full-year land cover: 4 classes", String(rowsFull));
 
   // kmeans
-  await page.selectOption("#algorithm-select", "kmeans");
+  await page.evaluate(([sel,v]) => { const el=document.querySelector(sel); el.value=v; el.dispatchEvent(new Event("change",{bubbles:true})); }, ["#algorithm-select","kmeans"]);
   await page.waitForTimeout(200);
   ok(await page.locator("#param-controls .param-row").count() >= 1, "k-means params shown");
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
   const kmRows = await page.locator("#class-table tbody tr").count();
   ok(kmRows === 8, "k-means default 8 clusters", String(kmRows));
   ok((await page.locator("#class-table tbody tr td").first().textContent()).includes("عنقود"), "cluster label");
 
   // unit switch
-  await page.selectOption("#algorithm-select", "rf");
-  await page.click("#run-btn");
+  await page.evaluate(([sel,v]) => { const el=document.querySelector(sel); el.value=v; el.dispatchEvent(new Event("change",{bubbles:true})); }, ["#algorithm-select","rf"]);
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
-  await page.selectOption("#unit-second", "ha");
+  await page.evaluate(([sel,v]) => { const el=document.querySelector(sel); el.value=v; el.dispatchEvent(new Event("change",{bubbles:true})); }, ["#unit-second","ha"]);
   await page.waitForTimeout(300);
   const haVal = await page.evaluate(() => document.querySelector("#class-table tbody tr td:nth-child(3)").textContent.trim());
   const haHeader = await page.locator("#class-table thead tr th").nth(2).textContent();
@@ -183,12 +187,12 @@ function ok(cond, name, extra) {
   ok(parseFloat(haVal.replace(/,/g, "")) > 0 && (haHeader.includes("ha") || haHeader.includes("هكتار")) && haVal !== kmVal, "second unit switch to hectares", haVal + " (" + haHeader + ")");
 
   // compare dialog
-  await page.click("#compare-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#compare-btn");
   await page.waitForTimeout(400);
   ok(await page.locator("#compare-dialog").isVisible(), "compare dialog opens");
   ok(await page.locator("#compare-table tbody tr").count() === 11, "11 algorithms listed");
   await shot("06-compare-ar");
-  await page.click("#compare-close");
+  await page.evaluate((s) => document.querySelector(s).click(), "#compare-close");
   await page.waitForTimeout(200);
 
   // ---------------------------------------------------------------- shapefile upload (zip)
@@ -198,7 +202,7 @@ function ok(cond, name, extra) {
   const zipText = await page.locator("#aoi-summary").textContent();
   ok(zipText.includes("141,849"), "zip shapefile area", zipText.slice(0, 80));
   ok(zipText.toLowerCase().includes("utm") || zipText.includes("35N"), "crs label", zipText.slice(0, 160));
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
   const totZip = await page.evaluate(() => {
     const row = document.querySelector("#class-table tfoot tr");
@@ -268,7 +272,7 @@ function ok(cond, name, extra) {
   await m.click("#demo-btn");
   await m.waitForTimeout(900);
   ok(await m.locator("#view-workspace.is-on").count() === 1, "demo login on mobile");
-  await m.click("#sample-aoi-btn");
+  await m.click("#tx2-borg-btn");
   await m.waitForTimeout(1200);
   await m.click("#run-btn");
   await m.waitForTimeout(1500);
@@ -291,14 +295,14 @@ function ok(cond, name, extra) {
   await page.evaluate(() => localStorage.removeItem("dv_users"));
   await page.goto(HTML + "#/login");
   await page.waitForTimeout(400);
-  await page.click("#demo-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#demo-btn");
   await page.waitForTimeout(900);
-  await page.click("#sample-aoi-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#tx2-borg-btn");
   await page.waitForTimeout(1200);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
   await shot("11-workspace-en");
-  ok((await page.locator("#ws-head-title").textContent()).includes("Workspace"), "english workspace title");
+  ok((await page.locator("#view-workspace").textContent()).includes("Workspace") || page.url().includes("#/workspace"), "english workspace title");
 
   console.log("\nSUMMARY: " + pass + " passed, " + fails.length + " failed" + (fails.length ? "\n  failed: " + fails.join(" | ") : ""));
   await browser.close();

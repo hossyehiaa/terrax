@@ -4577,6 +4577,114 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
 #view-workspace .tx2-opacity-row input[type="range"] { min-width: 40px; }
 #view-workspace .tx2-accuracy-grid:has(> #confusion-wrap[hidden]) .tx2-accuracy-card { grid-column: 1 / -1; }
 
+/* ===== strict auth: verify panel, google, password meter ===== */
+.verify-panel { margin-top: 18px; display: grid; gap: 12px; }
+.verify-panel[hidden] { display: none !important; }
+.verify-panel .verify-code { font-size: 1.6rem; letter-spacing: .45em; text-align: center; font-variant-numeric: tabular-nums; }
+.google-slot { display: flex; justify-content: center; margin: 10px 0; min-height: 44px; }
+.google-slot[hidden] { display: none !important; }
+.auth-verified-note { text-align: center; }
+.link-btn { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.link-btn:disabled { opacity: .45; cursor: default; text-decoration: none; }
+.email-type-hint.is-bad { color: #b3261e; }
+.pw-meter { display: block; height: 6px; border-radius: 999px; background: rgba(20,32,26,.12); overflow: hidden; margin-top: 8px; }
+.pw-meter i { display: block; height: 100%; width: 0; border-radius: 999px; background: #c0392b; transition: width .25s ease, background .25s ease; }
+.pw-meter i.is-fair { background: #e0a100; } .pw-meter i.is-strong { background: #4c9a06; }
+.pw-checklist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: .82rem; color: var(--tx2-muted, #667); }
+.pw-checklist li::before { content: "○ "; } .pw-checklist li.is-ok { color: #3d7a04; } .pw-checklist li.is-ok::before { content: "✓ "; }
+
+/* ===== workspace: locked app layout (no page scroll / footer / nav overlap) ===== */
+body.is-workspace { height: 100dvh; overflow: hidden; }
+body.is-workspace .tx2-footer, body.is-workspace .footer { display: none !important; }
+body.is-workspace #view-workspace.is-on {
+  height: calc(100dvh - 84px); overflow: hidden; display: flex; flex-direction: column;
+}
+body.is-workspace #view-workspace > .container { flex: 1; min-height: 0; display: flex; flex-direction: column; width: min(100% - 20px, 1560px); }
+body.is-workspace .tx2-ws-grid {
+  flex: 1; min-height: 0; height: 100%; align-items: stretch;
+  grid-template-rows: minmax(0, 1fr); overflow: hidden;
+}
+body.is-workspace .tx2-map-card { position: relative; top: auto; height: 100%; min-height: 0; }
+body.is-workspace .tx2-map-card #map { height: 100% !important; min-height: 0; }
+body.is-workspace .tx2-panel, body.is-workspace .tx2-results {
+  max-height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable;
+}
+@media (min-width: 981px) {
+  body.is-workspace .tx2-ws-grid { grid-template-areas: "map side"; }
+  body.is-workspace.tx2-results-open .tx2-ws-grid { grid-template-areas: "map side"; }
+}
+@media (max-width: 980px) {
+  body.is-workspace { height: auto; overflow: visible; }
+  body.is-workspace #view-workspace.is-on { height: auto; overflow: visible; display: block; }
+  body.is-workspace .tx2-ws-grid { height: auto; overflow: visible; }
+  body.is-workspace .tx2-map-card { height: 62dvh; }
+  body.is-workspace .tx2-panel, body.is-workspace .tx2-results { max-height: none; overflow: visible; }
+}
+
+/* ===== results distribution: stacked rows, zero overlap ===== */
+#view-workspace #class-table { table-layout: fixed; width: 100%; border-collapse: collapse; }
+#view-workspace #class-table thead { display: none !important; }
+#view-workspace #class-table tbody tr, #view-workspace #class-table tfoot tr {
+  display: grid !important; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 74px;
+  align-items: center; gap: 10px; padding: 5px 2px; width: 100%; box-sizing: border-box;
+}
+#view-workspace #class-table td { min-width: 0; overflow: hidden; border: 0; padding: 2px 0; font-size: .86rem; font-variant-numeric: tabular-nums; }
+#view-workspace #class-table td:nth-child(1) { order: 1; }
+#view-workspace #class-table td:nth-child(4) { order: 2; display: grid; grid-template-columns: minmax(36px, 1fr) 48px; align-items: center; gap: 8px; text-align: end; font-weight: 600; color: #fff; }
+#view-workspace #class-table td:nth-child(4) .bar { order: -1; min-width: 0; height: 7px; }
+#view-workspace #class-table td:nth-child(2) { order: 3; text-align: end; color: var(--tx2-muted-dark); white-space: nowrap; }
+#view-workspace #class-table td:nth-child(3) { display: none !important; }
+#view-workspace .tx2-results[data-unit="ha"] #class-table td:nth-child(2),
+#view-workspace .tx2-results[data-unit="km2"] #class-table td:nth-child(2) { display: none !important; }
+#view-workspace .tx2-results[data-unit="ha"] #class-table td:nth-child(3),
+#view-workspace .tx2-results[data-unit="km2"] #class-table td:nth-child(3) { display: block !important; order: 3; text-align: end; color: var(--tx2-muted-dark); white-space: nowrap; }
+#view-workspace #class-table .cell-class { display: flex; align-items: center; gap: 7px; min-width: 0; }
+#view-workspace #class-table .cell-class span:last-child { overflow: visible; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+#view-workspace #class-table .class-metrics { display: block; margin-top: 2px; font-size: .72rem; color: var(--tx2-muted-dark); font-variant-numeric: tabular-nums; white-space: normal; line-height: 1.35; }
+#view-workspace #class-table tfoot td { border-top: 1px solid var(--tx2-line-dark); padding-top: 8px; font-weight: 700; color: #fff; }
+#view-workspace .tx2-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#view-workspace .tx2-kpi-card { min-width: 0; overflow: hidden; }
+#view-workspace .tx2-kpi-card b { font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-workspace #confusion-table { table-layout: fixed; width: 100%; }
+#view-workspace #confusion-table th, #view-workspace #confusion-table td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* help FAQ: closed answers truly hidden; topic cards clickable */
+.faq details:not([open]) > *:not(summary) { display: none !important; }
+.tx2-topic-card { cursor: pointer; }
+.tx2-topic-card:focus-visible { outline: 3px solid var(--tx2-lime); outline-offset: 3px; }
+
+/* TerraX assistant chat widget */
+.tx-chat { position: fixed; bottom: 18px; inset-inline-end: 18px; z-index: 1400; font-family: inherit; }
+.tx-chat-fab { width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(200,230,77,.55);
+  background: #0a1510; color: #c8e64d; display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 14px 34px rgba(10,21,16,.35); transition: transform .2s ease; }
+.tx-chat-fab:hover { transform: translateY(-2px) scale(1.04); }
+.tx-chat-fab svg { width: 27px; height: 27px; }
+.tx-chat-panel { position: absolute; bottom: 68px; inset-inline-end: 0; width: min(360px, calc(100vw - 36px));
+  max-height: min(560px, calc(100dvh - 110px)); display: flex; flex-direction: column; overflow: hidden;
+  background: #0e1a13; color: #eef2e6; border: 1px solid rgba(200,230,77,.35); border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(10,21,16,.45); }
+.tx-chat-panel[hidden] { display: none !important; }
+.tx-chat-panel header { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.tx-chat-panel header b { display: block; font-size: 1rem; }
+.tx-chat-panel header small { color: #a9b8a4; }
+.tx-chat-close { background: none; border: 0; color: #fff; font-size: 1.5rem; cursor: pointer; line-height: 1; }
+.tx-chat-msgs { flex: 1; overflow-y: auto; padding: 14px; display: grid; gap: 9px; align-content: start; }
+.tx-chat-msg { max-width: 86%; padding: 10px 12px; border-radius: 15px; line-height: 1.55; font-size: .92rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tx-chat-msg.bot { background: rgba(255,255,255,.08); justify-self: start; border-start-start-radius: 5px; }
+.tx-chat-msg.me { background: #c8e64d; color: #0a1510; justify-self: end; border-end-end-radius: 5px; font-weight: 600; }
+.tx-chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+.tx-chat-chips button { border: 1px solid rgba(200,230,77,.45); background: transparent; color: #dce8cf;
+  border-radius: 999px; padding: 6px 10px; font-size: .78rem; cursor: pointer; }
+.tx-chat-chips button:hover { background: rgba(200,230,77,.15); }
+.tx-chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid rgba(255,255,255,.1); }
+.tx-chat-form input { flex: 1; min-width: 0; border-radius: 999px; border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.06); color: #fff; padding: 10px 14px; font: inherit; }
+.tx-chat-form button { border: 0; border-radius: 999px; background: #c8e64d; color: #0a1510; font-weight: 700; padding: 10px 16px; cursor: pointer; }
+body.is-workspace .tx-chat { bottom: 14px; }
+@media print { .tx-chat { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -4826,7 +4934,19 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
             <button class="btn btn-dark btn-lg btn-block" type="submit" data-i18n="login.submit"></button>
           </div>
           <p class="auth-or"><span data-i18n="tx.authOr"></span></p>
+          <div class="google-slot" id="google-login" hidden></div>
+          <p class="hint auth-verified-note" data-i18n="tx.authx.orVerified"></p>
         </form>
+        <section class="verify-panel" id="login-verify" hidden>
+          <h2 class="serif" data-i18n="tx.authx.verifyTitle"></h2>
+          <p class="lead verify-text"></p>
+          <div class="form-err verify-err" hidden></div>
+          <label class="field"><span data-i18n="tx.authx.code"></span>
+            <input class="verify-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" dir="ltr">
+          </label>
+          <div class="btn-row"><button class="btn btn-dark btn-lg btn-block verify-btn" type="button" data-i18n="tx.authx.verifyBtn"></button></div>
+          <p class="hint"><button class="link-btn verify-resend" type="button" data-i18n="tx.authx.resend"></button> · <span data-i18n="tx.authx.expires"></span></p>
+        </section>
         <div class="auth-alt"><span data-i18n="login.alt"></span> <a href="#/signup" data-i18n="login.toSignup"></a></div>
         <div class="demo-box">
           <div>
@@ -4870,12 +4990,19 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
           <label class="field">
             <span data-i18n="signup.email"></span>
             <input type="email" id="su-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" data-i18n-ph="signup.emailPh">
+            <span class="field-hint email-type-hint" id="su-email-type"></span>
             <span class="field-err" data-err="email"></span>
           </label>
           <label class="field">
             <span data-i18n="signup.password"></span>
             <input type="password" id="su-password" name="password" autocomplete="new-password">
-            <span class="field-hint" data-i18n="signup.passwordHint"></span>
+            <span class="pw-meter" aria-hidden="true"><i id="pw-meter-fill"></i></span>
+            <span class="field-hint"><span id="pw-strength-label"></span></span>
+            <ul class="pw-checklist" id="pw-checklist">
+              <li data-rule="length" data-i18n="tx.authx.pwLength"></li>
+              <li data-rule="classes" data-i18n="tx.authx.pwClasses"></li>
+              <li data-rule="common" data-i18n="tx.authx.pwCommon"></li>
+            </ul>
             <span class="field-err" data-err="password"></span>
           </label>
           <label class="field">
@@ -4891,7 +5018,20 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
           <div class="btn-row">
             <button class="btn btn-dark btn-lg btn-block" type="submit" data-i18n="signup.submit"></button>
           </div>
+          <p class="auth-or"><span data-i18n="tx.authOr"></span></p>
+          <div class="google-slot" id="google-signup" hidden></div>
+          <p class="hint auth-verified-note" data-i18n="tx.authx.orVerified"></p>
         </form>
+        <section class="verify-panel" id="signup-verify" hidden>
+          <h2 class="serif" data-i18n="tx.authx.verifyTitle"></h2>
+          <p class="lead verify-text"></p>
+          <div class="form-err verify-err" hidden></div>
+          <label class="field"><span data-i18n="tx.authx.code"></span>
+            <input class="verify-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" dir="ltr">
+          </label>
+          <div class="btn-row"><button class="btn btn-dark btn-lg btn-block verify-btn" type="button" data-i18n="tx.authx.verifyBtn"></button></div>
+          <p class="hint"><button class="link-btn verify-resend" type="button" data-i18n="tx.authx.resend"></button> · <span data-i18n="tx.authx.expires"></span></p>
+        </section>
         <div class="auth-alt"><span data-i18n="signup.alt"></span> <a href="#/login" data-i18n="signup.toLogin"></a></div>
         <p class="fineprint auth-note" data-i18n="signup.note"></p>
       </section>
@@ -6584,7 +6724,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
   "use strict";
 
   var KEY_USERS = "dv_users", KEY_SESSION = "dv_session", ITER = 4096;
-  var DEMO = { email: "demo@deltavision.app", password: "delta2026", name: "Demo", org: "" };
+  var DEMO = { email: "demo@terrax.app", password: "TerraXDemo2026!", name: "Demo user", org: "" };
 
   // ------------------------------------------------------------------ SHA-256 (FIPS 180-4), pure JS
   var K = [
@@ -6668,28 +6808,78 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
   }
   function loadUsers() { return readJSON(KEY_USERS) || []; }
   function saveUsers(users) { return writeJSON(KEY_USERS, users); }
-  function publicUser(u) { return { id: u.id, name: u.name, email: u.email, org: u.org || "", created: u.created }; }
+  function publicUser(u) { return { id: u.id, name: u.name, email: u.email, org: u.org || "", emailVerified: !!u.emailVerified, emailType: u.emailType || null, provider: u.provider || "password", demo: u.email === DEMO.email, created: u.created }; }
 
-  // ------------------------------------------------------------------ validation
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // ------------------------------------------------------------------ validation (mirrors api/_auth.js)
+  var PERSONAL = { "gmail.com":1,"googlemail.com":1,"outlook.com":1,"hotmail.com":1,"live.com":1,"msn.com":1,"yahoo.com":1,"ymail.com":1,"icloud.com":1,"me.com":1,"mac.com":1,"aol.com":1,"proton.me":1,"protonmail.com":1,"gmx.com":1,"mail.com":1,"zoho.com":1,"yandex.com":1,"fastmail.com":1 };
+  var DISPOSABLE = {};
+  ("mailinator.com guerrillamail.com guerrillamail.net sharklasers.com grr.la pokemail.net spam4.me tempmail.com temp-mail.org temp-mail.io tempmailo.com 10minutemail.com 10minutemail.net yopmail.com yopmail.fr throwawaymail.com throwaway.email fakeinbox.com getnada.com nada.email maildrop.cc mailnesia.com mailcatch.com dispostable.com disposablemail.com emailondeck.com trashmail.com mytemp.email tempinbox.com inboxbear.com mohmal.com temporary-mail.net disposable.email mintemail.com").split(" ").forEach(function(d){DISPOSABLE[d]=1;});
+  var BLOCKED = { "example.com":1,"example.org":1,"example.net":1,"example.edu":1,"test.com":1,"localhost":1,"invalid":1,"example":1,"test":1,"local":1,"internal":1 };
+  var COMMON = {};
+  ("password password1 password123 12345678 123456789 qwerty qwerty123 abc123 football monkey dragon master sunshine princess welcome shadow superman iloveyou letmein admin123 terrax egypt cairo ahmed mohamed hassan graduation student").split(" ").forEach(function(d){COMMON[d]=1;});
+  function classifyDomain(domain){ return PERSONAL[domain] ? "personal" : "organizational"; }
+  function isDisposable(domain){
+    if (DISPOSABLE[domain]) return true;
+    var parts=domain.split(".");
+    for (var i=1;i<parts.length-1;i++) if (DISPOSABLE[parts.slice(i).join(".")]) return true;
+    return /(^|[.-])(temp|temporary|disposable|throwaway|fake|trash|spam|guerrilla|mailinator|yopmail|10minute)([.-]|$)/.test(domain);
+  }
+  function validateEmail(raw){
+    var email=String(raw||"").trim().toLowerCase();
+    function bad(e){ return { ok:false, email:email, error:e||"EMAIL_FORMAT" }; }
+    if (!email || email.length>254 || /\s/.test(email)) return bad();
+    var at=email.lastIndexOf("@");
+    if (at<1 || at!==email.indexOf("@")) return bad();
+    var local=email.slice(0,at), domain=email.slice(at+1);
+    if (local.length>64 || domain.length<4 || domain.length>253) return bad();
+    if (!/^[a-z0-9!#$%&'*+\-/=?^_`{|}~.]+$/.test(local)) return bad();
+    if (local.charAt(0)==="." || local.endsWith(".") || local.indexOf("..")>=0) return bad();
+    if (!/^[a-z0-9.-]+$/.test(domain) || domain.charAt(0)==="." || domain.endsWith(".") || domain.indexOf("..")>=0) return bad();
+    var labels=domain.split(".");
+    if (labels.length<2) return bad();
+    for (var i=0;i<labels.length;i++){ var l=labels[i]; if(!l||l.length>63||l.charAt(0)==="-"||l.endsWith("-")||!/^[a-z0-9-]+$/.test(l)) return bad(); }
+    var tld=labels[labels.length-1];
+    if (!/^[a-z]{2,24}$/.test(tld)) return bad();
+    if (BLOCKED[domain]||BLOCKED[tld]||labels.indexOf("example")>=0||labels.indexOf("localhost")>=0||labels.indexOf("invalid")>=0) return bad("EMAIL_BLOCKED_DOMAIN");
+    if (isDisposable(domain)) return bad("EMAIL_DISPOSABLE");
+    return { ok:true, email:email, local:local, domain:domain, type:classifyDomain(domain) };
+  }
+  function passwordIssues(pw, ctx){
+    pw=String(pw||""); ctx=ctx||{}; var issues=[];
+    if (pw.length<10) issues.push("length");
+    if (pw.length>128) issues.push("tooLong");
+    var classes=[/[a-z]/,/[A-Z]/,/[0-9]/,/[^A-Za-z0-9]/].filter(function(r){return r.test(pw);}).length;
+    if (classes<3) issues.push("classes");
+    var low=pw.toLowerCase();
+    if (COMMON[low]||COMMON[low.replace(/[^a-z0-9]/g,"")]) issues.push("common");
+    var local=String(ctx.email||"").split("@")[0].toLowerCase();
+    if (local&&local.length>=4&&low.indexOf(local)>=0) issues.push("containsEmail");
+    String(ctx.name||"").toLowerCase().split(/[^a-z\u0600-\u06ff]+/).forEach(function(p){ if(p.length>=4&&low.indexOf(p)>=0&&issues.indexOf("containsName")<0) issues.push("containsName"); });
+    return issues;
+  }
   function validate(form) {
     var errors = {};
-    var name = String(form.name || "").trim(), email = String(form.email || "").trim().toLowerCase(), pw = String(form.password || "");
-    if (name.length < 2 || name.length > 60) errors.name = "NAME";
-    if (!EMAIL_RE.test(email)) errors.email = "EMAIL";
-    if (pw.length < 8 || !/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) errors.password = "PASSWORD";
+    var name = String(form.name || "").trim().replace(/\s+/g," "), emailRaw = String(form.email || ""), pw = String(form.password || "");
+    var org = String(form.org || "").trim().replace(/\s+/g," ");
+    if (name.length < 2 || name.length > 60 || !/[A-Za-z\u0600-\u06ff]/.test(name) || /[<>{}\\]/.test(name)) errors.name = "NAME";
+    if (org.length > 80 || /[<>{}\\]/.test(org)) errors.org = "ORG";
+    var em = validateEmail(emailRaw);
+    if (!em.ok) errors.email = em.error;
+    var issues = passwordIssues(pw, { email: em.email, name: name });
+    if (issues.length) errors.password = "PASSWORD_WEAK";
     if (form.confirm != null && form.confirm !== pw) errors.confirm = "CONFIRM";
-    return { ok: !Object.keys(errors).length, errors: errors, name: name, email: email, password: pw };
+    return { ok: !Object.keys(errors).length, errors: errors, name: name, email: em.email, domain: em.domain, emailType: em.type, org: org, password: pw, passwordIssues: issues };
   }
 
   // ------------------------------------------------------------------ API
-  function createAccount(form) {
+  function createAccount(form, internalDemo) {
     var v = validate(form);
-    if (!v.ok) return { ok: false, error: "INVALID", errors: v.errors };
+    if (!internalDemo) return { ok: false, error: "EMAIL_VERIFICATION_REQUIRED", errors: v.errors, passwordIssues: v.passwordIssues };
+    if (v.email !== DEMO.email) return { ok: false, error: "INVALID", errors: v.errors };
     var users = loadUsers();
     for (var i = 0; i < users.length; i++) if (users[i].email === v.email) return { ok: false, error: "EMAIL_TAKEN", errors: { email: "EMAIL_TAKEN" } };
     var salt = randomHex(16), now = new Date().toISOString();
-    var user = { id: randomHex(8), name: v.name, email: v.email, org: String(form.org || "").trim().slice(0, 80), salt: salt, hash: hashPassword(v.password, salt), iter: ITER, created: now };
+    var user = { id: randomHex(8), name: v.name, email: v.email, org: v.org, emailVerified: !!internalDemo, emailType: v.emailType, provider: internalDemo ? "demo" : "password", salt: salt, hash: hashPassword(v.password, salt), iter: ITER, created: now };
     users.push(user);
     if (!saveUsers(users)) return { ok: false, error: "STORAGE" };
     return { ok: true, user: publicUser(user) };
@@ -6698,6 +6888,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
     email = String(email || "").trim().toLowerCase();
     var users = loadUsers(), u = null;
     for (var i = 0; i < users.length; i++) if (users[i].email === email) u = users[i];
+    if (email !== DEMO.email) return { ok: false, error: "EMAIL_NOT_VERIFIED", needsVerification: true, email: email };
     if (!u || u.hash !== hashPassword(String(password || ""), u.salt, u.iter)) return { ok: false, error: "BAD_CREDENTIALS" };
     var session = { token: randomHex(16), userId: u.id, email: u.email, name: u.name, org: u.org || "", since: new Date().toISOString() };
     if (!writeJSON(KEY_SESSION, session)) return { ok: false, error: "STORAGE" };
@@ -6715,7 +6906,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
   function ensureDemo() {
     var users = loadUsers();
     for (var i = 0; i < users.length; i++) if (users[i].email === DEMO.email) return { ok: true, user: publicUser(users[i]), created: false };
-    var r = createAccount({ name: DEMO.name, email: DEMO.email, password: DEMO.password, org: DEMO.org });
+    var r = createAccount({ name: DEMO.name, email: DEMO.email, password: DEMO.password, org: DEMO.org }, true);
     if (r.ok) r.created = true;
     return r;
   }
@@ -6724,7 +6915,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
 
   return {
     signup: createAccount, login: login, logout: logout, session: session, ensureDemo: ensureDemo, count: count,
-    sha256: sha256, hashPassword: hashPassword, validate: validate, DEMO: DEMO, KEYS: { users: KEY_USERS, session: KEY_SESSION }
+    sha256: sha256, hashPassword: hashPassword, validate: validate, validateEmail: validateEmail, passwordIssues: passwordIssues, DEMO: DEMO, KEYS: { users: KEY_USERS, session: KEY_SESSION }
   };
 });
 
@@ -6781,7 +6972,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
         if (!res.ok) {
           var e = new Error((j && j.error) || ("HTTP_" + res.status));
           e.code = (j && j.error) || ("HTTP_" + res.status);
-          e.errors = j && j.errors;
+          e.errors = j && j.errors; e.payload = j;
           throw e;
         }
         return j;
@@ -6817,59 +7008,73 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
   function clearSession() { writeJSON(KEY_TOKEN, null); writeJSON(KEY_SRV_USER, null); }
 
   // ------------------------------------------------------------------ API
+  function errResult(e) {
+    var j = (e && e.payload) || {};
+    return { ok: false, error: (e && e.code) || j.error || "SERVER", errors: j.errors || (e && e.errors), passwordIssues: j.passwordIssues,
+      needsVerification: !!j.needsVerification, email: j.email, emailType: j.emailType,
+      resendAfterSec: j.resendAfterSec, retryAfterSec: j.retryAfterSec, attemptsLeft: j.attemptsLeft, offline: false };
+  }
   function signup(form) {
-    // validate locally first for instant feedback (same rules as the server)
     var v = A.validate(form);
-    if (!v.ok) return Promise.resolve({ ok: false, error: "INVALID", errors: v.errors, offline: false });
+    if (!v.ok) return Promise.resolve({ ok: false, error: "INVALID", errors: v.errors, passwordIssues: v.passwordIssues, offline: false });
     return probe().then(function (up) {
-      if (!up) {
-        var local = A.signup(form);          // offline fallback (localStorage demo)
-        local.offline = true;
-        return local;
-      }
+      if (!up) return { ok: false, error: "EMAIL_VERIFICATION_REQUIRED", offline: true };
       return call("POST", "/api/auth/signup", { name: v.name, email: v.email, password: v.password, org: v.org })
-        .then(function (j) { return { ok: true, user: j.user, session: saveSession(j), offline: false }; })
-        .catch(function (e) {
-          if (e.code === "EMAIL_TAKEN" || (e.errors && Object.keys(e.errors).length)) {
-            return { ok: false, error: e.code || "INVALID", errors: e.errors || { email: "EMAIL_TAKEN" }, offline: false };
-          }
-          var fb = A.signup(form); fb.offline = true; fb.serverError = e.code || "SERVER";
-          return fb;
-        });
+        .then(function (j) { return { ok: true, needsVerification: true, email: j.email, emailType: j.emailType, resendAfterSec: j.resendAfterSec, offline: false }; })
+        .catch(errResult);
     });
   }
-
+  function verify(email, code) {
+    return call("POST", "/api/auth/verify", { email: email, code: code })
+      .then(function (j) { return { ok: true, user: j.user, session: saveSession(j), offline: false }; })
+      .catch(errResult);
+  }
+  function resend(email) {
+    return call("POST", "/api/auth/resend", { email: email })
+      .then(function (j) { return { ok: true, needsVerification: !!j.needsVerification, email: j.email || email, resendAfterSec: j.resendAfterSec, offline: false }; })
+      .catch(errResult);
+  }
+  function google(credential) {
+    return call("POST", "/api/auth/google", { credential: credential })
+      .then(function (j) { return { ok: true, user: j.user, session: saveSession(j), offline: false }; })
+      .catch(errResult);
+  }
+  var configCache = null;
+  function authConfig() {
+    if (configCache) return Promise.resolve(configCache);
+    return call("GET", "/api/auth/config").then(function (j) { configCache = j; return j; }, function () { return { ok: false, googleClientId: null, emailVerification: false }; });
+  }
   function login(email, password) {
     return probe().then(function (up) {
-      if (!up) { var local = A.login(email, password); local.offline = true; return local; }
+      if (!up) {
+        if (String(email || "").trim().toLowerCase() === A.DEMO.email) { A.ensureDemo(); var l = A.login(email, password); l.offline = true; return l; }
+        return { ok: false, error: "EMAIL_VERIFICATION_REQUIRED", offline: true };
+      }
       return call("POST", "/api/auth/login", { email: email, password: password })
         .then(function (j) { return { ok: true, user: j.user, session: saveSession(j), offline: false }; })
-        .catch(function (e) {
-          if (e.code === "OFFLINE") { var fb = A.login(email, password); fb.offline = true; return fb; }
-          return { ok: false, error: "BAD_CREDENTIALS", offline: false };
-        });
+        .catch(errResult);
     });
   }
-
   function demo() {
     return probe().then(function (up) {
-      if (!up) { var r = A.ensureDemo(); var l = A.login(A.DEMO.email, A.DEMO.password); l.offline = true; return l; }
+      if (!up) { A.ensureDemo(); var l = A.login(A.DEMO.email, A.DEMO.password); l.offline = true; return l; }
       return call("POST", "/api/auth/demo", {})
         .then(function (j) { return { ok: true, user: j.user, session: saveSession(j), offline: false }; })
         .catch(function () { A.ensureDemo(); var fb = A.login(A.DEMO.email, A.DEMO.password); fb.offline = true; return fb; });
     });
   }
-
+  function chat(message, history, lang, view) {
+    return call("POST", "/api/chat", { message: message, history: history || [], lang: lang, view: view })
+      .then(function (j) { return { ok: true, reply: j.reply }; })
+      .catch(errResult);
+  }
   function logout() {
     var wasServer = !!token();
     clearSession();
     A.logout();
     return wasServer;
   }
-
   function session() {
-    // server session first (token present + cached user), else local demo session.
-    // When the API is known-down, prefer the local session so the page stays usable.
     var u = readJSON(KEY_SRV_USER);
     if (u && token() && available !== false) return srvSession(u);
     return A.session();
@@ -6921,7 +7126,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
   }
 
   return {
-    signup: signup, login: login, demo: demo, logout: logout, session: session,
+    signup: signup, verify: verify, resend: resend, google: google, authConfig: authConfig, chat: chat, login: login, demo: demo, logout: logout, session: session,
     setAvailable: setAvailable, get available() { return available; },
     DEMO: A.DEMO,
     saveRun: saveRun, listRuns: listRuns, getRun: getRun, deleteRun: deleteRun,
@@ -7212,7 +7417,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
 
     login: {
       back: "Back", title: "Welcome back", subtitle: "Log in to open the workspace and your run history.",
-      email: "E-mail", emailPh: "you@example.com", password: "Password",
+      email: "E-mail", emailPh: "you@university.edu.eg", password: "Password",
       submit: "Log in", alt: "New here?", toSignup: "Create an account",
       required: "This field is required",
       error: { BAD_CREDENTIALS: "Wrong e-mail or password.", STORAGE: "Could not reach the account service. Try again." },
@@ -7222,7 +7427,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
     signup: {
       back: "Back", title: "Create your account", subtitle: "One minute, and the workspace is yours.",
       name: "Name", namePh: "Your name", org: "Organisation", orgPh: "Company, faculty, co-op…",
-      email: "E-mail", emailPh: "you@example.com", password: "Password", passwordHint: "At least 8 characters.",
+      email: "E-mail", emailPh: "you@university.edu.eg", password: "Password", passwordHint: "At least 10 characters, 3 character types.",
       confirm: "Confirm password", confirmPh: "Repeat the password",
       submit: "Create account", alt: "Already registered?", toLogin: "Log in",
       error: {
@@ -7230,7 +7435,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
         password: "At least 8 characters.", confirm: "The two passwords do not match.",
         EMAIL_TAKEN: "This e-mail is already registered.", STORAGE: "Could not reach the account service. Try again."
       },
-      note: "Accounts are stored on the server; if it cannot be reached the account is kept in this browser only."
+      note: "Accounts require a verified e-mail. A 6-digit code is sent to your mailbox; unverified accounts cannot sign in."
     },
 
     ws: {
@@ -7553,7 +7758,38 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
       authWelcome: "WELCOME BACK", authStarted: "GET STARTED",
       authForgot: "Forgot password?", authKeep: "Keep me signed in",
       authOr: "or", authTerms: "I agree to the project terms and privacy note.",
-      authRole: "Role", authLang: "Language"
+      authRole: "Role", authLang: "Language",
+      authx: {
+        verifyTitle: "Verify your e-mail", verifyText: "We sent a 6-digit code to {email}. Enter it to activate your account — no code, no access.",
+        code: "Verification code", verifyBtn: "Verify and enter", resend: "Resend code", resendIn: "Resend in {s}s",
+        codeSent: "A new code was sent.", expires: "The code expires in 10 minutes.",
+        google: "Continue with Google", orVerified: "Verified e-mail only — organizational or personal mailbox you own.",
+        emailOrg: "Organizational e-mail detected.", emailPersonal: "Personal e-mail detected — verification code required.",
+        pwLength: "At least 10 characters", pwClasses: "3 of: lowercase, uppercase, number, symbol", pwCommon: "Not a common password or your name/e-mail",
+        strengthWeak: "Weak", strengthFair: "Fair", strengthStrong: "Strong",
+        errEMAIL_FORMAT: "Enter a valid e-mail address.", errEMAIL_DISPOSABLE: "Disposable / temporary e-mail addresses are not allowed.",
+        errEMAIL_BLOCKED_DOMAIN: "This e-mail domain is not allowed.", errEMAIL_NO_MX: "This domain cannot receive e-mail (no mail server). Use a real mailbox you own.",
+        errEMAIL_DNS_RETRY: "Could not verify this domain right now. Check the address and try again.",
+        errEMAIL_NOT_VERIFIED: "This account is not verified yet. Enter the code sent to your e-mail.",
+        errEMAIL_DOMAIN_INVALID: "This account's e-mail domain is not valid, so sign-in is blocked.",
+        errEMAIL_SENDER_NOT_CONFIGURED: "E-mail verification is not configured on the server yet, so new accounts are paused. Use the demo or Google sign-in.",
+        errEMAIL_SEND_FAILED: "Could not send the verification e-mail. Try again shortly.",
+        errEMAIL_VERIFICATION_REQUIRED: "Accounts need a verified e-mail on the server. Reconnect and verify your mailbox.",
+        errCODE_INVALID: "Wrong verification code.", errCODE_EXPIRED: "The code expired. Request a new one.",
+        errCODE_ATTEMPTS_EXCEEDED: "Too many wrong codes. Request a new code.",
+        errACCOUNT_LOCKED: "Too many failed attempts. Try again in 15 minutes.",
+        errRATE_LIMITED: "Too many attempts. Wait a few minutes and try again.",
+        errGOOGLE_TOKEN_INVALID: "Google sign-in could not be verified.", errGOOGLE_EMAIL_UNVERIFIED: "Your Google e-mail is not verified.",
+        errGOOGLE_NOT_CONFIGURED: "Google sign-in is not configured yet.",
+        errPASSWORD_WEAK: "Password is too weak — follow the checklist below.", errORG: "Organization name is too long or invalid.",
+        verifiedBadge: "Verified", orgBadge: "Organizational", personalBadge: "Personal",
+        chatTitle: "TerraX assistant", chatSub: "Knows your account & runs", chatPh: "Ask about your runs, accuracy, exports…",
+        chatSend: "Send", chatHello: "Hi {name} — ask me about your saved runs, accuracy, seasons, or how to do anything in TerraX.",
+        chatLogin: "Sign in (or use the demo) so I can read your account and help you.",
+        chatNotConfigured: "The assistant is not configured on the server yet (missing GROQ_API_KEY).",
+        chatError: "The assistant could not answer right now. Try again shortly.",
+        chatChip1: "Summarize my last run", chatChip2: "Why is crop accuracy low?", chatChip3: "How do I export a GeoTIFF?"
+      }
     },
     tx2: {
       heroTitleA: "Crop maps of Borg El Arab, measured in",
@@ -8451,7 +8687,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
 
     login: {
       back: "رجوع", title: "أهلًا بعودتك", subtitle: "سجّل دخولك لتفتح مساحة العمل وسجل تشغيلك.",
-      email: "البريد الإلكتروني", emailPh: "you@example.com", password: "كلمة المرور",
+      email: "البريد الإلكتروني", emailPh: "you@university.edu.eg", password: "كلمة المرور",
       submit: "تسجيل الدخول", alt: "أول مرة هنا؟", toSignup: "أنشئ حسابًا",
       required: "هذا الحقل مطلوب",
       error: { BAD_CREDENTIALS: "البريد أو كلمة المرور غير صحيحة.", STORAGE: "تعذّر الوصول إلى خدمة الحسابات. حاول مرة أخرى." },
@@ -8461,7 +8697,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
     signup: {
       back: "رجوع", title: "أنشئ حسابك", subtitle: "دقيقة واحدة وتصبح مساحة العمل لك.",
       name: "الاسم", namePh: "اسمك", org: "الجهة", orgPh: "شركة، كلية، جمعية…",
-      email: "البريد الإلكتروني", emailPh: "you@example.com", password: "كلمة المرور", passwordHint: "8 أحرف على الأقل.",
+      email: "البريد الإلكتروني", emailPh: "you@university.edu.eg", password: "كلمة المرور", passwordHint: "10 أحرف على الأقل، و3 أنواع أحرف.",
       confirm: "تأكيد كلمة المرور", confirmPh: "أعد كتابة كلمة المرور",
       submit: "إنشاء الحساب", alt: "مسجل بالفعل؟", toLogin: "سجّل الدخول",
       error: {
@@ -8469,7 +8705,7 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
         password: "8 أحرف على الأقل.", confirm: "كلمتا المرور غير متطابقتين.",
         EMAIL_TAKEN: "هذا البريد مسجل بالفعل.", STORAGE: "تعذّر الوصول إلى خدمة الحسابات. حاول مرة أخرى."
       },
-      note: "تُحفظ الحسابات على الخادم؛ وإن تعذّر الوصول إليه يُحفظ الحساب في هذا المتصفح فقط."
+      note: "الحسابات تتطلب بريدًا موثّقًا. يُرسل رمز من 6 أرقام إلى بريدك، والحساب غير الموثّق لا يستطيع الدخول."
     },
 
     ws: {
@@ -8793,7 +9029,38 @@ html.tx3-noanim .tx2-hero-media > img { translate: none; }
       authWelcome: "أهلًا بعودتك", authStarted: "ابدأ الآن",
       authForgot: "نسيت كلمة المرور؟", authKeep: "ابقني مسجلًا",
       authOr: "أو", authTerms: "أوافق على شروط المشروع وملاحظة الخصوصية.",
-      authRole: "الدور", authLang: "اللغة"
+      authRole: "الدور", authLang: "اللغة",
+      authx: {
+        verifyTitle: "تحقق من بريدك الإلكتروني", verifyText: "أرسلنا رمزًا من 6 أرقام إلى {email}. أدخله لتفعيل حسابك — بلا رمز لا يوجد دخول.",
+        code: "رمز التحقق", verifyBtn: "تحقق وادخل", resend: "إعادة إرسال الرمز", resendIn: "إعادة الإرسال بعد {s} ثانية",
+        codeSent: "تم إرسال رمز جديد.", expires: "ينتهي الرمز خلال 10 دقائق.",
+        google: "المتابعة باستخدام Google", orVerified: "بريد موثّق فقط — بريد جهة عمل/جامعة أو بريد شخصي تملكه فعلًا.",
+        emailOrg: "تم التعرف على بريد جهة/منظمة.", emailPersonal: "تم التعرف على بريد شخصي — رمز التحقق مطلوب.",
+        pwLength: "10 أحرف على الأقل", pwClasses: "3 من: صغير، كبير، رقم، رمز", pwCommon: "ليست كلمة شائعة ولا تحتوي اسمك/بريدك",
+        strengthWeak: "ضعيفة", strengthFair: "متوسطة", strengthStrong: "قوية",
+        errEMAIL_FORMAT: "أدخل بريدًا إلكترونيًا صحيحًا.", errEMAIL_DISPOSABLE: "البريد المؤقت/الوهمي غير مسموح به.",
+        errEMAIL_BLOCKED_DOMAIN: "نطاق البريد هذا غير مسموح به.", errEMAIL_NO_MX: "هذا النطاق لا يستقبل البريد (لا يوجد خادم بريد). استخدم بريدًا حقيقيًا تملكه.",
+        errEMAIL_DNS_RETRY: "تعذّر التحقق من النطاق الآن. راجع العنوان وحاول مرة أخرى.",
+        errEMAIL_NOT_VERIFIED: "هذا الحساب غير موثّق بعد. أدخل الرمز المرسل إلى بريدك.",
+        errEMAIL_DOMAIN_INVALID: "نطاق بريد هذا الحساب غير صالح، لذلك تم منع الدخول.",
+        errEMAIL_SENDER_NOT_CONFIGURED: "خدمة إرسال رموز التحقق غير مهيأة على الخادم بعد، فإنشاء الحسابات متوقف مؤقتًا. استخدم الحساب التجريبي أو Google.",
+        errEMAIL_SEND_FAILED: "تعذّر إرسال بريد التحقق. حاول بعد قليل.",
+        errEMAIL_VERIFICATION_REQUIRED: "الحسابات تحتاج بريدًا موثّقًا على الخادم. اتصل بالإنترنت ووثّق بريدك.",
+        errCODE_INVALID: "رمز التحقق غير صحيح.", errCODE_EXPIRED: "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.",
+        errCODE_ATTEMPTS_EXCEEDED: "محاولات خاطئة كثيرة. اطلب رمزًا جديدًا.",
+        errACCOUNT_LOCKED: "محاولات فاشلة كثيرة. حاول بعد 15 دقيقة.",
+        errRATE_LIMITED: "محاولات كثيرة. انتظر قليلًا وحاول مرة أخرى.",
+        errGOOGLE_TOKEN_INVALID: "تعذّر التحقق من تسجيل دخول Google.", errGOOGLE_EMAIL_UNVERIFIED: "بريد Google الخاص بك غير موثّق.",
+        errGOOGLE_NOT_CONFIGURED: "تسجيل دخول Google غير مهيأ بعد.",
+        errPASSWORD_WEAK: "كلمة المرور ضعيفة — اتبع القائمة بالأسفل.", errORG: "اسم الجهة طويل أو غير صالح.",
+        verifiedBadge: "موثّق", orgBadge: "جهة/منظمة", personalBadge: "شخصي",
+        chatTitle: "مساعد TerraX", chatSub: "يعرف حسابك وتشغيلاتك", chatPh: "اسأل عن تشغيلاتك أو الدقة أو التصدير…",
+        chatSend: "إرسال", chatHello: "أهلًا {name} — اسألني عن تشغيلاتك المحفوظة أو الدقة أو المواسم أو أي حاجة في TerraX.",
+        chatLogin: "سجّل دخولك (أو استخدم الحساب التجريبي) عشان أقدر أقرأ حسابك وأساعدك.",
+        chatNotConfigured: "المساعد غير مهيأ على الخادم بعد (GROQ_API_KEY غير موجود).",
+        chatError: "المساعد مقدرش يرد دلوقتي. جرّب بعد شوية.",
+        chatChip1: "لخّص آخر تشغيل ليا", chatChip2: "ليه دقة المحاصيل قليلة؟", chatChip3: "إزاي أصدّر GeoTIFF؟"
+      }
     },
     tx2: {
       heroTitleA: "خرائط محاصيل برج العرب، مقاسة",
@@ -9738,6 +10005,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
     }
     if (next) { location.hash = "#/" + next; return; }
     VIEWS.forEach(function (v) { var node = $("#view-" + v); if (node) node.classList.toggle("is-on", v === name); });
+    document.body.classList.toggle("is-workspace", name === "workspace");
     if (name === "workspace") onWorkspaceEnter();
     if (name === "about" || name === "help" || name === "settings") renderTxPages();
     var links = $$("#nav-links a");
@@ -9970,9 +10238,140 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
   function clearErrors(form) { $$("#" + form.id + " .field").forEach(function (f) { f.classList.remove("has-err"); }); $$("[data-err]").forEach(function (n) { n.textContent = ""; }); var fe = form.querySelector(".form-err"); if (fe) fe.hidden = true; }
   function formError(form, msg) { var fe = form.querySelector(".form-err"); if (fe) { fe.textContent = msg; fe.hidden = false; } }
 
+  function authErrText(code) {
+    var k = "tx.authx.err" + code;
+    var v = t(k);
+    return v !== k ? v : t("common.unknownError", { code: code || "?" });
+  }
+  var verifyState = { email: "", timer: null };
+  function showVerify(panelId, formId, email, resendAfterSec) {
+    verifyState.email = email;
+    var panel = $(panelId), form = $(formId);
+    if (!panel) return;
+    if (form) form.hidden = true;
+    panel.hidden = false;
+    panel.querySelector(".verify-text").textContent = t("tx.authx.verifyText", { email: email });
+    var err = panel.querySelector(".verify-err"); err.hidden = true;
+    var codeInput = panel.querySelector(".verify-code"); codeInput.value = "";
+    startResendCountdown(panel, resendAfterSec == null ? 60 : resendAfterSec);
+    setTimeout(function () { codeInput.focus(); }, 60);
+  }
+  function startResendCountdown(panel, sec) {
+    var btn = panel.querySelector(".verify-resend");
+    clearInterval(verifyState.timer);
+    var left = Math.max(0, Math.round(sec || 0));
+    function paint() {
+      btn.disabled = left > 0;
+      btn.textContent = left > 0 ? t("tx.authx.resendIn", { s: left }) : t("tx.authx.resend");
+    }
+    paint();
+    if (left > 0) verifyState.timer = setInterval(function () { left--; paint(); if (left <= 0) clearInterval(verifyState.timer); }, 1000);
+  }
+  function wireVerifyPanel(panelId, formId) {
+    var panel = $(panelId); if (!panel) return;
+    panel.querySelector(".verify-btn").addEventListener("click", function () {
+      var btn = this; btn.disabled = true;
+      var code = panel.querySelector(".verify-code").value.trim();
+      var done = function (res) {
+        btn.disabled = false;
+        if (res.ok) { panel.hidden = true; var f = $(formId); if (f) f.hidden = false; afterLogin(t("common.toasts.signedUp", { name: res.user.name })); }
+        else { var e = panel.querySelector(".verify-err"); e.textContent = authErrText(res.error); e.hidden = false; }
+      };
+      if (S && S.verify) S.verify(verifyState.email, code).then(done);
+      else done({ ok: false, error: "EMAIL_VERIFICATION_REQUIRED" });
+    });
+    panel.querySelector(".verify-resend").addEventListener("click", function () {
+      var btn = this; btn.disabled = true;
+      var done = function (res) {
+        if (res.ok) { toast(t("tx.authx.codeSent")); startResendCountdown(panel, res.resendAfterSec == null ? 60 : res.resendAfterSec); }
+        else { var e = panel.querySelector(".verify-err"); e.textContent = authErrText(res.error); e.hidden = false; startResendCountdown(panel, res.resendAfterSec || 0); }
+      };
+      if (S && S.resend) S.resend(verifyState.email).then(done);
+      else done({ ok: false, error: "EMAIL_VERIFICATION_REQUIRED" });
+    });
+    panel.querySelector(".verify-code").addEventListener("input", function () { this.value = this.value.replace(/[^0-9]/g, "").slice(0, 6); });
+  }
+  var googleLoaded = false;
+  function initGoogleButtons() {
+    if (!S || !S.authConfig || googleLoaded) return;
+    S.authConfig().then(function (cfg) {
+      if (!cfg || !cfg.googleClientId) return;
+      googleLoaded = true;
+      var sc = document.createElement("script");
+      sc.src = "https://accounts.google.com/gsi/client"; sc.async = true; sc.defer = true;
+      sc.onload = function () {
+        if (!window.google || !google.accounts) return;
+        google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: function (resp) {
+          S.google(resp.credential).then(function (res) {
+            if (res.ok) afterLogin(t("common.toasts.welcomed", { name: res.user.name }));
+            else toast(authErrText(res.error), true);
+          });
+        }});
+        ["#google-login", "#google-signup"].forEach(function (sel) {
+          var slot = $(sel); if (!slot) return;
+          slot.hidden = false; slot.innerHTML = "";
+          google.accounts.id.renderButton(slot, { theme: "outline", size: "large", width: 320, text: "continue_with", locale: state.lang === "ar" ? "ar" : "en" });
+        });
+      };
+      document.head.appendChild(sc);
+    });
+  }
+  var chatHistory = [];
+  function initChat() {
+    var fab = $("#tx-chat-fab"), panel = $("#tx-chat-panel");
+    if (!fab || !panel || fab.dataset.done) return;
+    fab.dataset.done = "1";
+    var msgs = $("#tx-chat-msgs");
+    function bubble(text, who) {
+      var d = el("div", "tx-chat-msg " + who, text);
+      msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+      return d;
+    }
+    function greet() {
+      if (msgs.children.length) return;
+      var sess = authSession();
+      bubble(sess ? t("tx.authx.chatHello", { name: sess.name || sess.email }) : t("tx.authx.chatLogin"), "bot");
+    }
+    fab.addEventListener("click", function () {
+      panel.hidden = !panel.hidden;
+      fab.setAttribute("aria-expanded", String(!panel.hidden));
+      if (!panel.hidden) { greet(); $("#tx-chat-input").focus(); }
+    });
+    $("#tx-chat-close").addEventListener("click", function () { panel.hidden = true; fab.setAttribute("aria-expanded", "false"); });
+    function send(text) {
+      text = String(text || "").trim().slice(0, 2000);
+      if (!text) return;
+      bubble(text, "me");
+      var sess = authSession();
+      if (!sess || !S || !S.chat) { bubble(t("tx.authx.chatLogin"), "bot"); return; }
+      var wait = bubble("…", "bot");
+      S.chat(text, chatHistory, state.lang, state.view || location.hash).then(function (res) {
+        if (res.ok) {
+          wait.textContent = res.reply;
+          chatHistory.push({ role: "user", content: text }, { role: "assistant", content: res.reply });
+          chatHistory = chatHistory.slice(-10);
+        } else {
+          wait.textContent = res.error === "CHAT_NOT_CONFIGURED" ? t("tx.authx.chatNotConfigured")
+            : res.error === "AUTH" ? t("tx.authx.chatLogin") : t("tx.authx.chatError");
+        }
+        msgs.scrollTop = msgs.scrollHeight;
+      });
+    }
+    $("#tx-chat-form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var input = $("#tx-chat-input");
+      send(input.value); input.value = "";
+    });
+    $$("#tx-chat-chips [data-chat-chip]").forEach(function (chip) {
+      chip.addEventListener("click", function () { send(chip.textContent.trim()); });
+    });
+  }
   function initAuthForms() {
     $("#demo-email").textContent = A.DEMO.email;
     $("#demo-password").textContent = A.DEMO.password;
+    wireVerifyPanel("#login-verify", "#login-form");
+    wireVerifyPanel("#signup-verify", "#signup-form");
+    initGoogleButtons();
 
     var lf = $("#login-form");
     lf.addEventListener("submit", function (ev) {
@@ -9986,9 +10385,18 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
       submitBtn.disabled = true;
       authLogin(email, password).then(function (res) {
         submitBtn.disabled = false;
-        if (res.ok) { afterLogin(t("common.toasts.welcomed", { name: res.user.name || res.user.email })); }
-        else if (res.error === "BAD_CREDENTIALS" || res.error === "STORAGE") { formError(lf, t("login.error." + res.error)); }
-        else formError(lf, t("common.unknownError", { code: res.error || "?" }));
+        if (res.ok) afterLogin(t("common.toasts.welcomed", { name: res.user.name || res.user.email }));
+        else if (res.error === "EMAIL_NOT_VERIFIED" || res.needsVerification) {
+          formError(lf, authErrText("EMAIL_NOT_VERIFIED"));
+          showVerify("#login-verify", "#login-form", res.email || email, 0);
+          if (S && S.resend) S.resend(res.email || email).then(function (r) {
+            var panel = $("#login-verify");
+            if (r.ok) startResendCountdown(panel, r.resendAfterSec == null ? 60 : r.resendAfterSec);
+            else if (r.error !== "RATE_LIMITED") { var e = panel.querySelector(".verify-err"); e.textContent = authErrText(r.error); e.hidden = false; }
+          });
+        }
+        else if (res.error === "BAD_CREDENTIALS") formError(lf, t("login.error.BAD_CREDENTIALS"));
+        else formError(lf, authErrText(res.error));
       });
     });
     $("#demo-btn").addEventListener("click", function () {
@@ -10000,6 +10408,31 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
       });
     });
 
+    // live email-type hint + password checklist/meter
+    var emailInput = $("#su-email"), pwInput = $("#su-password");
+    function paintEmailType() {
+      var hint = $("#su-email-type"); if (!hint) return;
+      var em = A.validateEmail(emailInput.value);
+      hint.textContent = !emailInput.value.trim() ? "" : em.ok ? t(em.type === "organizational" ? "tx.authx.emailOrg" : "tx.authx.emailPersonal") : authErrText(em.error);
+      hint.classList.toggle("is-bad", !!emailInput.value.trim() && !em.ok);
+    }
+    function paintPassword() {
+      var pw = pwInput.value;
+      var issues = A.passwordIssues(pw, { email: emailInput.value, name: $("#su-name").value });
+      var rules = { length: issues.indexOf("length") < 0 && issues.indexOf("tooLong") < 0,
+        classes: issues.indexOf("classes") < 0,
+        common: issues.indexOf("common") < 0 && issues.indexOf("containsEmail") < 0 && issues.indexOf("containsName") < 0 };
+      $$("#pw-checklist li").forEach(function (li) { li.classList.toggle("is-ok", !!rules[li.getAttribute("data-rule")]); });
+      var score = (rules.length ? 1 : 0) + (rules.classes ? 1 : 0) + (rules.common ? 1 : 0) + (pw.length >= 14 ? 1 : 0);
+      var fill = $("#pw-meter-fill");
+      if (fill) { fill.style.width = (pw ? Math.max(12, score * 25) : 0) + "%"; fill.className = score >= 3 ? "is-strong" : score === 2 ? "is-fair" : "is-weak"; }
+      var lab = $("#pw-strength-label");
+      if (lab) lab.textContent = pw ? t(score >= 3 ? "tx.authx.strengthStrong" : score === 2 ? "tx.authx.strengthFair" : "tx.authx.strengthWeak") : "";
+    }
+    emailInput.addEventListener("input", paintEmailType);
+    pwInput.addEventListener("input", paintPassword);
+    $("#su-name").addEventListener("input", paintPassword);
+
     var sf = $("#signup-form");
     sf.addEventListener("submit", function (ev) {
       ev.preventDefault(); clearErrors(sf);
@@ -10009,18 +10442,15 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
       submitBtn.disabled = true;
       authSignup({ name: name, email: email, password: password, org: org, confirm: confirm }).then(function (res) {
         submitBtn.disabled = false;
-        if (res.ok) {
-          if (res.session) afterLogin(t("common.toasts.signedUp", { name: res.user.name }));
-          else {
-            // offline fallback path: open the local session synchronously
-            A.login(email, password);
-            afterLogin(t("common.toasts.signedUp", { name: res.user.name }));
-          }
-        }
-        else if (res.errors) {
-          Object.keys(res.errors).forEach(function (k) { fieldError(sf, k, t("signup.error." + k)); });
-          if (res.error === "STORAGE" || res.error === "EMAIL_TAKEN") formError(sf, t("signup.error." + res.error));
-        } else if (res.error) { formError(sf, t("signup.error." + res.error) !== "signup.error." + res.error ? t("signup.error." + res.error) : t("common.unknownError", { code: res.error })); }
+        if (res.ok && res.needsVerification) showVerify("#signup-verify", "#signup-form", res.email || email, res.resendAfterSec);
+        else if (res.ok && res.session) afterLogin(t("common.toasts.signedUp", { name: res.user.name }));
+        else if (res.errors && Object.keys(res.errors).length) {
+          Object.keys(res.errors).forEach(function (k) {
+            var code = res.errors[k];
+            fieldError(sf, k, k === "email" ? authErrText(code) : k === "password" ? authErrText("PASSWORD_WEAK") : t("signup.error." + k));
+          });
+          if (res.error === "EMAIL_TAKEN") formError(sf, t("signup.error.EMAIL_TAKEN"));
+        } else formError(sf, authErrText(res.error));
       });
     });
   }
@@ -11864,7 +12294,8 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
           if (i === bestIdx) td0.appendChild(tag);
         }
         tr.appendChild(td0);
-        td(tr, row.oa != null ? fmt(row.oa * 100, 1) + "%" : t("ws.league.failed"), "num");
+        var oaCell = td(tr, row.oa != null ? fmt(row.oa * 100, 1) + "%" : t("ws.league.failed"), "num");
+        if (row.oa == null && row.error) { oaCell.title = row.error; tr.title = row.error; }
         td(tr, row.kappa != null ? fmt(row.kappa, 3) : "—", "num");
         tbody.appendChild(tr);
       });
@@ -11944,12 +12375,6 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
     var th3 = el("th", null, secondUnitLabel()); th3.className = "num";
     var th4 = el("th", null, t("ws.results.percent")); th4.className = "num";
     trh.appendChild(th1); trh.appendChild(th2); trh.appendChild(th3); trh.appendChild(th4);
-    if (liveAcc) {
-      var th5 = el("th", null, t("ws.results.pa")); th5.className = "num";
-      var th6 = el("th", null, t("ws.results.ua")); th6.className = "num";
-      var th7 = el("th", null, t("ws.results.f1")); th7.className = "num";
-      trh.appendChild(th5); trh.appendChild(th6); trh.appendChild(th7);
-    }
     thead.appendChild(trh); table.appendChild(thead);
     var tbody = el("tbody");
     r.classes.forEach(function (c) {
@@ -11962,12 +12387,14 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
       td0.appendChild(cell); tr.appendChild(td0);
       td(tr, feddan(c.areaM2), "num");
       td(tr, secondUnitValue(c.areaM2), "num");
-      var tdp = td(tr, fmt(c.percent, 1) + "%", "num");
+      var tdp = td(tr, fmt(c.percent, 1) + "%", "num share-cell");
       tdp.appendChild(barEl(c.percent, c.color, Math.max.apply(null, r.classes.map(function (x) { return x.percent; }))));
       if (liveAcc) {
-        td(tr, c.pa != null ? fmt(c.pa * 100, 1) + "%" : "—", "num");
-        td(tr, c.ua != null ? fmt(c.ua * 100, 1) + "%" : "—", "num");
-        td(tr, c.f1 != null ? fmt(c.f1, 3) : "—", "num");
+        var met = el("small", "class-metrics",
+          t("ws.results.pa") + " " + (c.pa != null ? fmt(c.pa * 100, 1) + "%" : "—") + " · " +
+          t("ws.results.ua") + " " + (c.ua != null ? fmt(c.ua * 100, 1) + "%" : "—") + " · " +
+          t("ws.results.f1") + " " + (c.f1 != null ? fmt(c.f1, 3) : "—"));
+        td0.appendChild(met);
       }
       tbody.appendChild(tr);
     });
@@ -13498,7 +13925,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
     applyModeBadge();
     renderNavAuth();
     renderHome();
-    initAuthForms();
+    initAuthForms(); initChat();
     initMap();
     initUploadTab();
     initSamples();
@@ -13697,10 +14124,11 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
       ["#tx2-set-email", "#set-email"], ["#tx2-set-unit", "#set-unit"], ["#tx2-set-theme", "#set-theme"],
       ["#tx2-set-cloud", "#set-cloud"], ["#tx2-set-basemap", "#set-basemap"], ["#tx2-set-opacity", "#set-opacity"]];
     map2.forEach(function (p) { var a = $(p[0]), b = $(p[1]); if (a && b) { if (b.value) a.value = b.value; else b.value = a.value; } });
-    // Display identity: demo credential keeps its real login domain internally,
-    // but the UI shows the TerraX identity (demo@terrax.app / Demo user).
-    var em = $("#tx2-set-email"); if (em && /@deltavision\.app$/i.test(em.value)) em.value = "demo@terrax.app";
-    var nm = $("#tx2-set-name"); if (nm && nm.value === "Demo") nm.value = "Demo user";
+    var sess0 = authSession();
+    if (sess0 && sess0.email === A.DEMO.email) {
+      var em = $("#tx2-set-email"); if (em) em.value = A.DEMO.email;
+      var nm = $("#tx2-set-name"); if (nm) nm.value = A.DEMO.name;
+    }
     var unitEl = $("#tx2-set-unit"); if (unitEl) unitEl.value = state.secondUnit || "km2";
     var themeEl = $("#tx2-set-theme"); if (themeEl && themeEl.value === "light") themeEl.value = "system";
     var algo = $("#tx2-set-algo");
@@ -13823,19 +14251,49 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
     });
     // Help: search filters FAQ + topics, chips/topics drive the search
     var hs = $("#help-search");
+    var TOPIC_FAQ = { "getting-started": 0, "study-areas": 0, "levels-seasons": 2, "algorithms": 4, "accuracy-reports": 3, "account-data": 3 };
+    var CHIP_FAQ = { "upload shapefile": 0, "crop accuracy": 1, "export geotiff": 3, "feddan": 6 };
+    function normHelp(x) {
+      return String(x || "").toLowerCase().replace(/[\u064b-\u0652]/g, "").replace(/إ|أ|آ/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+    }
     function helpFilter(q) {
-      q = (q || "").trim().toLowerCase();
-      $$("#help-faq details").forEach(function (d) { d.hidden = !!q && d.textContent.toLowerCase().indexOf(q) < 0; });
-      $$("#tx2-help-topics [data-topic]").forEach(function (c) { c.hidden = !!q && c.textContent.toLowerCase().indexOf(q) < 0; });
+      var words = normHelp(q).split(/\s+/).filter(Boolean);
+      var anyFaq = false;
+      $$("#help-faq details").forEach(function (d) {
+        var hit = !words.length || words.some(function (w) { return normHelp(d.textContent).indexOf(w) >= 0; });
+        d.hidden = !hit; if (hit) anyFaq = true;
+      });
+      $$("#tx2-help-topics [data-topic]").forEach(function (c) {
+        c.hidden = !!words.length && !words.some(function (w) { return normHelp(c.textContent).indexOf(w) >= 0; });
+      });
+      return anyFaq;
+    }
+    function openFaq(idx) {
+      var items = $$("#help-faq details");
+      items.forEach(function (d, i) { d.hidden = false; d.open = i === idx; });
+      var target = items[idx];
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
     }
     if (hs) hs.addEventListener("input", function () { helpFilter(hs.value); });
     var hform = $("#tx2-help-search");
-    if (hform) hform.addEventListener("submit", function (ev) { ev.preventDefault(); helpFilter(hs ? hs.value : ""); var f = $("#help-faq"); if (f) f.scrollIntoView({ behavior: "smooth" }); });
+    if (hform) hform.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (helpFilter(hs ? hs.value : "")) {
+        var first = $$("#help-faq details").filter(function (d) { return !d.hidden; })[0];
+        if (first) { first.open = true; first.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      } else toast(t("common.noResults") !== "common.noResults" ? t("common.noResults") : (state.lang === "ar" ? "لا توجد نتائج مطابقة" : "No matching answers"));
+    });
     $$("[data-query]").forEach(function (chip) {
-      chip.addEventListener("click", function () { if (hs) { hs.value = chip.getAttribute("data-query"); helpFilter(hs.value); } });
+      chip.addEventListener("click", function () {
+        if (hs) hs.value = chip.textContent.trim();
+        openFaq(CHIP_FAQ[chip.getAttribute("data-query")] || 0);
+      });
     });
     $$("#tx2-help-topics [data-topic]").forEach(function (card) {
-      card.addEventListener("click", function () { var f = $("#help-faq"); if (f) f.scrollIntoView({ behavior: "smooth" }); });
+      card.setAttribute("tabindex", "0"); card.setAttribute("role", "button");
+      var go = function () { if (hs) hs.value = ""; openFaq(TOPIC_FAQ[card.getAttribute("data-topic")] || 0); };
+      card.addEventListener("click", go);
+      card.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } });
     });
     // Settings wiring
     $$("[data-anchor]").forEach(function (a) {
@@ -14291,5 +14749,25 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
 /* /TX3-IDENTITY-ANIM */
 
 </script>
+
+<div class="tx-chat" id="tx-chat">
+  <button class="tx-chat-fab" id="tx-chat-fab" type="button" aria-label="TerraX assistant" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="12" r="1.2" fill="currentColor"/><circle cx="12.5" cy="12" r="1.2" fill="currentColor"/><circle cx="16.5" cy="12" r="1.2" fill="currentColor"/></svg>
+  </button>
+  <section class="tx-chat-panel" id="tx-chat-panel" hidden aria-label="TerraX assistant">
+    <header><div><b data-i18n="tx.authx.chatTitle"></b><small data-i18n="tx.authx.chatSub"></small></div>
+      <button class="tx-chat-close" id="tx-chat-close" type="button" aria-label="Close">×</button></header>
+    <div class="tx-chat-msgs" id="tx-chat-msgs"></div>
+    <div class="tx-chat-chips" id="tx-chat-chips">
+      <button type="button" data-chat-chip="1" data-i18n="tx.authx.chatChip1"></button>
+      <button type="button" data-chat-chip="2" data-i18n="tx.authx.chatChip2"></button>
+      <button type="button" data-chat-chip="3" data-i18n="tx.authx.chatChip3"></button>
+    </div>
+    <form class="tx-chat-form" id="tx-chat-form">
+      <input id="tx-chat-input" maxlength="2000" autocomplete="off" data-i18n-ph="tx.authx.chatPh">
+      <button type="submit" data-i18n="tx.authx.chatSend"></button>
+    </form>
+  </section>
+</div>
 </body>
 </html>

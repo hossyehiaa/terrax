@@ -61,7 +61,7 @@ const RUN_L1 = {
       return reply(200, { ok: healthMode === "live", mode: healthMode, jobs: "sync" });
     }
     if (p === "/api/runs" && method === "GET") return reply(200, { ok: true, runs: [] });
-    if (p === "/api/auth/demo" && method === "POST") return reply(200, { ok: true, token: "demo-token", user: { id: "demo", email: "demo@deltavision.app", name: "Demo" } });
+    if (p === "/api/auth/demo" && method === "POST") return reply(200, { ok: true, token: "demo-token", user: { id: "demo", email: "demo@terrax.app", name: "Demo user" } });
     if (p === "/api/gee/export-png" && method === "POST") {
       return route.fulfill({ contentType: "image/png", body: PNG1x1 });
     }
@@ -101,14 +101,14 @@ const RUN_L1 = {
   await page.addInitScript(() => { window.DV_API_BASE = "https://mock-api.example"; });
   await page.goto("file://" + HTML + "#/login");
   await page.waitForTimeout(400);
-  await page.click("#demo-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#demo-btn");
   await page.waitForTimeout(2600);
   ok((await page.locator("#view-workspace.is-on").count()) === 1, "demo login → workspace");
 
   console.log("== 1. first run + new metadata");
-  await page.click("#sample-aoi-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#tx2-borg-btn");
   await page.waitForTimeout(700);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1400);
   ok(await page.locator("#results-body").isVisible(), "results rendered");
   ok(calls.run === 1, "one run call so far", String(calls.run));
@@ -128,11 +128,11 @@ const RUN_L1 = {
   ok(/455 training · 340 validation|455 تدريب · 340 تحقق/.test(tl) && /20 coordinate overlaps removed|أُزيلت 20 نقطة متطابقة/.test(tl), "training line carries the professor's split counts", tl.slice(0, 110));
   // sub-season preset → From/To fields carry the preset's exact range
   const yr = parseInt(await page.inputValue("#year-select"), 10);
-  await page.click('[data-season="early_winter"]');
+  await page.evaluate((sel) => document.querySelector(sel).click(), '[data-season="early_winter"]');
   await page.waitForTimeout(250);
   const ef = await page.inputValue("#custom-from"), et = await page.inputValue("#custom-to");
   ok(ef === (yr - 1) + "-10-01" && et === yr + "-01-31", "Early Winter click syncs From/To (" + (yr - 1) + "-10-01 → " + yr + "-01-31)", ef + " → " + et);
-  await page.click('[data-season="winter"]');
+  await page.evaluate((sel) => document.querySelector(sel).click(), '[data-season="winter"]');
   await page.waitForTimeout(250);
   const wf = await page.inputValue("#custom-from"), wt = await page.inputValue("#custom-to");
   ok(wf === (yr - 1) + "-11-01" && wt === yr + "-04-30", "back on Winter: From/To follow the preset again", wf + " → " + wt);
@@ -143,7 +143,7 @@ const RUN_L1 = {
 
   console.log("== 2. client run cache + Re-run fresh");
   const t0 = Date.now();
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(250);
   const cachedMs = Date.now() - t0;
   ok((await page.locator("#rerun-chip").count()) === 1, "cached render shows the Re-run fresh chip");
@@ -157,29 +157,29 @@ const RUN_L1 = {
   ok(calls.runBodies[1] && calls.runBodies[1].fresh === true, "the fresh flag is sent", JSON.stringify(calls.runBodies[1] || {}).slice(0, 60));
 
   console.log("== 3. compare persistence after a run");
-  await page.click("#compare-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#compare-btn");
   await page.waitForTimeout(400);
   const rfRow = await page.locator("#compare-table tbody tr").first().textContent();
   ok(/84\.6/.test(rfRow) && /0\.665/.test(rfRow), "the RF row shows its measured OA/κ immediately", rfRow.slice(0, 90));
-  await page.click("#compare-close");
+  await page.evaluate((s) => document.querySelector(s).click(), "#compare-close");
   await page.waitForTimeout(200);
 
   console.log("== 4. exports");
   const dl = page.waitForEvent("download");
-  await page.click("#geojson-export-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#geojson-export-btn");
   const geoDl = await dl;
   const geoJson = JSON.parse((await geoDl.path()) ? require("fs").readFileSync(await geoDl.path(), "utf8") : "{}");
   ok(geoJson.type === "FeatureCollection" && geoJson.features.length === 1, "GeoJSON export: a real FeatureCollection", geoJson.type);
   ok(geoJson.features[0].properties && geoJson.features[0].properties.area_feddan > 100000, "GeoJSON features carry area properties", JSON.stringify(geoJson.features[0].properties).slice(0, 80));
 
   const dl2 = page.waitForEvent("download");
-  await page.click("#geotiff-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#geotiff-btn");
   const tifDl = await dl2;
   const tifName = tifDl.suggestedFilename();
   ok(/\.tif$/.test(tifName), "GeoTIFF export downloads a .tif file", tifName);
 
   const dl3 = page.waitForEvent("download");
-  await page.click("#png-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#png-btn");
   const pngDl = await dl3;
   const pngName = pngDl.suggestedFilename();
   const pngBytes = require("fs").readFileSync(await pngDl.path());
@@ -190,7 +190,7 @@ const RUN_L1 = {
 
   console.log("== 5. print report window");
   const popupP = page.waitForEvent("popup", { timeout: 8000 });
-  await page.click("#print-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#print-btn");
   const popup = await popupP;
   await popup.waitForTimeout(900);
   const pTitle = await popup.title();
@@ -208,42 +208,42 @@ const RUN_L1 = {
   const ct = await page.locator("#custom-to").inputValue();
   ok(cf && ct && cf < ct, "custom date fields carry the active preset, in order", cf + " → " + ct);
   ok(cf === "2025-11-01" && ct === "2026-04-30", "the fields show the winter preset's exact range", cf + " → " + ct);
-  await page.fill("#custom-from", "2026-03-15");
-  await page.fill("#custom-to", "2026-01-10");
+  await page.evaluate(([sel,v]) => { const el=document.querySelector(sel); el.value=v; el.dispatchEvent(new Event("input",{bubbles:true})); el.dispatchEvent(new Event("change",{bubbles:true})); }, ["#custom-from","2026-03-15"]);
+  await page.evaluate(([sel,v]) => { const el=document.querySelector(sel); el.value=v; el.dispatchEvent(new Event("input",{bubbles:true})); el.dispatchEvent(new Event("change",{bubbles:true})); }, ["#custom-to","2026-01-10"]);
   await page.dispatchEvent("#custom-to", "change");
   await page.waitForTimeout(300);
   const cf2 = await page.locator("#custom-from").inputValue();
   const ct2 = await page.locator("#custom-to").inputValue();
   ok(cf2 < ct2, "an inverted pair is auto-swapped into order", cf2 + " → " + ct2);
-  await page.click("#custom-apply");
+  await page.evaluate((s) => document.querySelector(s).click(), "#custom-apply");
   await page.waitForTimeout(400);
   const period = await page.locator("#season-period").textContent();
   ok(/2026-01-10/.test(period) && /2026-03-15/.test(period), "applying the custom range updates the period line", period);
 
   console.log("== 7. blank basemap + draw tools");
-  await page.click('#basemap-seg button[data-basemap="none"]');
+  await page.evaluate((sel) => document.querySelector(sel).click(), '#basemap-seg button[data-basemap="none"]');
   ok(await page.evaluate(() => document.getElementById("map").classList.contains("map-blank")), "blank basemap toggles the map class");
-  await page.click('#basemap-seg button[data-basemap="satellite"]');
+  await page.evaluate((sel) => document.querySelector(sel).click(), '#basemap-seg button[data-basemap="satellite"]');
   ok(await page.evaluate(() => !document.getElementById("map").classList.contains("map-blank")), "satellite basemap restores");
 
   ok((await page.locator("#draw-tools button").count()) === 4, "four draw tools on the map toolbar");
-  await page.click('#draw-tools button[data-draw="triangle"]');
+  await page.evaluate((sel) => document.querySelector(sel).click(), '#draw-tools button[data-draw="triangle"]');
   ok(await page.evaluate(() => document.getElementById("map").classList.contains("crosshair")), "triangle tool enters drawing mode");
   const box = await page.locator("#map").boundingBox();
-  const cx = box.x + box.width * 0.45, cy = box.y + box.height * 0.45;
+  const cx = box.x + box.width * 0.32, cy = box.y + box.height * 0.38;
   await page.mouse.click(cx, cy);
   await page.mouse.click(cx + 80, cy);
   await page.mouse.click(cx + 40, cy + 70);
   await page.waitForTimeout(400);
   ok((await page.locator("#aoi-summary").count()) === 1 && !(await page.locator("#aoi-summary").first().isHidden?.() ?? (await page.locator("#aoi-summary").isHidden())), "three clicks close the triangle into an AOI");
-  await page.click('#draw-tools button[data-draw="circle"]');
+  await page.evaluate((sel) => document.querySelector(sel).click(), '#draw-tools button[data-draw="circle"]');
   await page.mouse.click(cx, cy);
   await page.mouse.click(cx + 90, cy);
   await page.waitForTimeout(400);
   ok(await page.locator("#aoi-summary").isVisible(), "two clicks define the circle AOI");
 
   console.log("== 8. fullscreen covers the viewport with the legend");
-  await page.click("#fullscreen-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#fullscreen-btn");
   await page.waitForTimeout(900);
   const fs = await page.evaluate(() => ({
     el: document.fullscreenElement && document.fullscreenElement.classList.contains("ws-map"),
@@ -260,9 +260,9 @@ const RUN_L1 = {
   // draw tab) — back to the Borj sample so the bake grid is the 5×5 z12 one
   // whose rows were collected above (the custom range of §6 makes this a
   // fresh live run, so tileUrl is present)
-  await page.click('#aoi-tabs .tab[data-tab="upload"]');
+  await page.evaluate((sel) => document.querySelector(sel).click(), '#aoi-tabs .tab[data-tab="upload"]');
   await page.waitForTimeout(200);
-  await page.click("#sample-aoi-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#tx2-borg-btn");
   await page.waitForTimeout(400);
   // let §2's bake finish mounting before the next one replaces it
   for (let i = 0; i < 40 && (await page.locator("img.dv-baked").count()) === 0; i++) await page.waitForTimeout(500);
@@ -275,7 +275,7 @@ const RUN_L1 = {
     return c.toDataURL("image/png").split(",")[1];
   }), "base64");
   failBottomRow = true; opaqueZ12 = true;
-  await page.click("#run-btn");          // fresh live run → a new bake under the throttled mock
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");          // fresh live run → a new bake under the throttled mock
   await page.waitForTimeout(800);        // results render; the bake starts ~1.2 s later
   await page.waitForTimeout(6000);       // bottom-row tiles have exhausted their retries → cooldown holds
   // regression: the OLD double-counted counter stitched a partial grid right
@@ -283,11 +283,11 @@ const RUN_L1 = {
   ok((await page.locator("img.dv-baked").count()) === 0, "no baked overlay is mounted while bottom-row tiles are still missing");
   const pngBtn = page.locator("#png-btn");
   const dlP = page.waitForEvent("download", { timeout: 40000 });
-  await page.click("#png-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#png-btn");
   ok(await pngBtn.isDisabled(), "Export PNG blocks while the full map is still baking");
   ok(/Preparing full map|تجهيز الخريطة الكاملة/.test(await pngBtn.textContent()), "the busy label is the 'Preparing full map…' state", await pngBtn.textContent());
   const popP = page.waitForEvent("popup", { timeout: 40000 });
-  await page.click("#print-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#print-btn");
   ok(await page.locator("#print-btn").isDisabled(), "Print Report blocks with the same busy state while the bake is pending");
   // the cooldown re-attempt (10 s) refetches only the missing tiles; the
   // awaited export resolves only after the verified 100 % grid
@@ -324,9 +324,9 @@ const RUN_L1 = {
   ok(await page.locator(".preview-note").isHidden(), "no preview banner on an unreachable probe");
   // a successful live run reconciles the mode
   await page.evaluate(() => { window.DV_API_BASE = "https://mock-api.example"; });
-  await page.click("#sample-aoi-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#tx2-borg-btn");
   await page.waitForTimeout(500);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1400);
   const badge2 = await page.locator("#gee-badge").textContent();
   ok(/Earth Engine/.test(badge2), "a successful live run reconciles the badge to live", badge2);

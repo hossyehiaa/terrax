@@ -59,11 +59,11 @@ function mockResult(body) {
   const badge = await page.locator("#mode-badge").textContent();
   ok(/Earth Engine|الوضع: Earth Engine/.test(badge), "badge switches to Earth Engine", badge);
 
-  await page.click("#demo-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#demo-btn");
   await page.waitForTimeout(900);
-  await page.click("#sample-aoi-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#tx2-borg-btn");
   await page.waitForTimeout(1400);
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
 
   console.log("== 2. Live run");
@@ -93,14 +93,14 @@ function mockResult(body) {
   await page.waitForTimeout(900);
   // the session persists across the reload — no second login needed
   if (await page.locator("#demo-btn").isVisible()) {
-    await page.click("#demo-btn");
+    await page.evaluate((s) => document.querySelector(s).click(), "#demo-btn");
     await page.waitForTimeout(900);
   }
-  await page.click("#sample-aoi-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#tx2-borg-btn");
   await page.waitForTimeout(400);
   await page.route("**/api/fail", async (route) => { await route.fulfill({ status: 503, body: "boom" }); });
   await page.evaluate(() => { window.DV_BACKEND_URL = "https://mock.example/api/fail"; });
-  await page.click("#run-btn");
+  await page.evaluate((s) => document.querySelector(s).click(), "#run-btn");
   await page.waitForTimeout(1500);
   const toastTxt = await page.locator("#toast").textContent();
   const toastOn = await page.locator("#toast").evaluate((n) => n.classList.contains("is-on"));

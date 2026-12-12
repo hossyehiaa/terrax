@@ -11,7 +11,7 @@
   "use strict";
 
   var KEY_USERS = "dv_users", KEY_SESSION = "dv_session", ITER = 4096;
-  var DEMO = { email: "demo@deltavision.app", password: "delta2026", name: "Demo", org: "" };
+  var DEMO = { email: "demo@terrax.app", password: "TerraXDemo2026!", name: "Demo user", org: "" };
 
   // ------------------------------------------------------------------ SHA-256 (FIPS 180-4), pure JS
   var K = [
@@ -95,28 +95,78 @@
   }
   function loadUsers() { return readJSON(KEY_USERS) || []; }
   function saveUsers(users) { return writeJSON(KEY_USERS, users); }
-  function publicUser(u) { return { id: u.id, name: u.name, email: u.email, org: u.org || "", created: u.created }; }
+  function publicUser(u) { return { id: u.id, name: u.name, email: u.email, org: u.org || "", emailVerified: !!u.emailVerified, emailType: u.emailType || null, provider: u.provider || "password", demo: u.email === DEMO.email, created: u.created }; }
 
-  // ------------------------------------------------------------------ validation
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // ------------------------------------------------------------------ validation (mirrors api/_auth.js)
+  var PERSONAL = { "gmail.com":1,"googlemail.com":1,"outlook.com":1,"hotmail.com":1,"live.com":1,"msn.com":1,"yahoo.com":1,"ymail.com":1,"icloud.com":1,"me.com":1,"mac.com":1,"aol.com":1,"proton.me":1,"protonmail.com":1,"gmx.com":1,"mail.com":1,"zoho.com":1,"yandex.com":1,"fastmail.com":1 };
+  var DISPOSABLE = {};
+  ("mailinator.com guerrillamail.com guerrillamail.net sharklasers.com grr.la pokemail.net spam4.me tempmail.com temp-mail.org temp-mail.io tempmailo.com 10minutemail.com 10minutemail.net yopmail.com yopmail.fr throwawaymail.com throwaway.email fakeinbox.com getnada.com nada.email maildrop.cc mailnesia.com mailcatch.com dispostable.com disposablemail.com emailondeck.com trashmail.com mytemp.email tempinbox.com inboxbear.com mohmal.com temporary-mail.net disposable.email mintemail.com").split(" ").forEach(function(d){DISPOSABLE[d]=1;});
+  var BLOCKED = { "example.com":1,"example.org":1,"example.net":1,"example.edu":1,"test.com":1,"localhost":1,"invalid":1,"example":1,"test":1,"local":1,"internal":1 };
+  var COMMON = {};
+  ("password password1 password123 12345678 123456789 qwerty qwerty123 abc123 football monkey dragon master sunshine princess welcome shadow superman iloveyou letmein admin123 terrax egypt cairo ahmed mohamed hassan graduation student").split(" ").forEach(function(d){COMMON[d]=1;});
+  function classifyDomain(domain){ return PERSONAL[domain] ? "personal" : "organizational"; }
+  function isDisposable(domain){
+    if (DISPOSABLE[domain]) return true;
+    var parts=domain.split(".");
+    for (var i=1;i<parts.length-1;i++) if (DISPOSABLE[parts.slice(i).join(".")]) return true;
+    return /(^|[.-])(temp|temporary|disposable|throwaway|fake|trash|spam|guerrilla|mailinator|yopmail|10minute)([.-]|$)/.test(domain);
+  }
+  function validateEmail(raw){
+    var email=String(raw||"").trim().toLowerCase();
+    function bad(e){ return { ok:false, email:email, error:e||"EMAIL_FORMAT" }; }
+    if (!email || email.length>254 || /\s/.test(email)) return bad();
+    var at=email.lastIndexOf("@");
+    if (at<1 || at!==email.indexOf("@")) return bad();
+    var local=email.slice(0,at), domain=email.slice(at+1);
+    if (local.length>64 || domain.length<4 || domain.length>253) return bad();
+    if (!/^[a-z0-9!#$%&'*+\-/=?^_`{|}~.]+$/.test(local)) return bad();
+    if (local.charAt(0)==="." || local.endsWith(".") || local.indexOf("..")>=0) return bad();
+    if (!/^[a-z0-9.-]+$/.test(domain) || domain.charAt(0)==="." || domain.endsWith(".") || domain.indexOf("..")>=0) return bad();
+    var labels=domain.split(".");
+    if (labels.length<2) return bad();
+    for (var i=0;i<labels.length;i++){ var l=labels[i]; if(!l||l.length>63||l.charAt(0)==="-"||l.endsWith("-")||!/^[a-z0-9-]+$/.test(l)) return bad(); }
+    var tld=labels[labels.length-1];
+    if (!/^[a-z]{2,24}$/.test(tld)) return bad();
+    if (BLOCKED[domain]||BLOCKED[tld]||labels.indexOf("example")>=0||labels.indexOf("localhost")>=0||labels.indexOf("invalid")>=0) return bad("EMAIL_BLOCKED_DOMAIN");
+    if (isDisposable(domain)) return bad("EMAIL_DISPOSABLE");
+    return { ok:true, email:email, local:local, domain:domain, type:classifyDomain(domain) };
+  }
+  function passwordIssues(pw, ctx){
+    pw=String(pw||""); ctx=ctx||{}; var issues=[];
+    if (pw.length<10) issues.push("length");
+    if (pw.length>128) issues.push("tooLong");
+    var classes=[/[a-z]/,/[A-Z]/,/[0-9]/,/[^A-Za-z0-9]/].filter(function(r){return r.test(pw);}).length;
+    if (classes<3) issues.push("classes");
+    var low=pw.toLowerCase();
+    if (COMMON[low]||COMMON[low.replace(/[^a-z0-9]/g,"")]) issues.push("common");
+    var local=String(ctx.email||"").split("@")[0].toLowerCase();
+    if (local&&local.length>=4&&low.indexOf(local)>=0) issues.push("containsEmail");
+    String(ctx.name||"").toLowerCase().split(/[^a-z\u0600-\u06ff]+/).forEach(function(p){ if(p.length>=4&&low.indexOf(p)>=0&&issues.indexOf("containsName")<0) issues.push("containsName"); });
+    return issues;
+  }
   function validate(form) {
     var errors = {};
-    var name = String(form.name || "").trim(), email = String(form.email || "").trim().toLowerCase(), pw = String(form.password || "");
-    if (name.length < 2 || name.length > 60) errors.name = "NAME";
-    if (!EMAIL_RE.test(email)) errors.email = "EMAIL";
-    if (pw.length < 8 || !/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) errors.password = "PASSWORD";
+    var name = String(form.name || "").trim().replace(/\s+/g," "), emailRaw = String(form.email || ""), pw = String(form.password || "");
+    var org = String(form.org || "").trim().replace(/\s+/g," ");
+    if (name.length < 2 || name.length > 60 || !/[A-Za-z\u0600-\u06ff]/.test(name) || /[<>{}\\]/.test(name)) errors.name = "NAME";
+    if (org.length > 80 || /[<>{}\\]/.test(org)) errors.org = "ORG";
+    var em = validateEmail(emailRaw);
+    if (!em.ok) errors.email = em.error;
+    var issues = passwordIssues(pw, { email: em.email, name: name });
+    if (issues.length) errors.password = "PASSWORD_WEAK";
     if (form.confirm != null && form.confirm !== pw) errors.confirm = "CONFIRM";
-    return { ok: !Object.keys(errors).length, errors: errors, name: name, email: email, password: pw };
+    return { ok: !Object.keys(errors).length, errors: errors, name: name, email: em.email, domain: em.domain, emailType: em.type, org: org, password: pw, passwordIssues: issues };
   }
 
   // ------------------------------------------------------------------ API
-  function createAccount(form) {
+  function createAccount(form, internalDemo) {
     var v = validate(form);
-    if (!v.ok) return { ok: false, error: "INVALID", errors: v.errors };
+    if (!internalDemo) return { ok: false, error: "EMAIL_VERIFICATION_REQUIRED", errors: v.errors, passwordIssues: v.passwordIssues };
+    if (v.email !== DEMO.email) return { ok: false, error: "INVALID", errors: v.errors };
     var users = loadUsers();
     for (var i = 0; i < users.length; i++) if (users[i].email === v.email) return { ok: false, error: "EMAIL_TAKEN", errors: { email: "EMAIL_TAKEN" } };
     var salt = randomHex(16), now = new Date().toISOString();
-    var user = { id: randomHex(8), name: v.name, email: v.email, org: String(form.org || "").trim().slice(0, 80), salt: salt, hash: hashPassword(v.password, salt), iter: ITER, created: now };
+    var user = { id: randomHex(8), name: v.name, email: v.email, org: v.org, emailVerified: !!internalDemo, emailType: v.emailType, provider: internalDemo ? "demo" : "password", salt: salt, hash: hashPassword(v.password, salt), iter: ITER, created: now };
     users.push(user);
     if (!saveUsers(users)) return { ok: false, error: "STORAGE" };
     return { ok: true, user: publicUser(user) };
@@ -125,6 +175,7 @@
     email = String(email || "").trim().toLowerCase();
     var users = loadUsers(), u = null;
     for (var i = 0; i < users.length; i++) if (users[i].email === email) u = users[i];
+    if (email !== DEMO.email) return { ok: false, error: "EMAIL_NOT_VERIFIED", needsVerification: true, email: email };
     if (!u || u.hash !== hashPassword(String(password || ""), u.salt, u.iter)) return { ok: false, error: "BAD_CREDENTIALS" };
     var session = { token: randomHex(16), userId: u.id, email: u.email, name: u.name, org: u.org || "", since: new Date().toISOString() };
     if (!writeJSON(KEY_SESSION, session)) return { ok: false, error: "STORAGE" };
@@ -142,7 +193,7 @@
   function ensureDemo() {
     var users = loadUsers();
     for (var i = 0; i < users.length; i++) if (users[i].email === DEMO.email) return { ok: true, user: publicUser(users[i]), created: false };
-    var r = createAccount({ name: DEMO.name, email: DEMO.email, password: DEMO.password, org: DEMO.org });
+    var r = createAccount({ name: DEMO.name, email: DEMO.email, password: DEMO.password, org: DEMO.org }, true);
     if (r.ok) r.created = true;
     return r;
   }
@@ -151,6 +202,6 @@
 
   return {
     signup: createAccount, login: login, logout: logout, session: session, ensureDemo: ensureDemo, count: count,
-    sha256: sha256, hashPassword: hashPassword, validate: validate, DEMO: DEMO, KEYS: { users: KEY_USERS, session: KEY_SESSION }
+    sha256: sha256, hashPassword: hashPassword, validate: validate, validateEmail: validateEmail, passwordIssues: passwordIssues, DEMO: DEMO, KEYS: { users: KEY_USERS, session: KEY_SESSION }
   };
 });

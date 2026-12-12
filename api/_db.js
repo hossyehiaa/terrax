@@ -55,11 +55,37 @@ CREATE TABLE IF NOT EXISTS runs (
 );
 CREATE INDEX IF NOT EXISTS runs_user_idx ON runs (user_id, created_at DESC);
 ALTER TABLE runs ADD COLUMN IF NOT EXISTS scheme TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email_type TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS auth_provider TEXT NOT NULL DEFAULT 'password';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS google_sub TEXT;
+CREATE TABLE IF NOT EXISTS verification_codes (
+  id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  email TEXT NOT NULL, code_hash TEXT NOT NULL, purpose TEXT NOT NULL DEFAULT 'signup',
+  attempts INT NOT NULL DEFAULT 0, expires_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS verification_codes_email_idx ON verification_codes (email, created_at DESC);
+CREATE TABLE IF NOT EXISTS auth_attempts (
+  id BIGSERIAL PRIMARY KEY, kind TEXT NOT NULL, email TEXT NOT NULL DEFAULT '',
+  ip TEXT NOT NULL DEFAULT '', success BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS auth_attempts_idx ON auth_attempts (kind, email, ip, created_at DESC);
+CREATE TABLE IF NOT EXISTS schema_migrations (id TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now());
 `;
 
 async function initSchema() {
   const db = getPool();
   await db.query(SCHEMA);
+  const m = await db.query("INSERT INTO schema_migrations (id) VALUES ('strict_auth_v1') ON CONFLICT (id) DO NOTHING RETURNING id");
+  if (m.rowCount) {
+    await db.query(`UPDATE users SET email_verified=true, email_type=COALESCE(email_type,'personal')
+      WHERE lower(split_part(email,'@',2)) IN ('gmail.com','googlemail.com','outlook.com','hotmail.com','live.com','yahoo.com','icloud.com','me.com','proton.me','protonmail.com')
+         OR lower(split_part(email,'@',2)) ~ '(^|\\.)(edu|gov)(\\.[a-z]{2})?$'
+         OR lower(split_part(email,'@',2)) ~ '(^|\\.)ac\\.[a-z]{2}$'`);
+    await db.query("UPDATE users SET email_verified=true, auth_provider='demo', name='Demo user' WHERE email='demo@terrax.app'");
+  }
 }
 
 // ---------------------------------------------------------------- password + tokens
@@ -96,7 +122,13 @@ function send(res, body, status) {
   // Vercel Node functions write through res; the returned object is for tests/tools
   if (res && typeof res.end === "function") {
     res.statusCode = code;
-    if (res.setHeader) res.setHeader("Content-Type", "application/json; charset=utf-8");
+    if (res.setHeader) {
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      res.setHeader("X-Content-Type-Options", "nosniff");
+      res.setHeader("X-Frame-Options", "DENY");
+      res.setHeader("Referrer-Policy", "no-referrer");
+      res.setHeader("Cache-Control", "no-store");
+    }
     res.end(payload);
   }
   return { statusCode: code, headers: { "Content-Type": "application/json; charset=utf-8" }, body: payload };
@@ -108,16 +140,9 @@ function readBody(req) {
   try { return JSON.parse(req.body || "{}"); } catch (e) { return {}; }
 }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-function validateSignup(b) {
-  const errors = {};
-  const name = String(b.name || "").trim(), email = String(b.email || "").trim().toLowerCase(), pw = String(b.password || "");
-  if (name.length < 2 || name.length > 60) errors.name = "NAME";
-  if (!EMAIL_RE.test(email)) errors.email = "EMAIL";
-  if (pw.length < 8 || !/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) errors.password = "PASSWORD";
-  return { ok: !Object.keys(errors).length, errors, name, email, password: pw, org: String(b.org || "").trim().slice(0, 80) };
-}
+function validateSignup(b) { return require("./_auth").validateSignupStrict(b || {}); }
 function publicUser(u) {
-  return { id: u.id, name: u.name, email: u.email, org: u.org || "", created: u.created_at instanceof Date ? u.created_at.toISOString() : String(u.created_at || "") };
+  return { id: u.id, name: u.name, email: u.email, org: u.org || "", emailVerified: !!u.email_verified, emailType: u.email_type || null, provider: u.auth_provider || "password", demo: u.email === "demo@terrax.app", created: u.created_at instanceof Date ? u.created_at.toISOString() : String(u.created_at || "") };
 }
 function authUser(req) {
   const h = (req.headers && (req.headers.authorization || req.headers.Authorization)) || "";

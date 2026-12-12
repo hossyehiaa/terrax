@@ -1,34 +1,22 @@
-/*
- * POST /api/auth/demo — { email:"demo@deltavision.app", password:"delta2026" } are the
- * public demo credentials printed on the login card. This endpoint logs the visitor into
- * that shared demo account, creating it on first use (it starts empty, like any account).
- */
+/* POST /api/auth/demo — shared TerraX demo account (pre-verified, clearly labeled). */
 "use strict";
 const crypto = require("crypto");
-const { getPool, initSchema, json, publicUser, newToken, hashPassword, verifyPassword, EMAIL_RE } = require("../_db");
-
-const DEMO = { email: "demo@deltavision.app", password: "delta2026", name: "Demo", org: "" };
-
-async function ensureDemo(db) {
-  const q = "INSERT INTO users (id, email, name, org, pw_salt, pw_hash) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (email) DO NOTHING RETURNING *";
-  const id = crypto.randomBytes(8).toString("hex");
-  const salt = crypto.randomBytes(16).toString("hex");
-  const r = await db.query(q, [id, DEMO.email, DEMO.name, DEMO.org, salt, hashPassword(DEMO.password, salt)]);
-  return r.rows[0];
-}
-
+const { getPool, initSchema, json, publicUser, newToken, hashPassword } = require("../_db");
+const DEMO = { email: "demo@terrax.app", password: "TerraXDemo2026!", name: "Demo user", org: "" };
 module.exports = async function (req, res) {
   try {
-    const db = getPool();
-    await initSchema();
-    let u = await ensureDemo(db);
+    const db = getPool(); await initSchema();
+    let u = (await db.query("SELECT * FROM users WHERE email=$1", [DEMO.email])).rows[0];
     if (!u) {
-      const r = await db.query("SELECT * FROM users WHERE email = $1", [DEMO.email]);
-      u = r.rows[0];
+      const id = crypto.randomBytes(8).toString("hex");
+      const salt = crypto.randomBytes(16).toString("hex");
+      u = (await db.query("INSERT INTO users (id,email,name,org,pw_salt,pw_hash,email_verified,email_type,auth_provider) VALUES ($1,$2,$3,'',$4,$5,true,'personal','demo') ON CONFLICT (email) DO NOTHING RETURNING *",
+        [id, DEMO.email, DEMO.name, salt, hashPassword(DEMO.password, salt)])).rows[0]
+        || (await db.query("SELECT * FROM users WHERE email=$1", [DEMO.email])).rows[0];
+    } else if (!u.email_verified || u.name !== DEMO.name) {
+      u = (await db.query("UPDATE users SET email_verified=true, auth_provider='demo', name=$2 WHERE id=$1 RETURNING *", [u.id, DEMO.name])).rows[0];
     }
     if (!u) return json(res, { ok: false, error: "SERVER" }, 500);
     return json(res, { ok: true, user: publicUser(u), token: newToken(u.id) });
-  } catch (e) {
-    return json(res, { ok: false, error: "SERVER" }, 500);
-  }
+  } catch (e) { return json(res, { ok: false, error: "SERVER" }, 500); }
 };

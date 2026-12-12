@@ -24,14 +24,14 @@ OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "public" / "ind
 # name -> (source png, max width, webp quality). Verified by VLM earlier.
 IMAGE_SPEC = {
     "hero":      ("hero.png", 1600, 86),
-    "c_space":   ("c_space.png", 900, 72),
-    "c_drone":   ("c_drone.png", 900, 72),
-    "c_tablet":  ("c_tablet.png", 800, 74),
-    "c_wheat":   ("c_wheat.png", 900, 74),
-    "c_rice":    ("c_rice.png", 900, 74),
-    "p_mosaic":  ("p_mosaic.png", 760, 74),
-    "p_laptop":  ("p_laptop.png", 560, 74),
-    "p_desert":  ("p_desert.png", 700, 74),
+    "c_space":   ("c_space.png", 1300, 80),
+    "c_drone":   ("c_drone.png", 1200, 80),
+    "c_tablet":  ("c_tablet.png", 1500, 84),
+    "c_wheat":   ("c_wheat.png", 1000, 80),
+    "c_rice":    ("c_rice.png", 1200, 80),
+    "p_mosaic":  ("p_mosaic.png", 1000, 84),
+    "p_laptop":  ("p_laptop.png", 1000, 84),
+    "p_desert":  ("p_desert.png", 1200, 84),
 }
 
 def image_data_uri(png_path: pathlib.Path, max_w: int, quality: int) -> str:

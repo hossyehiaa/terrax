@@ -2,8 +2,8 @@
    Creates an UNVERIFIED user and e-mails a 6-digit code. NO token until verified. */
 "use strict";
 const crypto = require("crypto");
-const { getPool, initSchema, json, readBody, validateSignup, hashPassword } = require("../_db");
-const A = require("../_auth");
+const { getPool, initSchema, json, readBody, validateSignup, hashPassword } = require("../../api/_db");
+const A = require("../../api/_auth");
 
 module.exports = async function (req, res) {
   const ip = A.clientIp(req);

@@ -1,6 +1,6 @@
 /* GET /api/auth/me — Bearer token → { ok, user } */
 "use strict";
-const { getPool, json, authUser, publicUser } = require("../_db");
+const { getPool, json, authUser, publicUser } = require("../../api/_db");
 
 module.exports = async function (req, res) {
   try {

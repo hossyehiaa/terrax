@@ -1,8 +1,8 @@
 /* POST /api/auth/google — { credential } Google ID token → verified session. */
 "use strict";
 const crypto = require("crypto");
-const { getPool, initSchema, json, readBody, publicUser, newToken, hashPassword } = require("../_db");
-const A = require("../_auth");
+const { getPool, initSchema, json, readBody, publicUser, newToken, hashPassword } = require("../../api/_db");
+const A = require("../../api/_auth");
 module.exports = async function (req, res) {
   const ip = A.clientIp(req);
   try {

@@ -1,8 +1,8 @@
 /* POST /api/auth/login — generic errors, DB lockout, verified-mailbox gate. */
 "use strict";
 const crypto = require("crypto");
-const { getPool, initSchema, json, readBody, publicUser, newToken, verifyPassword, hashPassword } = require("../_db");
-const A = require("../_auth");
+const { getPool, initSchema, json, readBody, publicUser, newToken, verifyPassword, hashPassword } = require("../../api/_db");
+const A = require("../../api/_auth");
 const DEMO_EMAIL = "demo@terrax.app";
 module.exports = async function (req, res) {
   const ip = A.clientIp(req);

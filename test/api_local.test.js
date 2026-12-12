@@ -13,10 +13,10 @@ const crypto = require("crypto");
 process.env.AUTH_SECRET = process.env.AUTH_SECRET || "test-secret-" + crypto.randomBytes(8).toString("hex");
 
 const dbmod = require(path.resolve("api/_db.js"));
-const signup = require(path.resolve("api/auth/signup.js"));
-const login = require(path.resolve("api/auth/login.js"));
-const me = require(path.resolve("api/auth/me.js"));
-const demo = require(path.resolve("api/auth/demo.js"));
+const signup = require(path.resolve("server/auth_handlers/signup.js"));
+const login = require(path.resolve("server/auth_handlers/login.js"));
+const me = require(path.resolve("server/auth_handlers/me.js"));
+const demo = require(path.resolve("server/auth_handlers/demo.js"));
 const health = require(path.resolve("api/health.js"));
 const runs = require(path.resolve("api/runs.js"));
 const runById = require(path.resolve("api/runs/[id].js"));

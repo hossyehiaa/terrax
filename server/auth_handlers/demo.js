@@ -1,7 +1,7 @@
 /* POST /api/auth/demo — shared TerraX demo account (pre-verified, clearly labeled). */
 "use strict";
 const crypto = require("crypto");
-const { getPool, initSchema, json, publicUser, newToken, hashPassword } = require("../_db");
+const { getPool, initSchema, json, publicUser, newToken, hashPassword } = require("../../api/_db");
 const DEMO = { email: "demo@terrax.app", password: "TerraXDemo2026!", name: "Demo user", org: "" };
 module.exports = async function (req, res) {
   try {

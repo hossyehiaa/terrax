@@ -1,7 +1,7 @@
 /* POST /api/auth/resend — { email } → generic ok (no enumeration), 60s cooldown. */
 "use strict";
-const { getPool, initSchema, json, readBody } = require("../_db");
-const A = require("../_auth");
+const { getPool, initSchema, json, readBody } = require("../../api/_db");
+const A = require("../../api/_auth");
 module.exports = async function (req, res) {
   const ip = A.clientIp(req);
   try {

@@ -12,7 +12,7 @@
   "use strict";
 
   var KEY_LANG = "dv_lang";
-  var current = "ar";
+  var current = "en"; /* first visit defaults to English; saved choice wins */
   try { var saved = localStorage.getItem(KEY_LANG); if (saved === "ar" || saved === "en") current = saved; } catch (e) { /* no storage: default */ }
 
   // ------------------------------------------------------------------ domain data

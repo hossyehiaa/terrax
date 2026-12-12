@@ -102,7 +102,7 @@ const RUN_BORJ = {
     return reply(404, { error: "NO_MOCK", path: p });
   });
 
-  await page.addInitScript(() => { window.DV_API_BASE = "https://mock-api.example"; });
+  await page.addInitScript(() => { window.DV_API_BASE = "https://mock-api.example"; try { localStorage.setItem("dv_lang", "ar"); } catch (e) {} });
   await page.goto(HTML + "#/login");
   await page.waitForTimeout(400);
   const stamp = Date.now();

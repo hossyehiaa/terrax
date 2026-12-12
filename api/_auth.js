@@ -149,7 +149,24 @@ async function lastCodeAgeSec(db, email) {
 
 /* ---------------- mail sender ---------------- */
 function senderConfigured() {
-  return Boolean(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY || (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS));
+  return Boolean(
+    (process.env.MAILJET_API_KEY && process.env.MAILJET_SECRET_KEY && process.env.MAILJET_FROM_EMAIL) ||
+    process.env.BREVO_API_KEY || process.env.RESEND_API_KEY ||
+    (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS));
+}
+async function sendViaMailjet(to, subject, text, html) {
+  const auth = Buffer.from(process.env.MAILJET_API_KEY + ":" + process.env.MAILJET_SECRET_KEY).toString("base64");
+  const r = await fetch("https://api.mailjet.com/v3.1/send", {
+    method: "POST",
+    headers: { Authorization: "Basic " + auth, "Content-Type": "application/json", accept: "application/json" },
+    body: JSON.stringify({
+      Messages: [{
+        From: { Email: process.env.MAILJET_FROM_EMAIL, Name: process.env.MAILJET_FROM_NAME || "TerraX" },
+        To: [{ Email: to }], Subject: subject, TextPart: text, HTMLPart: html,
+      }],
+    }),
+  });
+  if (!r.ok) throw Object.assign(new Error("mailjet " + r.status), { code: "EMAIL_SEND_FAILED" });
 }
 async function sendViaBrevo(to, subject, text, html) {
   const r = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -217,6 +234,7 @@ async function sendVerificationEmail(email, code, name) {
   const subject = "TerraX verification code: " + code;
   const text = "Hello " + (name || "") + ",\n\nYour TerraX verification code is " + code + ". It expires in 10 minutes.\nIf you did not create a TerraX account, ignore this e-mail.\n\nTerraX — AI-Powered Land & Crop Intelligence";
   const html = "<div style=\"font-family:Arial,sans-serif\"><h2>TerraX</h2><p>Your verification code is:</p><p style=\"font-size:32px;letter-spacing:6px\"><b>" + code + "</b></p><p>It expires in 10 minutes. If you did not create a TerraX account, ignore this e-mail.</p></div>";
+  if (process.env.MAILJET_API_KEY && process.env.MAILJET_SECRET_KEY && process.env.MAILJET_FROM_EMAIL) return sendViaMailjet(email, subject, text, html);
   if (process.env.BREVO_API_KEY && process.env.BREVO_FROM_EMAIL) return sendViaBrevo(email, subject, text, html);
   if (process.env.RESEND_API_KEY) return sendViaResend(email, subject, text, html);
   if (process.env.SMTP_HOST) return smtpSend(email, subject, text);

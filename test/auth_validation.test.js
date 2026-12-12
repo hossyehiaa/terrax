@@ -62,6 +62,34 @@ const ok = (c, n, x) => { if (c) { pass++; console.log("  PASS " + n); } else { 
   try { await A.verifyGoogleIdToken("tok", { clientId: "cid", fetchFn: mkFetch({ ...base, exp: 1 }) }); ok(false, "expired rejected"); }
   catch (e) { ok(e.code === "GOOGLE_TOKEN_INVALID", "expired rejected"); }
 
+  console.log("== mail sender priority (mocked fetch)");
+  {
+    const savedEnv = { ...process.env }, savedFetch = global.fetch;
+    const calls = [];
+    global.fetch = async (url, opts) => { calls.push({ url, opts }); return { ok: true, status: 200, json: async () => ({}) }; };
+    for (const k of ["MAILJET_API_KEY", "MAILJET_SECRET_KEY", "MAILJET_FROM_EMAIL", "MAILJET_FROM_NAME", "BREVO_API_KEY", "BREVO_FROM_EMAIL", "RESEND_API_KEY", "SMTP_HOST", "SMTP_USER", "SMTP_PASS"]) delete process.env[k];
+    ok(!A.senderConfigured(), "no sender env = not configured");
+    Object.assign(process.env, { MAILJET_API_KEY: "mk", MAILJET_SECRET_KEY: "ms", MAILJET_FROM_EMAIL: "terrax@example.org", BREVO_API_KEY: "bk", BREVO_FROM_EMAIL: "b@example.org", RESEND_API_KEY: "rk" });
+    ok(A.senderConfigured(), "mailjet env = configured");
+    await A.sendVerificationEmail("user@gmail.com", "123456", "User");
+    const mj = calls[calls.length - 1], mjBody = JSON.parse(mj.opts.body);
+    ok(mj.url === "https://api.mailjet.com/v3.1/send", "mailjet wins over brevo/resend");
+    ok(mj.opts.headers.Authorization === "Basic " + Buffer.from("mk:ms").toString("base64"), "mailjet basic auth");
+    ok(mjBody.Messages[0].From.Email === "terrax@example.org" && mjBody.Messages[0].From.Name === "TerraX" &&
+       mjBody.Messages[0].To[0].Email === "user@gmail.com" && /123456/.test(mjBody.Messages[0].TextPart) && /123456/.test(mjBody.Messages[0].HTMLPart),
+       "mailjet message shape");
+    delete process.env.MAILJET_API_KEY;
+    await A.sendVerificationEmail("user@gmail.com", "123456", "User");
+    ok(calls[calls.length - 1].url === "https://api.brevo.com/v3/smtp/email", "brevo fallback when mailjet absent");
+    global.fetch = async () => ({ ok: false, status: 401, json: async () => ({}) });
+    process.env.MAILJET_API_KEY = "mk";
+    try { await A.sendVerificationEmail("user@gmail.com", "123456", "User"); ok(false, "mailjet failure throws EMAIL_SEND_FAILED"); }
+    catch (e) { ok(e.code === "EMAIL_SEND_FAILED", "mailjet failure throws EMAIL_SEND_FAILED"); }
+    global.fetch = savedFetch;
+    for (const k of Object.keys(process.env)) if (!(k in savedEnv)) delete process.env[k];
+    Object.assign(process.env, savedEnv);
+  }
+
   console.log("\n" + pass + " passed, " + fails.length + " failed" + (fails.length ? "\n  " + fails.join("\n  ") : ""));
   process.exit(fails.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });

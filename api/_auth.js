@@ -150,9 +150,29 @@ async function lastCodeAgeSec(db, email) {
 /* ---------------- mail sender ---------------- */
 function senderConfigured() {
   return Boolean(
+    (process.env.ELASTICEMAIL_API_KEY && process.env.ELASTICEMAIL_FROM_EMAIL) ||
     (process.env.MAILJET_API_KEY && process.env.MAILJET_SECRET_KEY && process.env.MAILJET_FROM_EMAIL) ||
     process.env.BREVO_API_KEY || process.env.RESEND_API_KEY ||
     (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS));
+}
+async function sendViaElasticEmail(to, subject, text, html) {
+  const r = await fetch("https://api.elasticemail.com/v4/emails", {
+    method: "POST",
+    headers: { "X-ElasticEmail-ApiKey": process.env.ELASTICEMAIL_API_KEY, "Content-Type": "application/json", accept: "application/json" },
+    body: JSON.stringify({
+      Recipients: [{ Email: to }],
+      Content: {
+        From: process.env.ELASTICEMAIL_FROM_EMAIL,
+        FromName: process.env.ELASTICEMAIL_FROM_NAME || "TerraX",
+        Subject: subject,
+        Body: [
+          { ContentType: "HTML", Content: html },
+          { ContentType: "PlainText", Content: text },
+        ],
+      },
+    }),
+  });
+  if (!r.ok) throw Object.assign(new Error("elasticemail " + r.status), { code: "EMAIL_SEND_FAILED" });
 }
 async function sendViaMailjet(to, subject, text, html) {
   const auth = Buffer.from(process.env.MAILJET_API_KEY + ":" + process.env.MAILJET_SECRET_KEY).toString("base64");
@@ -234,6 +254,7 @@ async function sendVerificationEmail(email, code, name) {
   const subject = "TerraX verification code: " + code;
   const text = "Hello " + (name || "") + ",\n\nYour TerraX verification code is " + code + ". It expires in 10 minutes.\nIf you did not create a TerraX account, ignore this e-mail.\n\nTerraX — AI-Powered Land & Crop Intelligence";
   const html = "<div style=\"font-family:Arial,sans-serif\"><h2>TerraX</h2><p>Your verification code is:</p><p style=\"font-size:32px;letter-spacing:6px\"><b>" + code + "</b></p><p>It expires in 10 minutes. If you did not create a TerraX account, ignore this e-mail.</p></div>";
+  if (process.env.ELASTICEMAIL_API_KEY && process.env.ELASTICEMAIL_FROM_EMAIL) return sendViaElasticEmail(email, subject, text, html);
   if (process.env.MAILJET_API_KEY && process.env.MAILJET_SECRET_KEY && process.env.MAILJET_FROM_EMAIL) return sendViaMailjet(email, subject, text, html);
   if (process.env.BREVO_API_KEY && process.env.BREVO_FROM_EMAIL) return sendViaBrevo(email, subject, text, html);
   if (process.env.RESEND_API_KEY) return sendViaResend(email, subject, text, html);

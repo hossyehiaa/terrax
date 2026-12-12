@@ -67,10 +67,20 @@ const ok = (c, n, x) => { if (c) { pass++; console.log("  PASS " + n); } else { 
     const savedEnv = { ...process.env }, savedFetch = global.fetch;
     const calls = [];
     global.fetch = async (url, opts) => { calls.push({ url, opts }); return { ok: true, status: 200, json: async () => ({}) }; };
-    for (const k of ["MAILJET_API_KEY", "MAILJET_SECRET_KEY", "MAILJET_FROM_EMAIL", "MAILJET_FROM_NAME", "BREVO_API_KEY", "BREVO_FROM_EMAIL", "RESEND_API_KEY", "SMTP_HOST", "SMTP_USER", "SMTP_PASS"]) delete process.env[k];
+    for (const k of ["ELASTICEMAIL_API_KEY", "ELASTICEMAIL_FROM_EMAIL", "ELASTICEMAIL_FROM_NAME", "MAILJET_API_KEY", "MAILJET_SECRET_KEY", "MAILJET_FROM_EMAIL", "MAILJET_FROM_NAME", "BREVO_API_KEY", "BREVO_FROM_EMAIL", "RESEND_API_KEY", "SMTP_HOST", "SMTP_USER", "SMTP_PASS"]) delete process.env[k];
     ok(!A.senderConfigured(), "no sender env = not configured");
-    Object.assign(process.env, { MAILJET_API_KEY: "mk", MAILJET_SECRET_KEY: "ms", MAILJET_FROM_EMAIL: "terrax@example.org", BREVO_API_KEY: "bk", BREVO_FROM_EMAIL: "b@example.org", RESEND_API_KEY: "rk" });
-    ok(A.senderConfigured(), "mailjet env = configured");
+    Object.assign(process.env, { ELASTICEMAIL_API_KEY: "ek", ELASTICEMAIL_FROM_EMAIL: "terrax@example.org", MAILJET_API_KEY: "mk", MAILJET_SECRET_KEY: "ms", MAILJET_FROM_EMAIL: "terrax@example.org", BREVO_API_KEY: "bk", BREVO_FROM_EMAIL: "b@example.org", RESEND_API_KEY: "rk" });
+    ok(A.senderConfigured(), "elasticemail env = configured");
+    await A.sendVerificationEmail("user@gmail.com", "123456", "User");
+    const ee = calls[calls.length - 1], eeBody = JSON.parse(ee.opts.body);
+    ok(ee.url === "https://api.elasticemail.com/v4/emails", "elasticemail wins over mailjet/brevo/resend");
+    ok(ee.opts.headers["X-ElasticEmail-ApiKey"] === "ek", "elasticemail api key header");
+    ok(eeBody.Recipients[0].Email === "user@gmail.com" && eeBody.Content.From === "terrax@example.org" &&
+       eeBody.Content.FromName === "TerraX" && /123456/.test(eeBody.Content.Subject) &&
+       eeBody.Content.Body[0].ContentType === "HTML" && /123456/.test(eeBody.Content.Body[0].Content) &&
+       eeBody.Content.Body[1].ContentType === "PlainText" && /123456/.test(eeBody.Content.Body[1].Content),
+       "elasticemail message shape");
+    delete process.env.ELASTICEMAIL_API_KEY;
     await A.sendVerificationEmail("user@gmail.com", "123456", "User");
     const mj = calls[calls.length - 1], mjBody = JSON.parse(mj.opts.body);
     ok(mj.url === "https://api.mailjet.com/v3.1/send", "mailjet wins over brevo/resend");
@@ -85,6 +95,9 @@ const ok = (c, n, x) => { if (c) { pass++; console.log("  PASS " + n); } else { 
     process.env.MAILJET_API_KEY = "mk";
     try { await A.sendVerificationEmail("user@gmail.com", "123456", "User"); ok(false, "mailjet failure throws EMAIL_SEND_FAILED"); }
     catch (e) { ok(e.code === "EMAIL_SEND_FAILED", "mailjet failure throws EMAIL_SEND_FAILED"); }
+    process.env.ELASTICEMAIL_API_KEY = "ek";
+    try { await A.sendVerificationEmail("user@gmail.com", "123456", "User"); ok(false, "elasticemail failure throws EMAIL_SEND_FAILED"); }
+    catch (e) { ok(e.code === "EMAIL_SEND_FAILED", "elasticemail failure throws EMAIL_SEND_FAILED"); }
     global.fetch = savedFetch;
     for (const k of Object.keys(process.env)) if (!(k in savedEnv)) delete process.env[k];
     Object.assign(process.env, savedEnv);

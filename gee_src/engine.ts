@@ -567,9 +567,9 @@ export function standardize(feats: any, trainTable: any, bands: any) {
   // that is exactly why SVM/k-NN/minimum-distance showed "failed" in the
   // league. Per-band aggregates build a valid graph.
   const mu = ee.List(trainTable.reduceColumns({
-    reducer: ee.Reducer.mean(), selectors: bands }).get("mean"));
+    reducer: ee.Reducer.mean().repeat(bands.size()), selectors: bands }).get("mean"));
   const sd = ee.List(trainTable.reduceColumns({
-    reducer: ee.Reducer.stdDev(), selectors: bands }).get("stdDev"))
+    reducer: ee.Reducer.stdDev().repeat(bands.size()), selectors: bands }).get("stdDev"))
     .map((v: any) => ee.Number(v).max(1e-6));
   const featsStd = feats.select(bands)
     .subtract(ee.Image.constant(mu)).divide(ee.Image.constant(sd)).rename(bands);

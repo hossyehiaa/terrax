@@ -7,7 +7,8 @@
 <meta name="description" content="TerraX crop maps of Borg El Arab and Egyptian agricultural lands, measured in feddan with Sentinel-1, Sentinel-2 and Google Earth Engine.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#071410">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23c8f169'/%3E%3Cpath d='M14 13l7 9-7 13h7l3-7 3 7h7L27 22l7-9h-7l-3 6-3-6z' fill='%23071410'/%3E%3Cpath d='M38 5c-6 0-10 3-11 8 5 1 10-2 11-8z' fill='%23469e07'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238bd10f'/%3E%3Cstop offset='.5' stop-color='%232fa84f'/%3E%3Cstop offset='1' stop-color='%230a7a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 21C20 8 41 4 53 11' fill='none' stroke='%233da35d' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M11 25C22 15 39 11 49 15' fill='none' stroke='%230a2a6b' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M17 25h9l6 9 6-9h9L37 39l10 15h-9l-6-9-6 9h-9l10-15z' fill='url(%23g)'/%3E%3Cpath d='M43 23C43 13 49 6 59 5C59 15 53 23 43 23z' fill='%232fa84f'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238bd10f'/%3E%3Cstop offset='.5' stop-color='%232fa84f'/%3E%3Cstop offset='1' stop-color='%230a7a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 21C20 8 41 4 53 11' fill='none' stroke='%233da35d' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M11 25C22 15 39 11 49 15' fill='none' stroke='%230a2a6b' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M17 25h9l6 9 6-9h9L37 39l10 15h-9l-6-9-6 9h-9l10-15z' fill='url(%23g)'/%3E%3Cpath d='M43 23C43 13 49 6 59 5C59 15 53 23 43 23z' fill='%232fa84f'/%3E%3C/svg%3E">
 <meta property="og:title" content="TerraX — crop maps of Borg El Arab, measured in feddan">
 <meta property="og:description" content="AI-Powered Land &amp; Crop Intelligence. Smarter Earth. Smarter Agriculture. Upload a study area, pick a season and an algorithm, and read every crop area in feddan.">
 <meta property="og:type" content="website">
@@ -20,14 +21,20 @@
 </head>
 <body>
 <noscript><p style="text-align:center;padding:24px;font-family:sans-serif">This application needs JavaScript. — هذا التطبيق يحتاج تشغيل الجافاسكربت في المتصفح.</p></noscript>
-<svg class="tx2-svg-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-<linearGradient id="tx2-logo-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f99d"/><stop offset="1" stop-color="#a3e635"/></linearGradient>
-<symbol id="tx2-logo-symbol" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tx2-logo-grad)"/><path d="M13 12l8 10-8 14h7.5L24 29l3.5 7H35L27 22l8-10h-7.5L24 18l-3.5-6z" fill="#071410"/><path d="M40 4c-6.5.2-11 3.4-12.4 9.2C33.4 14.4 38.8 11 40 4z" fill="#2f7d05"/><path d="M14 38c6-2.4 13-2.8 20-1" fill="none" stroke="#071410" stroke-width="2.2" stroke-linecap="round" opacity=".35"/></symbol>
+<svg class="tx2-svg-sprite tx3-svg-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="tx3-x-grad" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#8bd10f"/><stop offset=".45" stop-color="#2fa84f"/><stop offset="1" stop-color="#0a7a6b"/></linearGradient>
+<linearGradient id="tx3-x-grad-dark" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#e3f78a"/><stop offset=".45" stop-color="#a3e635"/><stop offset="1" stop-color="#4d9e06"/></linearGradient>
+<linearGradient id="tx3-leaf-grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f9e44"/><stop offset=".55" stop-color="#57b81e"/><stop offset="1" stop-color="#8bd10f"/></linearGradient>
+<linearGradient id="tx3-swoosh-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7ac70c"/><stop offset=".55" stop-color="#0a7a6b"/><stop offset="1" stop-color="#0a2a6b"/></linearGradient>
+<linearGradient id="tx3-swoosh-grad-dark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8f26e"/><stop offset=".55" stop-color="#84cc16"/><stop offset="1" stop-color="#22c55e"/></linearGradient>
+<symbol id="tx3-logo-light" viewBox="0 0 180 66"><path d="M12 30C50 5 104-1 142 12" fill="none" stroke="url(#tx3-swoosh-grad)" stroke-width="5.5" stroke-linecap="round"/><path d="M18 35C54 14 102 7 136 17" fill="none" stroke="#0a2a6b" stroke-width="3" stroke-linecap="round" opacity=".9"/><g transform="translate(9 0) skewX(-4)"><text x="2" y="58" font-family="Poppins,Cairo,sans-serif" font-size="46" font-weight="700" font-style="italic" letter-spacing="-2" textLength="148" lengthAdjust="spacingAndGlyphs"><tspan fill="#0a2a6b" stroke="#0a2a6b" stroke-width=".8" stroke-linejoin="round">Terra</tspan><tspan fill="url(#tx3-x-grad)" stroke="url(#tx3-x-grad)" stroke-width=".8" stroke-linejoin="round" font-size="57">X</tspan></text></g><path d="M150 24C150 10 160 3 176 2C175 16 165 25 150 24Z" fill="url(#tx3-leaf-grad)"/><path d="M153 22C160 15 167 9 174 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></symbol>
+<symbol id="tx3-logo-dark" viewBox="0 0 180 66"><path d="M12 30C50 5 104-1 142 12" fill="none" stroke="url(#tx3-swoosh-grad-dark)" stroke-width="5.5" stroke-linecap="round"/><path d="M18 35C54 14 102 7 136 17" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" opacity=".8"/><g transform="translate(9 0) skewX(-4)"><text x="2" y="58" font-family="Poppins,Cairo,sans-serif" font-size="46" font-weight="700" font-style="italic" letter-spacing="-2" textLength="148" lengthAdjust="spacingAndGlyphs"><tspan fill="#ffffff" stroke="#ffffff" stroke-width=".8" stroke-linejoin="round">Terra</tspan><tspan fill="url(#tx3-x-grad-dark)" stroke="url(#tx3-x-grad-dark)" stroke-width=".8" stroke-linejoin="round" font-size="57">X</tspan></text></g><path d="M150 24C150 10 160 3 176 2C175 16 165 25 150 24Z" fill="url(#tx3-leaf-grad)"/><path d="M153 22C160 15 167 9 174 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></symbol>
+<symbol id="tx3-mark" viewBox="0 0 64 64"><path d="M7 21C20 8 41 4 53 11" fill="none" stroke="url(#tx3-swoosh-grad)" stroke-width="4.5" stroke-linecap="round"/><path d="M11 25C22 15 39 11 49 15" fill="none" stroke="#0a2a6b" stroke-width="2.6" stroke-linecap="round"/><path d="M17 25h9l6 9 6-9h9L37 39l10 15h-9l-6-9-6 9h-9l10-15z" fill="url(#tx3-x-grad)"/><path d="M43 23C43 13 49 6 59 5C59 15 53 23 43 23Z" fill="url(#tx3-leaf-grad)"/></symbol>
 </defs></svg>
 
 <header class="nav tx2-nav" id="nav">
   <div class="container nav-inner tx2-nav-inner">
-    <a class="brand tx2-brand" href="#/" data-nav aria-label="TerraX"><span class="tx2-logo tx2-logo-nav"><span class="tx2-logo-mark tx2-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tx2-logo-symbol"></use></svg></span><span class="tx2-wordmark " aria-label="TerraX"><span class="tx2-wordmark-terra">Terra</span><span class="tx2-wordmark-x">X<svg class="tx2-wordmark-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 9 4 18c8 1 15-4 16-14zM4 20c3-6 8-10 14-13-5 4-9 8-12 13z"/></svg></span></span></span></a>
+    <a class="brand tx2-brand" href="#/" data-nav aria-label="TerraX"><span class="tx2-logo tx2-logo-nav tx3-logo tx3-logo--dark" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-dark"></use></svg></span></a>
     <div class="nav-drawer tx2-nav-drawer" id="nav-drawer">
       <nav class="nav-links tx2-nav-links" id="nav-links" aria-label="TerraX">
         <a class="tx2-nav-link" href="#/" data-nav data-route="home"><svg class="icon tx2-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"></path></svg><span data-i18n="nav.home"></span></a>
@@ -64,6 +71,11 @@
           <div class="stat tx2-hero-stat"><b class="num">11</b><span data-i18n="tx2.heroStatAlgo">algorithms</span></div>
           <div class="stat tx2-hero-stat"><b class="num">10 m</b><span data-i18n="tx2.heroStatRes">Sentinel resolution</span></div>
           <div class="stat tx2-hero-stat"><b class="num">4 + 11</b><span data-i18n="tx2.heroStatClasses">land-cover + crop classes</span></div>
+        </div>
+        <div class="tx2-hero-stats tx2-hero-stats-ref" aria-hidden="false">
+          <div class="tx2-hero-stat"><b class="num">11</b><span data-i18n="tx2.heroStatAlgo">algorithms</span></div>
+          <div class="tx2-hero-stat"><b class="num">10 m</b><span data-i18n="tx2.heroStatRes">Sentinel resolution</span></div>
+          <div class="tx2-hero-stat"><b class="num">4 + 11</b><span data-i18n="tx2.heroStatClasses">land-cover + crop classes</span></div>
         </div>
         <div class="chip-row tx2-hero-chips" aria-hidden="true">
           <span class="chip" data-i18n="home.chipAlgo"></span><span class="chip" data-i18n="home.chipRes"></span><span class="chip" data-i18n="home.chipShp"></span>
@@ -102,7 +114,7 @@
         <span class="kicker tx2-kicker" data-i18n="tx2.home.honestyEyebrow">Accuracy, honestly</span><h2 class="tx2-serif" data-i18n="tx2.home.honestyTitle">Built on real field points, not guesses</h2>
         <div class="split-head-side">
           <p data-i18n="tx2.home.honestyText">Every supervised model trains on the professor’s dedicated field points for the Borg El Arab area and is judged on strictly separate validation points. The number on the screen is a measurement — never a copied claim.</p><ul class="tx2-check-list tx2-checks"><li data-i18n="tx2.fieldPoint1">455 training · 340 validation points</li><li data-i18n="tx2.fieldPoint2">Strictly disjoint — 20 overlaps removed</li><li data-i18n="tx2.fieldPoint3">Area reported in feddan, hectares and km²</li></ul>
-          <a class="btn btn-lime" href="#/workspace" data-i18n="home.features.cta"></a>
+          <a class="btn btn-dark" href="#/workspace" data-i18n="home.features.cta"></a>
         </div>
       </div>
       <div class="feature-layout">
@@ -217,7 +229,7 @@
         <p data-i18n="tx2.home.ctaText">Create a free demo account — every algorithm runs on Google Earth Engine, and your areas stay saved to your account.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-outline-dark btn-lg" href="#/signup" data-i18n="home.cta.button"></a>
+        <a class="btn btn-lime btn-lg" href="#/signup" data-i18n="home.cta.button"></a>
         <a class="btn btn-outline-dark" href="#/login" data-i18n="home.cta.login"></a>
       </div>
     </section>
@@ -268,7 +280,7 @@
           <button class="btn btn-dark" id="demo-btn" data-i18n="login.demoButton"></button>
         </div>
       </section>
-      <figure class="auth-media auth-logo-panel tx2-auth-panel"><img data-img="c_wheat" alt="" id="img-login"><figcaption class="tx2-auth-panel-copy"><span class="tx2-logo tx2-logo-auth"><span class="tx2-logo-mark tx2-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tx2-logo-symbol"></use></svg></span><span class="tx2-brand-copy"><span class="tx2-wordmark " aria-label="TerraX"><span class="tx2-wordmark-terra">Terra</span><span class="tx2-wordmark-x">X<svg class="tx2-wordmark-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 9 4 18c8 1 15-4 16-14zM4 20c3-6 8-10 14-13-5 4-9 8-12 13z"/></svg></span></span><small class="tx2-brand-subtitle" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span><span class="tx2-auth-panel-stats"><span><b class="num">86.1%</b><small data-i18n="tx2.oaLabel">Overall accuracy</small></span><span><b class="num">141,840.48</b><small data-i18n="tx2.feddanMapped">feddan mapped in Borg El Arab</small></span></span></figcaption></figure>
+      <figure class="auth-media auth-logo-panel tx2-auth-panel"><img data-img="c_wheat" alt="" id="img-login"><figcaption class="tx2-auth-panel-copy"><span class="tx2-logo tx2-logo-auth tx3-logo tx3-logo--light tx3-logo--plate" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-light"></use></svg><span class="tx2-brand-copy tx3-brand-copy"><small class="tx2-brand-subtitle tx3-subtitle" dir="auto" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline tx3-tagline-pill" dir="auto" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span><span class="tx2-auth-panel-stats"><span><b class="num">86.1%</b><small data-i18n="tx2.oaLabel">Overall accuracy</small></span><span><b class="num">141,840.48</b><small data-i18n="tx2.feddanMapped">feddan mapped in Borg El Arab</small></span></span></figcaption></figure>
     </div>
   </div>
 </div>
@@ -323,7 +335,7 @@
         <div class="auth-alt"><span data-i18n="signup.alt"></span> <a href="#/login" data-i18n="signup.toLogin"></a></div>
         <p class="fineprint auth-note" data-i18n="signup.note"></p>
       </section>
-      <figure class="auth-media auth-logo-panel tx2-auth-panel"><img data-img="c_rice" alt="" id="img-signup"><figcaption class="tx2-auth-panel-copy"><span class="tx2-logo tx2-logo-auth"><span class="tx2-logo-mark tx2-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tx2-logo-symbol"></use></svg></span><span class="tx2-brand-copy"><span class="tx2-wordmark " aria-label="TerraX"><span class="tx2-wordmark-terra">Terra</span><span class="tx2-wordmark-x">X<svg class="tx2-wordmark-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 9 4 18c8 1 15-4 16-14zM4 20c3-6 8-10 14-13-5 4-9 8-12 13z"/></svg></span></span><small class="tx2-brand-subtitle" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span><span class="tx2-auth-panel-stats"><span><b class="num">86.1%</b><small data-i18n="tx2.oaLabel">Overall accuracy</small></span><span><b class="num">141,840.48</b><small data-i18n="tx2.feddanMapped">feddan mapped in Borg El Arab</small></span></span></figcaption></figure>
+      <figure class="auth-media auth-logo-panel tx2-auth-panel"><img data-img="c_rice" alt="" id="img-signup"><figcaption class="tx2-auth-panel-copy"><span class="tx2-logo tx2-logo-auth tx3-logo tx3-logo--light tx3-logo--plate" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-light"></use></svg><span class="tx2-brand-copy tx3-brand-copy"><small class="tx2-brand-subtitle tx3-subtitle" dir="auto" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline tx3-tagline-pill" dir="auto" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span><span class="tx2-auth-panel-stats"><span><b class="num">86.1%</b><small data-i18n="tx2.oaLabel">Overall accuracy</small></span><span><b class="num">141,840.48</b><small data-i18n="tx2.feddanMapped">feddan mapped in Borg El Arab</small></span></span></figcaption></figure>
     </div>
   </div>
 </div>
@@ -331,53 +343,27 @@
 <!-- ================================================================ WORKSPACE -->
 <div class="view tx2-workspace" id="view-workspace">
   <div class="container tx2-ws-wrap">
-    <div class="ws-head tx2-ws-titlebar">
-      <div>
-        <h1 id="ws-head-title" data-i18n="ws.title"></h1><p class="tx2-results-title" id="tx2-results-title" hidden><span data-i18n="tx2.workspace.borgElArab">Borg El Arab</span> · <span data-i18n="tx2.resultsWinterCrops">Winter crops</span></p>
-        <p data-i18n="ws.subtitle"></p>
-      </div>
-      <span class="preview-badge" id="mode-badge"><i></i><span data-i18n="ws.previewBadge"></span></span><div class="tx2-layer-tabs"><span class="seg seg-layers" id="layer-toggles">
-                <button class="is-on" type="button" data-layer="overlay" data-i18n="ws.map.overlay"></button>
-                <button type="button" data-layer="gt" data-i18n="ws.map.gt" id="gt-toggle" data-i18n-title="ws.samples.gtHint"></button>
-                <button class="is-on" type="button" data-layer="aoi" data-i18n="ws.map.aoi"></button>
-                <button type="button" data-layer="ab" data-i18n="ws.map.ab" id="ab-toggle" data-i18n-title="ws.map.abHint"></button>
-              </span>
-              <span class="seg" id="scene-seg" hidden>
-                <button type="button" data-scene="truecolor" data-i18n="ws.map.scene.truecolor"></button>
-                <button type="button" data-scene="ndvi" data-i18n="ws.map.scene.ndvi"></button>
-                <button type="button" data-scene="ndwi" data-i18n="ws.map.scene.ndwi"></button>
-              </span></div>
-    </div>
-    <div class="preview-note tx2-preview-note">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.01"></path></svg>
-      <span data-i18n="ws.previewText"></span>
-    </div>
+
     <div class="ws-grid tx2-ws-grid">
       <aside class="ws-side tx2-panel" aria-label="Analysis panel">
 <div class="tx2-panel-head">
-          <div class="tx2-panel-head-row"><span class="tx2-step-label" id="tx2-step-label" data-i18n="tx2.workspace.step1">STEP 1 OF 3 · STUDY AREA</span><span class="chip" id="gee-badge" aria-live="polite"></span><span class="tx2-ee-pill"><i></i><span data-i18n="tx2.workspace.earthEngine">Earth Engine</span></span></div>
+          <div class="tx2-panel-head-row"><span class="tx2-step-label" id="tx2-step-label" data-i18n="tx2.workspace.step1">STEP 1 OF 3 · STUDY AREA</span><span class="chip sr-only" id="gee-badge" aria-live="polite"></span><span class="preview-badge tx2-mode-pill" id="mode-badge"><i></i><span data-i18n="ws.previewBadge"></span></span></div>
           <h2 class="tx2-panel-title" data-i18n="tx2.workspace.newAnalysis">New analysis</h2>
           <div class="tx2-progress" id="tx2-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><i class="is-on"></i><i></i><i></i></div>
         </div>
         
         <section class="card tx2-card tx2-aoi-card" id="card-aoi">
-          <h2 class="card-title tx2-card-title" data-i18n="ws.studyArea"></h2>
-          <div class="tabs tx2-aoi-tabs" id="aoi-tabs" role="tablist">
-            <button class="tab is-on" data-tab="upload" data-i18n="ws.tabs.upload"></button>
-            <button class="tab" data-tab="draw" data-i18n="ws.tabs.draw"></button>
-            <button class="tab" data-tab="circle" data-i18n="ws.tabs.circle"></button>
-            <button class="tab" data-tab="bbox" data-i18n="ws.tabs.bbox"></button>
-          </div>
+          <h2 class="card-title tx2-card-title sr-only" data-i18n="ws.studyArea"></h2>
 
           <div class="tabpanel tx2-tabpanel is-on" id="panel-upload">
             <div class="dropzone tx2-dropzone" id="shp-drop">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"></path></svg>
+              <svg class="icon tx2-upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"></path></svg>
               <b class="tx2-dropzone-title" data-i18n="tx2.workspace.uploadTitle">Upload your study area</b><small class="tx2-dropzone-sub" data-i18n="tx2.workspace.dragNote">Drag a file here — the map zooms to it automatically</small>
-              <span class="tx2-browse-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"></path><path d="M14 3v5h5"></path></svg><span data-i18n="tx2.workspace.browse">Browse files</span></span><small class="tx2-dropzone-or"><span data-i18n="ws.upload.or"></span> <span class="dz-browse" data-i18n="ws.upload.browse"></span></small>
+              <span class="tx2-browse-btn"><svg class="icon tx2-browse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"></path><path d="M14 3v5h5"></path></svg><span data-i18n="tx2.workspace.browse">Browse files</span></span>              <div class="tx2-format-chips" aria-hidden="true"><span class="chip">.rar</span><span class="chip">.zip</span><span class="chip">.shp</span><span class="chip">.geojson</span><span class="chip">.kml</span><span class="chip">.csv</span><span class="chip">.xlsx</span></div>
+            <p class="tx2-shapefile-note" data-i18n="tx2.workspace.shapefileNote">Shapefiles: include .shp, .dbf, .prj (and .shx). Up to 50 MB.</p>
               <input type="file" id="shp-input" multiple accept=".shp,.dbf,.prj,.cpg,.shx,.zip" aria-label="Shapefile">
             </div>
-            <div class="tx2-format-chips" aria-hidden="true"><span class="chip">.rar</span><span class="chip">.zip</span><span class="chip">.shp</span><span class="chip">.geojson</span><span class="chip">.kml</span><span class="chip">.csv</span><span class="chip">.xlsx</span></div>
-            <p class="tx2-shapefile-note" data-i18n="tx2.workspace.shapefileNote">Shapefiles: include .shp, .dbf, .prj (and .shx). Up to 50 MB.</p>
+            <details class="tx2-more"><summary data-i18n="tx2.workspace.formats">Accepted formats &amp; file options</summary><div class="tx2-more-body">
             <p class="hint" data-i18n="ws.upload.hint"></p>
             <div class="field">
               <span data-i18n="ws.upload.encoding"></span>
@@ -394,6 +380,7 @@
               <input type="file" id="geojson-input" accept=".json,.geojson,application/json" hidden>
             </label>
             <p class="hint" id="sample-text"></p>
+            </div></details>
             <div class="tx2-or-divider"><span data-i18n="tx2.workspace.or">or</span></div>
             <div class="tx2-aoi-ways">
               <button type="button" class="tx2-way-btn" id="tx2-draw-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 6-3 11H7L4 9z"></path></svg><span data-i18n="tx2.workspace.drawOnMap">Draw on map</span></button>
@@ -432,12 +419,11 @@
             <button class="btn btn-dark btn-sm" id="bb-apply" data-i18n="ws.bbox.apply"></button>
           </div>
 
-          <div class="aoi-summary" id="aoi-summary" hidden></div>
           <div class="tx2-locked" id="tx2-locked">
-            <div class="tx2-locked-head"><span data-i18n="tx2.workspace.thenChoose">THEN CHOOSE</span><small data-i18n="tx2.workspace.unlocks">Unlocks after upload</small></div>
-            <div class="tx2-locked-row" aria-disabled="true"><span data-i18n="tx2.workspace.levelRow">Level · land cover or crop type</span></div>
-            <div class="tx2-locked-row" aria-disabled="true"><span data-i18n="tx2.workspace.seasonRow">Season &amp; dates</span></div>
-            <div class="tx2-locked-row" aria-disabled="true"><span data-i18n="tx2.workspace.algorithmRow">Algorithm</span></div>
+            <div class="tx2-locked-head"><span data-i18n="tx2.workspace.thenChoose">THEN CHOOSE</span><small><svg class="icon tx2-lock-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 018 0v3"></path></svg><span data-i18n="tx2.workspace.unlocks">Unlocks after upload</span></small></div>
+            <div class="tx2-locked-row" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"></path></svg><span data-i18n="tx2.workspace.levelRow">Level · land cover or crop type</span><svg class="icon tx2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
+            <div class="tx2-locked-row" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span data-i18n="tx2.workspace.seasonRow">Season &amp; dates</span><svg class="icon tx2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
+            <div class="tx2-locked-row" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg><span data-i18n="tx2.workspace.algorithmRow">Algorithm</span><svg class="icon tx2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
           </div>
         </section>
 
@@ -449,6 +435,7 @@
             <div class="tx2-located-card"><small data-i18n="tx2.workspace.area">Area</small><b class="num" id="tx2-area-fd">141,840.48 fd</b></div>
             <div class="tx2-located-card"><small data-i18n="tx2.workspace.also">Also</small><b class="num" id="tx2-area-km">595.73 km²</b></div>
           </div>
+          <details class="tx2-more"><summary data-i18n="ws.studyArea">Study area</summary><div class="tx2-more-body"><div class="aoi-summary" id="aoi-summary" hidden></div></div></details>
         </div>
         <section class="card tx2-card tx2-level-card" id="card-level">
           <h2 class="card-title" data-i18n="ws.level.title"></h2>
@@ -466,8 +453,7 @@
         </section>
 
         <section class="card tx2-card tx2-season-card" id="card-season">
-          <h2 class="card-title" data-i18n="ws.season.title"></h2>
-          <div class="tx2-season-head"><span class="tx2-season-range num" id="tx2-season-range">1 Nov 2025 → 30 Apr 2026</span></div><div class="tabs tx2-season-pills" id="season-tabs" role="tablist">
+          <div class="tx2-card-head"><h2 class="card-title" data-i18n="ws.season.title"></h2><span class="tx2-season-range num" id="tx2-season-range">1 Nov 2025 → 30 Apr 2026</span></div><div class="tabs tx2-season-pills" id="season-tabs" role="tablist">
             <button class="tab" type="button" data-season="winter" data-i18n="ws.season.winter"></button>
             <button class="tab" type="button" data-season="early_winter" data-i18n="ws.season.early_winter"></button>
             <button class="tab" type="button" data-season="late_winter" data-i18n="ws.season.late_winter"></button>
@@ -475,6 +461,8 @@
             <button class="tab" type="button" data-season="summer_peak" data-i18n="ws.season.summer_peak"></button>
             <button class="tab" type="button" data-season="full" data-i18n="ws.season.full"></button>
           </div>
+
+          <details class="tx2-more"><summary data-i18n="tx2.workspace.custom">Custom</summary><div class="tx2-more-body">
           <div class="field">
             <span data-i18n="ws.season.year"></span>
             <select class="select" id="year-select"></select>
@@ -487,6 +475,7 @@
               <button class="btn btn-ghost btn-sm" type="button" id="custom-clear" data-i18n="ws.season.customClear" hidden></button>
             </div>
           </div>
+          </div></details>
           <p class="hint num" id="season-period"></p>
           <div class="season-badge" id="season-badge" hidden>
             <span class="sb-active" id="sb-active"></span>
@@ -498,7 +487,7 @@
         </section>
 
         <section class="card tx2-card tx2-algorithm-card" id="card-algorithm">
-          <h2 class="card-title" data-i18n="ws.algorithm.title"></h2><div class="tx2-compare-row"><button class="btn btn-ghost" id="compare-btn" data-i18n="ws.compareBtn"></button><span class="tx2-compare-label" data-i18n="tx2.workspace.compareAll">Compare all</span></div>
+          <div class="tx2-card-head"><h2 class="card-title" data-i18n="ws.algorithm.title"></h2><button class="tx2-compare-link" id="compare-btn" data-i18n="tx2.workspace.compareAll">Compare all</button></div>
           <div class="field">
             <select class="select" id="algorithm-select"></select>
           </div>
@@ -512,8 +501,9 @@
           <a class="btn btn-ghost btn-sm" href="#/algorithms" data-i18n="ws.algorithm.more"></a>
         </section>
 
+        <details class="tx2-more tx2-samples-more"><summary data-i18n="ws.samples.title">Training samples</summary>
         <section class="card tx2-card tx2-samples-card" id="card-samples">
-          <h2 class="card-title" data-i18n="ws.samples.title"></h2>
+          <h2 class="card-title sr-only" data-i18n="ws.samples.title"></h2>
           <p class="hint" data-i18n="ws.samples.hint"></p>
           <div class="field">
             <span data-i18n="ws.samples.class"></span>
@@ -530,7 +520,7 @@
           <p class="hint" id="samples-state"></p>
           <ul class="samples-list" id="samples-list" hidden></ul>
           <p class="hint" id="samples-csv-hint" data-i18n="ws.samples.csvHint"></p>
-        </section>
+        </section></details>
 
         <div class="ws-actions tx2-ws-actions">
           
@@ -538,8 +528,8 @@
             <div class="run-progress-bar"><i></i></div>
             <span class="run-progress-label" id="run-progress-label"></span>
           </div>
-          <button class="btn btn-lime btn-lg tx2-run-btn" id="run-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg><span data-i18n="tx2.workspace.run">Run classification</span></button>
-          <button class="btn btn-ghost" id="history-btn" data-i18n="ws.historyBtn" hidden></button>
+          <button class="btn btn-lime btn-lg tx2-run-btn" id="run-btn" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg><span data-i18n="tx2.workspace.run">Run classification</span></button>
+          <button class="btn btn-ghost tx2-back-results" id="tx2-back-results" type="button" data-i18n="ws.results.title" hidden></button><button class="btn btn-ghost" id="history-btn" data-i18n="ws.historyBtn" hidden></button>
           
           <button class="btn btn-ghost" id="league-btn" data-i18n="ws.leagueBtn" hidden></button>
         </div>
@@ -548,33 +538,57 @@
       <div class="card ws-map tx2-map-card">
         <div class="map-wrap tx2-map-wrap" id="map-wrap">
           <div id="map" dir="ltr" data-i18n-aria="ws.map.aria"></div>
+          <div class="tx2-results-bar" id="tx2-results-bar">
+            <div class="tx2-results-bar-copy"><p class="tx2-results-title" id="tx2-results-title" hidden><span data-i18n="tx2.workspace.borgElArab">Borg El Arab</span> · <span data-i18n="tx2.resultsWinterCrops">Winter crops</span></p><p class="tx2-results-meta num" id="tx2-results-meta"></p></div>
+            <div class="tx2-layer-tabs"><span class="seg seg-layers" id="layer-toggles">
+                <button class="is-on" type="button" data-layer="overlay" data-i18n="tx2.workspace.tabs.classification"></button>
+                <button type="button" data-layer="gt" class="tx2-layer-minor" data-i18n="ws.map.gt" id="gt-toggle" data-i18n-title="ws.samples.gtHint"></button>
+                <button class="is-on tx2-layer-minor" type="button" data-layer="aoi" data-i18n="ws.map.aoi"></button>
+                <button type="button" data-layer="ab" data-i18n="tx2.workspace.tabs.ab" id="ab-toggle" data-i18n-title="ws.map.abHint"></button>
+              </span>
+              <span class="seg" id="scene-seg" hidden>
+                <button type="button" data-scene="truecolor" data-i18n="tx2.workspace.tabs.satellite"></button>
+                <button type="button" data-scene="ndvi" data-i18n="tx2.workspace.tabs.ndvi"></button>
+                <button type="button" data-scene="ndwi" data-i18n="ws.map.scene.ndwi"></button>
+              </span></div>
+          </div>
+          <div class="preview-note tx2-preview-note" role="note">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.01"></path></svg>
+            <span data-i18n="ws.previewText"></span>
+          </div>
           <form class="tx2-map-search" id="tx2-map-search" role="search">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
             <input type="search" id="tx2-map-search-input" data-i18n-ph="tx2.workspace.searchPh" placeholder="Search a place or coordinates…" aria-label="Search a place or coordinates">
           </form>
           <div class="tx2-map-drawtools"><span class="seg seg-icons" id="draw-tools">
                 <button type="button" data-draw="poly" data-i18n-title="ws.draw.polygon" data-i18n-aria="ws.draw.polygon">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 14-16 4z"></path></svg>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8.5 6.2-3.2 10.3H6.7L3.5 9.2z"></path></svg>
                 </button>
                 <button type="button" data-draw="rect" data-i18n-title="ws.draw.rectangle" data-i18n-aria="ws.draw.rectangle">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1"></rect></svg>
                 </button>
-                <button type="button" data-draw="triangle" data-i18n-title="ws.draw.triangle" data-i18n-aria="ws.draw.triangle">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 16H4z"></path></svg>
-                </button>
                 <button type="button" data-draw="circle" data-i18n-title="ws.draw.circle" data-i18n-aria="ws.draw.circle">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="1.4"></circle></svg>
                 </button>
+                <button type="button" data-draw="triangle" data-i18n-title="ws.draw.triangle" data-i18n-aria="ws.draw.triangle">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 16H4z"></path></svg>
+                </button>
               </span>
+              <div class="tabs tx2-aoi-tabs" id="aoi-tabs" role="tablist">
+            <button class="tab is-on" data-tab="upload" data-i18n="ws.tabs.upload"></button>
+            <button class="tab" data-tab="draw" data-i18n="ws.tabs.draw"></button>
+            <button class="tab" data-tab="circle" data-i18n="ws.tabs.circle"></button>
+            <button class="tab" data-tab="bbox" data-i18n="ws.tabs.bbox"></button>
+          </div>
               </div>
-          <div class="tx2-map-empty" id="tx2-map-empty"><span class="tx2-map-empty-icon" aria-hidden="true">▱</span><span><b data-i18n="tx2.workspace.noAreaTitle">No study area yet</b><small data-i18n="tx2.workspace.noAreaText">Upload a file and the map will find it for you</small></span></div>
+          <div class="tx2-map-empty" id="tx2-map-empty"><span class="tx2-map-empty-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"></path></svg></span><span><b data-i18n="tx2.workspace.noAreaTitle">No study area yet</b><small data-i18n="tx2.workspace.noAreaText">Upload a file and the map will find it for you</small></span></div>
           <div class="tx2-located-toast" id="tx2-located-toast" hidden><span class="tx2-file-ok" aria-hidden="true">✓</span><span><b>Bourj_Elarab.rar <span data-i18n="tx2.locatedToast">located</span></b><small data-i18n="tx2.locatedToastSub">Map zoomed to Borg El Arab, Alexandria</small></span></div>
           <div class="tx2-legend-card" id="tx2-legend-card">
             <h3 class="tx2-legend-title" data-i18n="tx2.legendTitle">LEGEND</h3>
             <div class="legend" id="legend"></div>
             <div class="tx2-opacity-row"><label class="opacity">
-                <span data-i18n="ws.map.opacity"></span>
-                <input type="range" id="overlay-opacity" min="0" max="1" step="0.05" value="0.85">
+                <span data-i18n="tx2.workspace.opacity">Overlay opacity</span>
+                <input type="range" id="overlay-opacity" min="0" max="1" step="0.05" value="0.8">
               </label><span class="num tx2-opacity-value">80%</span></div>
           </div>
           <div class="map-toolbar tx2-map-toolbar">
@@ -616,6 +630,11 @@
               </span>
             </div>
           </div>
+          <div class="tx2-season-window" id="tx2-season-window" hidden>
+          <div class="tx2-season-window-meta"><small data-i18n="tx2.workspace.seasonWindow">Season window</small><b class="num">78 S2 · 46 S1 <span data-i18n="tx2.scenes">scenes</span></b></div>
+          <div class="tx2-season-timeline" aria-hidden="true"><span class="tx2-season-peak" data-i18n="tx2.workspace.ndviPeak">Feb · NDVI peak</span><i></i><span class="tx2-season-months"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></span></div>
+          <button type="button" class="tx2-season-play" id="tx2-season-play" aria-label="Play season"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg></button>
+        </div>
           <div class="map-coords num" id="map-coords" hidden dir="ltr"></div>
           <div class="map-ab" id="ab-slider" hidden>
             <div class="ab-band"></div>
@@ -627,6 +646,13 @@
 
       <section class="card ws-results tx2-results" id="results-card">
         <div class="report-head" id="report-head"></div>
+        <div class="tx2-results-top" id="tx2-results-top" hidden>
+          <div class="tx2-file-card tx2-results-file"><span class="tx2-file-ext" id="tx2-results-ext">RAR</span><span class="tx2-file-meta"><b class="tx2-file-name" id="tx2-results-file">Results · Bourj_Elarab.rar</b><small class="num" id="tx2-results-area">Borg El Arab · 595.73 km²</small></span><button type="button" class="tx2-new-analysis" id="tx2-new-analysis" data-i18n="tx2.workspace.newAnalysisBtn">+ New analysis</button></div>
+          <div class="tx2-level-toggle" id="tx2-level-toggle" role="tablist">
+            <button type="button" data-tx2-level="general"><span data-i18n="tx2.workspace.landCover">Land cover</span><small class="num">4</small></button>
+            <button type="button" data-tx2-level="crops"><span data-i18n="tx2.workspace.cropType">Crop type</span><small class="num" id="tx2-level-crop-meta">9 · winter</small></button>
+          </div>
+        </div>
         <div class="tx2-insight" id="tx2-insight" hidden><span aria-hidden="true">✦</span><p data-i18n="tx2.insightText">Citrus (13.8%) and sugar beet (9.5%) lead the winter crops. Crop-type accuracy is low — check the land-cover level before deciding.</p></div>
         <div class="tx2-kpi-grid" id="tx2-kpi-grid" hidden>
           <div class="tx2-kpi-card"><small data-i18n="tx2.workspace.totalArea">Total area</small><b class="num" id="tx2-kpi-area">141,840</b><span data-i18n="tx2.workspace.feddanUnit">feddan</span><small class="num">595.73 km²</small></div>
@@ -643,17 +669,11 @@
         </div>
         <div class="results-head">
           <div>
-            <h2 class="card-title" data-i18n="ws.results.title"></h2>
+            <h2 class="card-title sr-only" data-i18n="ws.results.title"></h2>
             <p class="results-run" id="results-run"></p>
           </div>
-          <div class="results-actions">
-            <select class="select" id="unit-second" aria-label=""><option value="km2">km²</option><option value="ha">ha</option><option value="m2">m²</option></select>
-            <button class="btn btn-dark btn-sm" id="png-btn" data-i18n="ws.results.png" data-i18n-title="ws.results.pngHint"></button>
-            <button class="btn btn-ghost btn-sm" id="csv-btn" data-i18n="ws.results.export"></button>
-            <button class="btn btn-ghost btn-sm" id="parcels-csv-btn" data-i18n="ws.results.parcelsCsv" hidden></button>
-            <button class="btn btn-dark btn-sm" id="print-btn" data-i18n="ws.results.print"></button><button class="btn btn-ghost btn-sm tx2-geotiff-btn" type="button" id="tx2-geotiff-btn" data-i18n="tx2.workspace.geotiff">GeoTIFF</button>
-          </div>
         </div>
+
         <div class="stack" id="results-empty">
           <div class="empty">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M4 10h16M9 19V10"></path></svg>
@@ -662,16 +682,29 @@
           </div>
         </div>
         <div class="stack" id="results-body" hidden>
-          <div class="stat-row" id="stat-row"></div>
           <div class="results-body">
             <div class="stack">
-              <h3 class="sub-title" data-i18n="ws.results.tableTitle"></h3>
-              <div class="table-wrap"><table class="dv-table" id="class-table"></table></div>
-              <div class="stack" id="confusion-wrap" hidden>
-                <h3 class="sub-title" data-i18n="ws.results.confusionTitle"></h3>
+              <h3 class="sub-title sr-only" data-i18n="ws.results.tableTitle"></h3>
+              <div class="table-wrap tx2-dist-wrap"><table class="dv-table" id="class-table"></table></div>
+              <div class="tx2-accuracy-grid"><div class="tx2-accuracy-card"><h3 class="sub-title" data-i18n="tx2.workspace.measuredAccuracy">Measured accuracy</h3><figure class="donut tx2-donut" id="donut"></figure>
+              <div class="tx2-lc-bar" id="tx2-lc-bar"><span data-i18n="tx2.workspace.landCoverLevel">Land-cover level</span><b class="num">86.1%</b><span class="tx2-lc-track" aria-hidden="true"><i style="width:86.1%"></i></span></div></div>
+<div class="stack" id="confusion-wrap" hidden>
+                <h3 class="sub-title" data-i18n="tx2.workspace.confusionMatrix"></h3>
                 <div class="table-wrap"><table class="dv-table matrix" id="confusion-table"></table></div>
                 <p class="hint" id="confusion-caption"></p>
               </div>
+              </div>
+              <div class="results-actions tx2-export-row">
+            <button class="btn btn-ghost btn-sm" id="csv-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M4 10h16M4 15h16M10 4v16M15 4v16"></path></svg><span data-i18n="tx2.workspace.csv">CSV</span></button>
+            <button class="btn btn-ghost btn-sm tx2-geotiff-btn" type="button" id="tx2-geotiff-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"></path></svg><span data-i18n="tx2.workspace.geotiff">GeoTIFF</span></button>
+            <button class="btn btn-dark btn-sm" id="print-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"></path></svg><span data-i18n="tx2.workspace.printReport">Print report</span></button>
+          </div>
+          <div class="tx2-export-more">
+            <select class="select" id="unit-second" aria-label=""><option value="km2">km²</option><option value="ha">ha</option><option value="m2">m²</option></select>
+            <button class="btn btn-ghost btn-sm" id="png-btn" data-i18n="ws.results.png" data-i18n-title="ws.results.pngHint"></button>
+            <button class="btn btn-ghost btn-sm" id="parcels-csv-btn" data-i18n="ws.results.parcelsCsv" hidden></button>
+          </div>
+              <div class="stat-row" id="stat-row"></div>
               <div class="stack" id="dss-wrap" hidden>
                 <h3 class="sub-title" data-i18n="ws.results.dssTitle"></h3>
                 <p class="hint" data-i18n="ws.results.dssHint"></p>
@@ -686,17 +719,13 @@
                 <figure class="signature" id="signature-chart"></figure>
               </div>
             </div>
-            <div class="tx2-accuracy-card"><h3 class="sub-title" data-i18n="tx2.workspace.measuredAccuracy">Measured accuracy</h3><figure class="donut tx2-donut" id="donut"></figure>
-              <div class="tx2-lc-bar" id="tx2-lc-bar"><span data-i18n="tx2.workspace.landCoverLevel">Land-cover level</span><b class="num">86.1%</b><span class="tx2-lc-track" aria-hidden="true"><i style="width:86.1%"></i></span></div></div>
           </div>
         </div>
+
       </section>
     
-        <div class="tx2-season-window" id="tx2-season-window" hidden>
-          <div class="tx2-season-window-meta"><small data-i18n="tx2.workspace.seasonWindow">Season window</small><b class="num">78 S2 · 46 S1 <span data-i18n="tx2.scenes">scenes</span></b></div>
-          <div class="tx2-season-timeline" aria-hidden="true"><span class="tx2-season-peak" data-i18n="tx2.workspace.ndviPeak">Feb · NDVI peak</span><i></i><span class="tx2-season-months"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></span></div>
-          <button type="button" class="tx2-season-play" id="tx2-season-play" aria-label="Play season"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg></button>
-        </div>
+
+
     </div>
   </div>
 </div>
@@ -795,7 +824,7 @@
   <div class="container">
     <p class="crumb" data-i18n="tx.aboutCrumb"></p>
     <section class="tx-hero tx2-about-hero">
-      <div class="tx2-about-logo"><span class="tx2-logo tx2-logo-about"><span class="tx2-logo-mark tx2-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tx2-logo-symbol"></use></svg></span><span class="tx2-brand-copy"><span class="tx2-wordmark " aria-label="TerraX"><span class="tx2-wordmark-terra">Terra</span><span class="tx2-wordmark-x">X<svg class="tx2-wordmark-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 9 4 18c8 1 15-4 16-14zM4 20c3-6 8-10 14-13-5 4-9 8-12 13z"/></svg></span></span><small class="tx2-brand-subtitle" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span></div>
+      <div class="tx2-about-logo"><span class="tx2-logo tx2-logo-about tx3-logo tx3-logo--light tx3-logo--plate" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-light"></use></svg><span class="tx2-brand-copy tx3-brand-copy"><small class="tx2-brand-subtitle tx3-subtitle" dir="auto" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline tx3-tagline-pill" dir="auto" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span></div>
       <h1 class="serif" data-i18n="tx.aboutTitle"></h1>
       <p class="tx-quote" data-i18n="tx.aboutQuote"></p>
       <div class="tx2-about-numbers">
@@ -835,6 +864,7 @@
     <div class="page-head tx2-help-head">
       <figure class="tx2-help-circle tx2-help-circle-a" aria-hidden="true"><img data-img="p_mosaic" alt=""></figure>
       <figure class="tx2-help-circle tx2-help-circle-b" aria-hidden="true"><img data-img="c_drone" alt=""></figure>
+      <figure class="tx2-help-circle tx2-help-circle-c" aria-hidden="true"><img data-img="c_wheat" alt=""></figure>
       <span class="kicker tx2-kicker" data-i18n="tx2.help.eyebrow">Help center</span>
       <h1 class="serif tx2-help-title"><span data-i18n="tx2.helpTitleA">How can we</span> <em data-i18n="tx2.helpTitleB">help?</em></h1>
       <p class="tx2-help-sub" data-i18n="tx2.help.subtitle">Guides, answers and the method behind every number — in English and العربية.</p>
@@ -895,12 +925,13 @@
 <div class="view tx2-settings" id="view-settings">
   <div class="container tx2-settings-wrap">
     <div class="page-head tx2-settings-head">
+      <span class="tx3-logo tx3-logo--light tx3-logo--settings" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-light"></use></svg></span>
       <h1 class="serif tx2-settings-title" data-i18n="tx2.settings.title">Settings</h1>
       <p data-i18n="tx2.settings.subtitle">How you appear on exported reports, and what the workspace fills in for you before each run.</p>
     </div>
     <div class="set-layout tx2-set-layout">
       <nav class="set-nav tx2-set-rail" aria-label="Settings">
-        <a href="#set-profile" data-anchor="set-profile" data-i18n="tx2.settings.rail.profile">Profile</a>
+        <a href="#set-profile" class="is-active" data-anchor="set-profile" data-i18n="tx2.settings.rail.profile">Profile</a>
         <a href="#set-prefs" data-anchor="set-prefs" data-i18n="tx2.settings.rail.preferences">Preferences</a>
         <a href="#set-defaults" data-anchor="set-defaults" data-i18n="tx2.settings.rail.defaults">Analysis defaults</a>
         <a href="#set-map" data-anchor="set-map" data-i18n="tx2.settings.rail.map">Map</a>
@@ -1002,7 +1033,7 @@
   <div class="container tx2-footer-wrap">
     <div class="footer-grid tx2-footer-grid">
       <div class="tx2-footer-brand">
-        <span class="tx2-logo tx2-logo-footer"><span class="tx2-logo-mark tx2-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tx2-logo-symbol"></use></svg></span><span class="tx2-brand-copy"><span class="tx2-wordmark " aria-label="TerraX"><span class="tx2-wordmark-terra">Terra</span><span class="tx2-wordmark-x">X<svg class="tx2-wordmark-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 9 4 18c8 1 15-4 16-14zM4 20c3-6 8-10 14-13-5 4-9 8-12 13z"/></svg></span></span><small class="tx2-brand-subtitle" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span>
+        <span class="tx2-logo tx2-logo-footer tx3-logo tx3-logo--dark tx3-logo--stack" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-dark"></use></svg><span class="tx2-brand-copy tx3-brand-copy"><small class="tx2-brand-subtitle tx3-subtitle tx3-subtitle--dark" dir="auto" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline tx3-tagline-pill" dir="auto" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span>
         <p class="footer-about" data-i18n="tx2.footer.about">Satellite land-cover and crop maps of Borg El Arab and Egyptian agricultural lands, trained on real field points and reported in feddan.</p>
       </div>
       <nav class="tx2-footer-col" aria-label="Product">

@@ -785,7 +785,7 @@
       home: {
         badge: "SENTINEL-1 + SENTINEL-2 · GOOGLE EARTH ENGINE · BORG EL ARAB",
         title: "Crop maps of Borg El Arab, measured in feddan.",
-        subtitle: "TerraX classifies Sentinel-1 and Sentinel-2 imagery at two levels — a reliable land-cover map and a seasonally filtered crop-type map — trained on the professor's 455 field points and measured on 340 strictly withheld validation points. Draw or upload a study area, pick a season and an algorithm, and read the result on the map and in the table.",
+        subtitle: "TerraX classifies Sentinel-1 and Sentinel-2 imagery at two levels — reliable land cover and seasonal crop types — trained on 455 field points, measured on 340 withheld validation points.",
         ctaPrimary: "Create an account",
         ctaSecondary: "Open the demo",
         stats: [

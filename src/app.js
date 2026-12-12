@@ -1883,8 +1883,8 @@
       aoiName: state.aoi.name
     };
     var cacheKey = runCacheKey(input);
-    btn.disabled = true; btn.textContent = t("ws.running");
-    var done = function () { btn.disabled = false; btn.textContent = t("ws.run"); hideRunProgress(); };
+    btn.disabled = true; btn.dataset.running = "1"; var runLab = btn.querySelector("span"); if (runLab) runLab.textContent = t("ws.running");
+    var done = function () { delete btn.dataset.running; btn.disabled = !state.aoi; var l2 = btn.querySelector("span"); if (l2) l2.textContent = t("tx2.workspace.run"); hideRunProgress(); };
     var finish = function (res, fromCache) {
       state.results = res;
       state.results._input = input;   // the export endpoint replays exactly this
@@ -2338,7 +2338,7 @@
       td(tr, feddan(c.areaM2), "num");
       td(tr, secondUnitValue(c.areaM2), "num");
       var tdp = td(tr, fmt(c.percent, 1) + "%", "num");
-      tdp.appendChild(barEl(c.percent));
+      tdp.appendChild(barEl(c.percent, c.color, Math.max.apply(null, r.classes.map(function (x) { return x.percent; }))));
       if (liveAcc) {
         td(tr, c.pa != null ? fmt(c.pa * 100, 1) + "%" : "—", "num");
         td(tr, c.ua != null ? fmt(c.ua * 100, 1) + "%" : "—", "num");
@@ -2580,9 +2580,11 @@
     c.appendChild(el("span", null, label));
     row.appendChild(c);
   }
-  function barEl(percent) {
+  function barEl(percent, color, maxPercent) {
     var b = el("span", "bar");
-    var i = el("i"); i.style.width = Math.max(2, Math.min(100, percent)) + "%";
+    var scaled = maxPercent > 0 ? percent / maxPercent * 100 : percent;
+    var i = el("i"); i.style.width = Math.max(3, Math.min(100, scaled)) + "%";
+    if (color) i.style.background = color;
     b.appendChild(i);
     return b;
   }
@@ -2620,7 +2622,7 @@
     var hole = document.createElementNS("http://www.w3.org/2000/svg", "text");
     hole.setAttribute("x", String(cx)); hole.setAttribute("y", String(cy - 6));
     hole.setAttribute("text-anchor", "middle");
-    hole.setAttribute("style", "font:600 26px var(--font);fill:var(--ink)");
+    hole.setAttribute("style", "font:600 26px var(--font);fill:#fff");
     hole.textContent = fmt(classes.length, 0);
     svg.appendChild(hole);
     var sub = document.createElementNS("http://www.w3.org/2000/svg", "text");
@@ -3804,6 +3806,7 @@
       var name = b.getAttribute("data-tab");
       $$("#aoi-tabs .tab").forEach(function (x) { x.classList.toggle("is-on", x === b); });
       $$("#card-aoi .tabpanel").forEach(function (p) { p.classList.toggle("is-on", p.id === "panel-" + name); });
+      tx2SyncWorkspace();
     });
     $("#season-tabs").addEventListener("click", function (ev) {
       var b = ev.target.closest(".tab"); if (!b || b.disabled) return;
@@ -3941,8 +3944,23 @@
 
 
   // ---------------------------------------------------------------- TerraX v2 UI wiring
+  var tx2LastResults = null;
   function tx2SyncWorkspace() {
     var step = state.results ? 3 : (state.aoi ? 2 : 1);
+    var ws = $("#view-workspace");
+    if (ws) {
+      if (state.results !== tx2LastResults) { tx2LastResults = state.results; ws.classList.remove("tx2-show-config"); }
+      ws.classList.toggle("tx2-step-1", step === 1);
+      ws.classList.toggle("tx2-step-2", step === 2);
+      ws.classList.toggle("tx2-step-3", step === 3);
+      ws.classList.toggle("tx2-has-results", !!state.results);
+      var activeTab = document.querySelector("#aoi-tabs .tab.is-on");
+      ws.classList.toggle("tx2-aoi-open", !!(activeTab && activeTab.getAttribute("data-tab") !== "upload"));
+      var backBtn = $("#tx2-back-results");
+      if (backBtn) backBtn.hidden = !(state.results && ws.classList.contains("tx2-show-config"));
+    }
+    var runBtn = $("#run-btn");
+    if (runBtn && !runBtn.dataset.running) runBtn.disabled = !state.aoi;
     var lab = $("#tx2-step-label"); if (lab) lab.textContent = t("tx2.workspace.step" + step);
     var prog = $("#tx2-progress");
     if (prog) Array.prototype.forEach.call(prog.children, function (s, i) { s.classList.toggle("is-on", i < step); });
@@ -3954,16 +3972,23 @@
       var fd = $("#tx2-area-fd"), km = $("#tx2-area-km"), loc = $("#tx2-located"), gov = $("#tx2-gov");
       if (fd) fd.textContent = feddan(state.aoi.areaM2) + " fd";
       if (km) km.textContent = fmt(G.m2ToKm2(state.aoi.areaM2), 2) + " km²";
-      if (loc) loc.textContent = state.aoi.name || t("tx2.workspace.qesmBorg");
+      if (loc) loc.textContent = state.aoi.kind === "sample" ? t("tx2.workspace.qesmBorg") : (state.aoi.name || t("tx2.workspace.qesmBorg"));
       if (gov) gov.textContent = t("tx2.workspace.alexandria");
       var fc = $("#tx2-file-card");
-      if (fc) { fc.hidden = false; var fn = fc.querySelector("b"); if (fn && state.aoi.name) fn.textContent = state.aoi.name; }
+      if (fc) {
+        fc.hidden = false;
+        var fn = fc.querySelector("b");
+        if (fn) fn.textContent = state.aoi.kind === "sample" ? "Bourj_Elarab.rar" : (state.aoi.name || "");
+        var ext = (String(state.aoi.name || "").match(/\.([a-z0-9]+)$/i) || [])[1];
+        var extEl = fc.querySelector(".tx2-file-ext");
+        if (extEl) extEl.textContent = state.aoi.kind === "sample" ? "RAR" : (ext ? ext.toUpperCase() : "AOI");
+      }
     }
     var per = currentPeriod();
     var sr = $("#tx2-season-range");
     if (sr && per) sr.textContent = t("tx2.workspace.dateRange", { from: per.dateFrom, to: per.dateTo });
     var r = state.results;
-    ["#tx2-insight", "#tx2-kpi-grid", "#tx2-season-window", "#tx2-results-title"].forEach(function (id) {
+    ["#tx2-insight", "#tx2-kpi-grid", "#tx2-season-window", "#tx2-results-title", "#tx2-results-top"].forEach(function (id) {
       var n = $(id); if (n) n.hidden = !r;
     });
     if (r) {
@@ -3982,16 +4007,43 @@
           season: t("ws.season." + r.season)
         });
       }
-      var rt = $("#tx2-results-title h2, #tx2-results-title b, #tx2-results-title");
-      if (rt && rt.id === "tx2-results-title" && !rt.children.length) rt.textContent = (state.aoi && state.aoi.name ? state.aoi.name : "Borg El Arab") + " · " + t("ws.season." + r.season);
+      var isSample = state.aoi && state.aoi.kind === "sample";
+      var areaName = isSample ? t("tx2.workspace.borgElArab")
+        : ((state.aoi && state.aoi.name) ? state.aoi.name.replace(/\.[a-z0-9]+$/i, "") : t("tx2.workspace.borgElArab"));
+      var rt = $("#tx2-results-title");
+      if (rt) rt.textContent = r.scheme === "crops"
+        ? t("tx2.workspace.resultsTitle", { area: areaName, season: t("ws.season." + r.season) })
+        : areaName + " · " + t("tx2.workspace.landCover");
+      var rm = $("#tx2-results-meta");
+      if (rm) rm.textContent = t("algo.names." + r.algorithm) + " · " +
+        (r.scheme === "crops" ? t("tx2.workspace.cropType") : t("tx2.workspace.landCover")) +
+        " · " + r.dateFrom + " \u2192 " + r.dateTo;
+      var rf = $("#tx2-results-file");
+      if (rf) rf.textContent = t("tx2.workspace.resultsFile", { file: isSample ? "Bourj_Elarab.rar" : ((state.aoi && state.aoi.name) || "Bourj_Elarab.rar") });
+      var ra = $("#tx2-results-area");
+      if (ra) ra.textContent = areaName + " · " + fmt(G.m2ToKm2(totalM2), 2) + " km\u00B2";
+      var rex = $("#tx2-results-ext");
+      if (rex) { var m2 = String((state.aoi && state.aoi.name) || "").match(/\.([a-z0-9]+)$/i); rex.textContent = isSample ? "RAR" : (m2 ? m2[1].toUpperCase() : "AOI"); }
+      var peak = document.querySelector(".tx2-season-peak");
+      if (peak) {
+        var pd = new Date(r.dateFrom + "T00:00:00"); pd.setMonth(pd.getMonth() + 3);
+        peak.textContent = t("tx2.workspace.ndviPeak", { month: pd.toLocaleDateString(state.lang === "ar" ? "ar-EG" : "en-GB", { month: "short" }) });
+      }
+      $$("#tx2-level-toggle [data-tx2-level]").forEach(function (b) {
+        b.classList.toggle("is-on", b.getAttribute("data-tx2-level") === currentScheme());
+      });
+      var lcm = $("#tx2-level-crop-meta");
+      if (lcm) lcm.textContent = (r.scheme === "crops" ? r.classes.length : 9) + " · " + t("ws.season." + r.season);
+      var lgT = document.querySelector(".tx2-legend-title");
+      if (lgT) lgT.textContent = t("tx2.workspace.legendTitle", { n: r.classes.length });
       var lc = $("#tx2-lc-bar");
       if (lc) {
         var pct = r.scheme === "general" && typeof r.oa === "number" ? r.oa * 100 : 86.1;
         lc.style.setProperty("--tx2-lc", pct + "%");
         var lcv = lc.querySelector("b, .num"); if (lcv) lcv.textContent = fmt(pct, 1) + "%";
       }
-      var sw = $("#tx2-season-window .tx2-season-dates, #tx2-season-window small");
-      if (sw) sw.textContent = r.dateFrom + " → " + r.dateTo;
+      var sw = $("#tx2-season-window");
+      if (sw) sw.title = r.dateFrom + " \u2192 " + r.dateTo;
     }
     var navUser = $("#tx2-nav-user");
     if (navUser) navUser.hidden = !!authSession();
@@ -4020,6 +4072,10 @@
       ["#tx2-set-email", "#set-email"], ["#tx2-set-unit", "#set-unit"], ["#tx2-set-theme", "#set-theme"],
       ["#tx2-set-cloud", "#set-cloud"], ["#tx2-set-basemap", "#set-basemap"], ["#tx2-set-opacity", "#set-opacity"]];
     map2.forEach(function (p) { var a = $(p[0]), b = $(p[1]); if (a && b) { if (b.value) a.value = b.value; else b.value = a.value; } });
+    // Display identity: demo credential keeps its real login domain internally,
+    // but the UI shows the TerraX identity (demo@terrax.app / Demo user).
+    var em = $("#tx2-set-email"); if (em && /@deltavision\.app$/i.test(em.value)) em.value = "demo@terrax.app";
+    var nm = $("#tx2-set-name"); if (nm && nm.value === "Demo") nm.value = "Demo user";
     var unitEl = $("#tx2-set-unit"); if (unitEl) unitEl.value = state.secondUnit || "km2";
     var themeEl = $("#tx2-set-theme"); if (themeEl && themeEl.value === "light") themeEl.value = "system";
     var algo = $("#tx2-set-algo");
@@ -4110,9 +4166,31 @@
       b.addEventListener("click", function () {
         $$("#tx2-unit-toggle [data-unit]").forEach(function (x) { x.classList.toggle("is-on", x === b); });
         var u = b.getAttribute("data-unit");
+        var rc = $("#results-card"); if (rc) rc.setAttribute("data-unit", u);
         if (u === "ha" || u === "km2") { state.secondUnit = u; var sel = $("#unit-second"); if (sel) sel.value = u; savePrefs(); renderResults(); }
       });
     });
+    var newBtn = $("#tx2-new-analysis");
+    if (newBtn) newBtn.addEventListener("click", function () {
+      var w = $("#view-workspace"); if (w) w.classList.add("tx2-show-config");
+      var panel = document.querySelector("#view-workspace .tx2-panel"); if (panel) panel.scrollTop = 0;
+      tx2SyncWorkspace();
+    });
+    var backRes = $("#tx2-back-results");
+    if (backRes) backRes.addEventListener("click", function () {
+      var w = $("#view-workspace"); if (w) w.classList.remove("tx2-show-config");
+      tx2SyncWorkspace();
+    });
+    $$("#tx2-level-toggle [data-tx2-level]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var target = document.querySelector('#level-seg .level-btn[data-scheme="' + b.getAttribute("data-tx2-level") + '"]');
+        if (target) target.click();
+        tx2SyncWorkspace();
+      });
+    });
+    var op = $("#overlay-opacity"), opVal = document.querySelector(".tx2-opacity-value");
+    function syncOpacity() { if (op && opVal) opVal.textContent = Math.round(parseFloat(op.value) * 100) + "%"; }
+    if (op) { op.addEventListener("input", syncOpacity); syncOpacity(); }
     var play = $("#tx2-season-play");
     if (play) play.addEventListener("click", function () {
       var ndvi = document.querySelector('#scene-seg button[data-scene="ndvi"]');
@@ -4159,3 +4237,430 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+
+/* =====================================================================
+   TX3-IDENTITY-ANIM — Worker A animation module (standalone, DOM-only;
+   the main app IIFE above is untouched). Identity: injects the poster
+   TerraX lockup into the print-report header + in-page report head.
+   Motion: scroll-reveal, counters, nav pill, hero parallax, FAQ,
+   dropzone pulse hooks, workspace step fade, results stagger trigger.
+   Fail-visible: nothing is hidden unless this module runs with motion
+   enabled. Disable with ?noanim=1 or localStorage tx3_noanim=1;
+   prefers-reduced-motion is honoured automatically.
+   ===================================================================== */
+(function () {
+  "use strict";
+  if (window.__tx3Anim) return;
+  window.__tx3Anim = true;
+  var root = document.documentElement;
+  function each(list, fn) { if (list) Array.prototype.forEach.call(list, fn); }
+  function safe(fn) { try { fn(); } catch (e) { /* one broken hook must not kill the rest */ } }
+  function closest(node, sel) {
+    while (node && node.nodeType === 1) {
+      if (node.matches ? node.matches(sel) : node.msMatchesSelector(sel)) return node;
+      node = node.parentElement;
+    }
+    return null;
+  }
+
+  var noanim = /[?&#]noanim=1\b/.test(location.href);
+  try { if (localStorage.getItem("tx3_noanim") === "1") noanim = true; } catch (e) { /* private mode */ }
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var enabled = !noanim && !reduced;
+  if (noanim) root.classList.add("tx3-noanim");
+
+  /* ------------------------------------------------ print identity logo */
+  function logoSvgString(prefix) {
+    return '<svg viewBox="0 0 180 66" width="168" height="62" role="img" aria-label="TerraX" xmlns="http://www.w3.org/2000/svg">'
+      + '<defs>'
+      + '<linearGradient id="' + prefix + '-x" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#8bd10f"/><stop offset=".45" stop-color="#2fa84f"/><stop offset="1" stop-color="#0a7a6b"/></linearGradient>'
+      + '<linearGradient id="' + prefix + '-leaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f9e44"/><stop offset=".55" stop-color="#57b81e"/><stop offset="1" stop-color="#8bd10f"/></linearGradient>'
+      + '<linearGradient id="' + prefix + '-swoosh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7ac70c"/><stop offset=".55" stop-color="#0a7a6b"/><stop offset="1" stop-color="#0a2a6b"/></linearGradient>'
+      + '</defs>'
+      + '<path d="M12 30C50 5 104-1 142 12" fill="none" stroke="url(#' + prefix + '-swoosh)" stroke-width="5.5" stroke-linecap="round"/>'
+      + '<path d="M18 35C54 14 102 7 136 17" fill="none" stroke="#0a2a6b" stroke-width="3" stroke-linecap="round" opacity=".9"/>'
+      + '<g transform="translate(9 0) skewX(-4)"><text x="2" y="58" font-family="Poppins,Cairo,sans-serif" font-size="46" font-weight="700" font-style="italic" letter-spacing="-2" textLength="148" lengthAdjust="spacingAndGlyphs">'
+      + '<tspan fill="#0a2a6b" stroke="#0a2a6b" stroke-width=".8" stroke-linejoin="round">Terra</tspan>'
+      + '<tspan fill="url(#' + prefix + '-x)" stroke="url(#' + prefix + '-x)" stroke-width=".8" stroke-linejoin="round" font-size="57">X</tspan></text></g>'
+      + '<path d="M150 24C150 10 160 3 176 2C175 16 165 25 150 24Z" fill="url(#' + prefix + '-leaf)"/>'
+      + '<path d="M153 22C160 15 167 9 174 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>'
+      + '</svg>';
+  }
+  function lockupHtml(prefix) {
+    return '<div class="tx3-print-logo" dir="ltr" style="display:flex;align-items:center;gap:16px;margin:0 0 10px">'
+      + logoSvgString(prefix)
+      + '<div><div style="color:#0a2a6b;font:italic 700 13px Poppins,Cairo,sans-serif">AI-Powered Land &amp; Crop Intelligence</div>'
+      + '<div style="display:inline-block;margin-top:6px;padding:4px 14px;border-radius:999px;color:#fff;'
+      + 'background:linear-gradient(90deg,#3da35d,#0a7a6b 48%,#0a2a6b);font:italic 700 11.5px Poppins,Cairo,sans-serif;'
+      + '-webkit-print-color-adjust:exact;print-color-adjust:exact">Smarter Earth. Smarter Agriculture.</div></div></div>';
+  }
+  safe(function printWindowLogo() {
+    var origOpen = window.open;
+    if (!origOpen || origOpen.__tx3) return;
+    var wrapped = function () {
+      var w = origOpen.apply(window, arguments);
+      if (w) {
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries++;
+          try {
+            if (w.closed || tries > 60) { clearInterval(timer); return; }
+            var d = w.document;
+            if (!d || d.querySelector(".tx3-print-logo")) { if (d && d.querySelector(".tx3-print-logo")) clearInterval(timer); return; }
+            var header = d.querySelector("header");
+            /* only the print report: header + classified map/table */
+            if (header && d.querySelector("img.map, table")) {
+              var holder = d.createElement("div");
+              holder.innerHTML = lockupHtml("tx3p");
+              header.insertBefore(holder.firstChild, header.firstChild);
+              clearInterval(timer);
+            }
+          } catch (e) { clearInterval(timer); }
+        }, 70);
+      }
+      return w;
+    };
+    wrapped.__tx3 = true;
+    window.open = wrapped;
+  });
+  safe(function reportHeadLogo() {
+    var rh = document.getElementById("report-head");
+    if (!rh || !window.MutationObserver) return;
+    var inject = function () {
+      if (!rh.children.length || rh.querySelector(".tx3-report-logo")) return;
+      var holder = document.createElement("div");
+      holder.innerHTML = '<div class="tx3-report-logo" dir="ltr">'
+        + '<svg viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-light"></use></svg>'
+        + '<span class="tx3-brand-copy"><small class="tx3-subtitle">AI-Powered Land &amp; Crop Intelligence</small>'
+        + '<small class="tx3-tagline-pill">Smarter Earth. Smarter Agriculture.</small></span></div>';
+      rh.insertBefore(holder.firstChild, rh.firstChild);
+    };
+    new MutationObserver(inject).observe(rh, { childList: true });
+    inject();
+  });
+
+  if (!enabled) {
+    each(document.querySelectorAll(".reveal"), function (n) { n.classList.add("is-in"); });
+    return;
+  }
+  root.classList.add("tx3-anim");
+  window.TX3 = {
+    disable: function () {
+      root.classList.remove("tx3-anim");
+      root.classList.add("tx3-noanim");
+      each(document.querySelectorAll(".tx3-pre"), function (n) { n.classList.remove("tx3-pre"); n.classList.add("is-in"); });
+    }
+  };
+
+  /* ------------------------------------------------------ scroll reveal */
+  var revealIO = null;
+  var revealSeen = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+  function revealIn(node) {
+    node.classList.add("tx3-in");
+    node.classList.add("is-in");
+    var delay = parseInt(node.getAttribute("data-tx3-delay") || "0", 10) || 0;
+    setTimeout(function () {
+      node.classList.remove("tx3-pre");
+      node.classList.remove("tx3-in");
+      node.style.removeProperty("--tx3-delay");
+    }, 800 + delay);
+  }
+  function scanReveals() {
+    var sel = ".reveal, .tx3-reveal, .tx2-step-card, .tx2-level-card, .tx2-band-stat,"
+      + " .limit, .tx2-talk-card, .tx2-set-section, .tx2-footer-grid > *,"
+      + " .feature-grid > *, .tx2-about-numbers > *";
+    var perParent = typeof WeakMap !== "undefined" ? new WeakMap() : null;
+    each(document.querySelectorAll(sel), function (node) {
+      if (revealSeen && revealSeen.has(node)) return;
+      var rect = node.getBoundingClientRect();
+      if (!rect.height && !rect.width) return; /* hidden view: rescan on route change */
+      if (revealSeen) revealSeen.add(node);
+      if (!revealIO || rect.top < window.innerHeight * 0.92) { node.classList.add("is-in"); return; }
+      var idx = 0;
+      if (perParent && node.parentElement) {
+        idx = perParent.get(node.parentElement) || 0;
+        perParent.set(node.parentElement, idx + 1);
+      }
+      var delay = Math.min(idx * 70, 350);
+      node.setAttribute("data-tx3-delay", String(delay));
+      node.style.setProperty("--tx3-delay", delay + "ms");
+      node.classList.add("tx3-pre");
+      revealIO.observe(node);
+    });
+  }
+  safe(function initReveal() {
+    if ("IntersectionObserver" in window) {
+      revealIO = new IntersectionObserver(function (entries) {
+        each(entries, function (en) {
+          if (en.isIntersecting) { revealIO.unobserve(en.target); revealIn(en.target); }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    }
+    scanReveals();
+    /* safety net: anything pre-hidden that is on screen after 3s shows */
+    setTimeout(function () {
+      each(document.querySelectorAll(".tx3-pre"), function (node) {
+        var r = node.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) revealIn(node);
+      });
+    }, 3000);
+  });
+
+  /* ---------------------------------------------------------- counters */
+  var counterSeen = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+  function formatCount(value, decimals, grouped) {
+    var s = value.toFixed(decimals);
+    if (grouped) {
+      var parts = s.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      s = parts.join(".");
+    }
+    return s;
+  }
+  function runCounter(node) {
+    var original = node.textContent;
+    var value, decimals, grouped = false, prefix = "", suffix = "";
+    if (node.hasAttribute("data-count")) {
+      value = parseFloat(node.getAttribute("data-count"));
+      var raw = String(node.getAttribute("data-count"));
+      decimals = node.hasAttribute("data-count-decimals")
+        ? parseInt(node.getAttribute("data-count-decimals"), 10)
+        : (raw.indexOf(".") >= 0 ? raw.split(".")[1].length : 0);
+      prefix = node.getAttribute("data-count-prefix") || "";
+      suffix = node.getAttribute("data-count-suffix") || "";
+      grouped = Math.abs(value) >= 10000;
+    } else {
+      var groups = original.match(/\d[\d,]*(?:\.\d+)?/g) || [];
+      if (groups.length !== 1) return; /* e.g. "4 + 11", "455 / 340" stay as-is */
+      var m = original.match(/^(\D*?)([\d,]+(?:\.\d+)?)(\D*)$/);
+      if (!m) return;
+      prefix = m[1]; suffix = m[3];
+      grouped = m[2].indexOf(",") >= 0;
+      decimals = m[2].indexOf(".") >= 0 ? m[2].split(".")[1].length : 0;
+      value = parseFloat(m[2].replace(/,/g, ""));
+    }
+    if (!isFinite(value)) return;
+    var duration = 900, start = null;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = prefix + formatCount(value * eased, decimals, grouped) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+      else node.textContent = original; /* land on the exact published value */
+    }
+    requestAnimationFrame(frame);
+  }
+  safe(function initCounters() {
+    var sel = "[data-count], .tx2-band-stat b, .tx2-hero-stat b," /* #hero-feddan excluded: exact published area stays stable */
+      + " .tx2-oa-card b, .tx2-level-card b.num, .tx2-about-numbers b,"
+      + " .tx2-auth-panel-stats b";
+    var nodes = [];
+    each(document.querySelectorAll(sel), function (node) {
+      if (counterSeen && counterSeen.has(node)) return;
+      if (counterSeen) counterSeen.add(node);
+      nodes.push(node);
+    });
+    if (!("IntersectionObserver" in window)) return; /* values already correct */
+    var io = new IntersectionObserver(function (entries) {
+      var batch = 0;
+      each(entries, function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var delay = Math.min(batch++ * 90, 360);
+        setTimeout(function () { runCounter(en.target); }, delay);
+      });
+    }, { threshold: 0.35 });
+    each(nodes, function (node) { io.observe(node); });
+  });
+
+  /* ------------------------------------------------------------ nav pill */
+  var positionPill = function () {};
+  safe(function initNavPill() {
+    var links = document.getElementById("nav-links");
+    if (!links) return;
+    var pill = document.createElement("span");
+    pill.className = "tx3-nav-pill tx3-pill-init";
+    pill.setAttribute("aria-hidden", "true");
+    links.appendChild(pill);
+    positionPill = function () {
+      var active = links.querySelector("a.is-active, a.active, a[aria-current]");
+      if (!active || !active.offsetWidth) { pill.style.opacity = "0"; return; }
+      pill.style.width = active.offsetWidth + "px";
+      pill.style.height = active.offsetHeight + "px";
+      pill.style.transform = "translate(" + active.offsetLeft + "px," + active.offsetTop + "px)";
+      pill.style.opacity = "1";
+    };
+    requestAnimationFrame(function () {
+      positionPill();
+      requestAnimationFrame(function () { pill.classList.remove("tx3-pill-init"); });
+    });
+    window.addEventListener("resize", positionPill);
+    window.addEventListener("load", positionPill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionPill);
+    if (window.MutationObserver) {
+      new MutationObserver(function () { requestAnimationFrame(positionPill); })
+        .observe(links, { attributes: true, attributeFilter: ["class"], subtree: true });
+      new MutationObserver(function () {
+        setTimeout(positionPill, 80); setTimeout(positionPill, 400);
+      }).observe(root, { attributes: true, attributeFilter: ["lang", "dir"] });
+    }
+  });
+
+  /* ------------------------------------------------------- hero parallax */
+  safe(function initParallax() {
+    var media = document.querySelector(".tx2-hero-media");
+    var img = media && media.querySelector("img");
+    if (!img) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (window.innerWidth <= 640) { img.style.removeProperty("--tx3-py"); return; }
+      var rect = media.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      var offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.03;
+      offset = Math.max(-14, Math.min(14, offset));
+      img.style.setProperty("--tx3-py", offset.toFixed(1) + "px");
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+
+  /* ------------------------------------------------------------ FAQ */
+  safe(function initFaq() {
+    document.addEventListener("click", function (e) {
+      var summary = closest(e.target, ".faq summary, #about-steps summary");
+      if (!summary) return;
+      var det = summary.parentElement;
+      var body = det && det.children[1];
+      if (!det || !body || det.dataset.tx3Busy || !body.animate) return; /* native toggle */
+      e.preventDefault();
+      det.dataset.tx3Busy = "1";
+      var done = function () {
+        body.style.height = ""; body.style.overflow = "";
+        delete det.dataset.tx3Busy;
+      };
+      if (!det.open) {
+        det.open = true;
+        var h = body.scrollHeight;
+        body.style.overflow = "hidden";
+        var open = body.animate(
+          [{ height: "0px", opacity: 0, transform: "translateY(-4px)" },
+           { height: h + "px", opacity: 1, transform: "translateY(0)" }],
+          { duration: 340, easing: "cubic-bezier(0.2,0.8,0.2,1)" });
+        open.onfinish = done; open.oncancel = done;
+      } else {
+        var h2 = body.scrollHeight;
+        body.style.overflow = "hidden";
+        var close = body.animate(
+          [{ height: h2 + "px", opacity: 1, transform: "translateY(0)" },
+           { height: "0px", opacity: 0, transform: "translateY(-4px)" }],
+          { duration: 300, easing: "cubic-bezier(0.2,0.8,0.2,1)" });
+        close.onfinish = function () { det.open = false; done(); };
+        close.oncancel = done;
+      }
+    });
+  });
+
+  /* --------------------------------------------------------- dropzones */
+  safe(function initDropzones() {
+    function clearAll() {
+      each(document.querySelectorAll(".dropzone.tx3-dragover"), function (n) {
+        n.classList.remove("tx3-dragover");
+      });
+    }
+    document.addEventListener("dragenter", function (e) {
+      var dz = closest(e.target, ".dropzone");
+      if (dz) dz.classList.add("tx3-dragover");
+    });
+    document.addEventListener("dragleave", function (e) {
+      var dz = closest(e.target, ".dropzone");
+      if (dz && !(e.relatedTarget && dz.contains(e.relatedTarget))) dz.classList.remove("tx3-dragover");
+    });
+    document.addEventListener("drop", clearAll);
+    document.addEventListener("dragend", clearAll);
+  });
+
+  /* ------------------------------------------- workspace step transition */
+  safe(function initStepFade() {
+    var prog = document.getElementById("tx2-progress");
+    var panel = document.querySelector(".tx2-panel");
+    if (!prog || !panel || !window.MutationObserver) return;
+    function currentStep() {
+      var n = 0;
+      each(prog.children, function (seg) { if (seg.classList.contains("is-on")) n++; });
+      return n || 1;
+    }
+    var last = currentStep();
+    prog.setAttribute("aria-valuenow", String(last));
+    var timer = null;
+    new MutationObserver(function () {
+      var step = currentStep();
+      if (step === last) return;
+      last = step;
+      prog.setAttribute("aria-valuenow", String(step));
+      var ws = document.getElementById("view-workspace");
+      if (!ws || !ws.classList.contains("is-on")) return;
+      panel.classList.remove("tx3-step-in");
+      void panel.offsetWidth; /* restart the fade */
+      panel.classList.add("tx3-step-in");
+      clearTimeout(timer);
+      timer = setTimeout(function () { panel.classList.remove("tx3-step-in"); }, 900);
+    }).observe(prog, { attributes: true, attributeFilter: ["class"], subtree: true });
+  });
+
+  /* ------------------------------------- results / legend stagger trigger */
+  safe(function initResults() {
+    var card = document.getElementById("results-card");
+    var body = document.getElementById("results-body");
+    var legendCard = document.getElementById("tx2-legend-card");
+    var legend = document.getElementById("legend");
+    function inView(node) {
+      if (!node) return false;
+      var r = node.getBoundingClientRect();
+      return r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
+    }
+    function check() {
+      if (card && body && !body.hidden && inView(card)) card.classList.add("tx3-results-in");
+      if (legendCard && legend && legend.children.length && inView(legendCard)) {
+        legendCard.classList.add("tx3-legend-in");
+      }
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(check, { threshold: 0.12 });
+      if (card) io.observe(card);
+      if (legendCard) io.observe(legendCard);
+      each(document.querySelectorAll("[data-tx3-results], .tx3-results"), function (node) {
+        new IntersectionObserver(function (entries) {
+          each(entries, function (en) {
+            if (en.isIntersecting) en.target.classList.add("tx3-results-in");
+          });
+        }, { threshold: 0.12 }).observe(node);
+      });
+    }
+    if (window.MutationObserver) {
+      var queued = false;
+      var queue = function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; check(); });
+      };
+      if (card) new MutationObserver(queue).observe(card, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      if (legend) new MutationObserver(queue).observe(legend, { childList: true });
+    }
+    check();
+  });
+
+  /* ------------------------------------------------------- route changes */
+  window.addEventListener("hashchange", function () {
+    requestAnimationFrame(function () {
+      safe(scanReveals);
+      safe(positionPill);
+    });
+  });
+})();
+/* /TX3-IDENTITY-ANIM */

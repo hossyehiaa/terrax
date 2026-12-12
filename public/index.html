@@ -7,7 +7,8 @@
 <meta name="description" content="TerraX crop maps of Borg El Arab and Egyptian agricultural lands, measured in feddan with Sentinel-1, Sentinel-2 and Google Earth Engine.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#071410">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23c8f169'/%3E%3Cpath d='M14 13l7 9-7 13h7l3-7 3 7h7L27 22l7-9h-7l-3 6-3-6z' fill='%23071410'/%3E%3Cpath d='M38 5c-6 0-10 3-11 8 5 1 10-2 11-8z' fill='%23469e07'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238bd10f'/%3E%3Cstop offset='.5' stop-color='%232fa84f'/%3E%3Cstop offset='1' stop-color='%230a7a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 21C20 8 41 4 53 11' fill='none' stroke='%233da35d' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M11 25C22 15 39 11 49 15' fill='none' stroke='%230a2a6b' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M17 25h9l6 9 6-9h9L37 39l10 15h-9l-6-9-6 9h-9l10-15z' fill='url(%23g)'/%3E%3Cpath d='M43 23C43 13 49 6 59 5C59 15 53 23 43 23z' fill='%232fa84f'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238bd10f'/%3E%3Cstop offset='.5' stop-color='%232fa84f'/%3E%3Cstop offset='1' stop-color='%230a7a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 21C20 8 41 4 53 11' fill='none' stroke='%233da35d' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M11 25C22 15 39 11 49 15' fill='none' stroke='%230a2a6b' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M17 25h9l6 9 6-9h9L37 39l10 15h-9l-6-9-6 9h-9l10-15z' fill='url(%23g)'/%3E%3Cpath d='M43 23C43 13 49 6 59 5C59 15 53 23 43 23z' fill='%232fa84f'/%3E%3C/svg%3E">
 <meta property="og:title" content="TerraX — crop maps of Borg El Arab, measured in feddan">
 <meta property="og:description" content="AI-Powered Land &amp; Crop Intelligence. Smarter Earth. Smarter Agriculture. Upload a study area, pick a season and an algorithm, and read every crop area in feddan.">
 <meta property="og:type" content="website">
@@ -3362,18 +3363,1238 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
 
 #tx2-nav-user{display:none!important}
 
+/* =====================================================================
+   WORKER B — pixel polish vs references (home/help/settings/about/auth)
+   Scoped to those views + footer/toast. 1440x900 first-fold target:
+   hero ~500px tall, 54px title, image full-height, float card visible.
+   ===================================================================== */
+
+/* ---------------------------------------------------------- toast */
+.toast.tx2-toast {
+  left: auto; inset-inline-end: 24px; bottom: 24px;
+  transform: translateY(16px); text-align: start;
+  padding: 12px 20px; font-size: 0.9rem;
+}
+.toast.tx2-toast.is-on { transform: translateY(0); }
+
+/* ---------------------------------------------------------- HOME */
+.tx2-home .section { margin-top: 76px; }
+#view-home .hero.tx2-hero {
+  margin-top: 12px; border-radius: 26px;
+  padding: 30px 54px 28px;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 44px; align-items: stretch;
+}
+.tx2-hero-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.tx2-hero-badge { padding: 7px 14px; font-size: 0.68rem; letter-spacing: 0.14em; }
+#view-home .hero-copy h1.tx2-hero-title {
+  font-size: clamp(2.4rem, 3.7vw, 3.3rem); line-height: 1.05;
+  max-width: 10.4em; margin: 15px 0 13px;
+}
+[dir="rtl"] #view-home .hero-copy h1.tx2-hero-title { font-size: clamp(2.1rem, 3.4vw, 3rem); line-height: 1.25; max-width: 16ch; }
+#view-home .hero .lead.tx2-hero-sub {
+  font-size: 0.92rem; line-height: 1.58; max-width: 47ch;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.tx2-hero-actions { margin-top: 19px; gap: 12px; }
+.tx2-hero-actions .btn-lg { min-height: 47px; padding: 0 24px; font-size: 0.95rem; }
+.tx2-hero-stats#hero-stats {
+  display: flex; flex-wrap: nowrap; gap: clamp(28px, 3.2vw, 46px);
+  margin-top: 25px;
+}
+.tx2-hero-stats .stat { padding: 0; border: 0; display: grid; gap: 2px; }
+.tx2-hero-stats .stat-value { font-family: var(--tx2-serif); font-size: 1.9rem; line-height: 1.05; color: #fff; }
+.tx2-hero-stats .stat-label {
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(238, 242, 230, 0.62); margin-top: 2px; font-weight: 500;
+}
+.tx2-hero-stats .stat-text, .tx2-hero-chips, .tx2-hero-stats#hero-stats { display: none; }
+.tx2-hero-stats-ref { display: flex; flex-wrap: nowrap; gap: clamp(28px, 3.2vw, 46px); margin-top: 25px; }
+.tx2-hero-stats-ref .tx2-hero-stat { display: grid; gap: 2px; }
+.tx2-hero-stats-ref .tx2-hero-stat b { font-family: var(--tx2-serif); font-size: 1.85rem; line-height: 1.05; color: #fff; font-weight: 600; }
+.tx2-hero-stats-ref .tx2-hero-stat span { color: rgba(238, 242, 230, 0.62); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; max-width: 17ch; line-height: 1.45; }
+#view-home .hero-media.tx2-hero-media {
+  aspect-ratio: auto; max-height: none; min-height: 384px;
+  overflow: visible; border-radius: 20px;
+}
+#view-home .hero-media.tx2-hero-media > img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; border-radius: 20px;
+}
+#view-home .hero-float.tx2-hero-card {
+  inset-inline-start: -40px; bottom: 24px; width: 266px; min-width: 0;
+  padding: 15px 18px; border-radius: 16px; gap: 2px; z-index: 2;
+}
+#view-home .hero-float::after { display: none; }
+.tx2-hero-card-place { font-size: 0.68rem; }
+#view-home .hero-float-value { font-size: 1.7rem; line-height: 1.12; color: var(--tx2-ink); }
+#view-home .tx2-hero-card-chips .chip { background: var(--tx2-cream); border-color: var(--tx2-line); color: var(--tx2-ink-2); }
+#view-home .hero-float-label { font-size: 0.8rem; }
+.tx2-hero-card-bar { margin-top: 10px; }
+.tx2-hero-card-bar i { height: 6px; }
+.tx2-hero-card-chips { margin-top: 10px; gap: 6px; flex-wrap: nowrap; }
+.tx2-hero-card-chips .chip { padding: 3px 9px; font-size: 0.7rem; white-space: nowrap; }
+
+/* steps: icon circles, lime number badges, dashed connector */
+.tx2-steps { margin-top: 80px; }
+.tx2-section-head-center { display: grid; justify-items: center; text-align: center; }
+.tx2-section-head-center h2 { font-size: clamp(1.9rem, 2.6vw, 2.35rem); line-height: 1.12; }
+.tx2-section-head-center p { color: var(--tx2-muted); font-size: 0.95rem; line-height: 1.6; max-width: 64ch; margin-top: 12px; }
+.tx2-steps-grid#steps {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px; margin-top: 46px; position: relative; counter-reset: tx2step;
+}
+.tx2-steps-grid#steps::before {
+  content: ""; position: absolute; top: 42px; inset-inline: 12.5%;
+  border-top: 2px dashed #cfd2ba; z-index: 0;
+}
+.tx2-steps-grid .step, .tx2-steps-grid .tx2-step-card {
+  position: relative; z-index: 1; background: transparent; border: 0;
+  padding: 0 4px; display: grid; justify-items: center; text-align: center;
+  gap: 10px; align-content: start; counter-increment: tx2step;
+}
+.tx2-steps-grid .step-num, .tx2-steps-grid .tx2-step-num {
+  width: 84px; height: 84px; border-radius: 50%;
+  background: #fbfbf4; border: 1px solid var(--tx2-line);
+  box-shadow: var(--tx2-shadow-sm); position: relative;
+  font-size: 0; color: transparent;
+}
+.tx2-steps-grid .step-num::before, .tx2-steps-grid .tx2-step-num::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 30px; height: 30px;
+  background: center / contain no-repeat;
+}
+.tx2-steps-grid .step:nth-child(1) .step-num::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M6 10l6-6 6 6'/%3E%3Cpath d='M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3'/%3E%3C/svg%3E"); }
+.tx2-steps-grid .step:nth-child(2) .step-num::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); }
+.tx2-steps-grid .step:nth-child(3) .step-num::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='7' width='10' height='10' rx='2'/%3E%3Cpath d='M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3'/%3E%3C/svg%3E"); }
+.tx2-steps-grid .step:nth-child(4) .step-num::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14'/%3E%3C/svg%3E"); }
+.tx2-steps-grid .step-num::after, .tx2-steps-grid .tx2-step-num::after {
+  content: counter(tx2step); position: absolute; top: 1px; inset-inline-end: 1px;
+  width: 23px; height: 23px; border-radius: 50%;
+  background: var(--tx2-lime); border: 2px solid var(--tx2-cream);
+  display: grid; place-items: center;
+  font-family: var(--font); font-size: 0.72rem; font-weight: 700; color: var(--tx2-ink);
+}
+.tx2-steps-grid .step h3, .tx2-steps-grid .tx2-step-card h3 { font-size: 1rem; margin-top: 6px; }
+.tx2-steps-grid .step p, .tx2-steps-grid .tx2-step-card p {
+  color: var(--tx2-muted); font-size: 0.88rem; line-height: 1.55; max-width: 30ch;
+}
+.tx2-steps-more { display: none; }
+
+/* honesty: copy left, image right, dark 86.1% card overlapping */
+.tx2-field {
+  display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(40px, 5vw, 72px); align-items: center; padding-bottom: 52px;
+}
+.tx2-field .split-head { display: block; margin: 0; }
+.tx2-field .split-head h2 { font-size: clamp(1.95rem, 2.7vw, 2.4rem); line-height: 1.14; max-width: 15ch; }
+.tx2-field .split-head-side { display: block; margin-top: 18px; }
+.tx2-field .split-head-side p { font-weight: 400; font-size: 0.95rem; line-height: 1.65; max-width: 52ch; }
+.tx2-field .tx2-check-list { margin-top: 20px; gap: 11px; font-size: 0.94rem; }
+.tx2-field .split-head-side .btn { margin-top: 26px; min-height: 46px; padding: 0 24px; }
+.tx2-field .feature-layout { display: block; position: relative; }
+.tx2-field .feature-grid, .tx2-field .features-note, .tx2-field .feature-photos figure:nth-child(2) { display: none; }
+.tx2-field .feature-photos { display: block; }
+.tx2-field .feature-photos figure { height: 348px; border-radius: 20px; overflow: hidden; }
+.tx2-field .feature-photos img { width: 100%; height: 100%; object-fit: cover; }
+.tx2-field .tx2-oa-card {
+  position: absolute; bottom: -52px; inset-inline-end: 0;
+  width: min(308px, 88%); margin: 0; padding: 26px 30px 24px;
+  border-radius: 20px; align-content: start;
+}
+.tx2-field .tx2-oa-card b { font-size: 4rem; line-height: 1.04; }
+.tx2-field .tx2-oa-card > span { font-size: 0.95rem; }
+.tx2-field .tx2-oa-card small { font-size: 0.82rem; margin-top: 3px; }
+
+/* outputs: centered head, pill tab bar, circle left, panel right */
+.tx2-outputs.panel-block { border-radius: 26px; padding: 52px 56px 50px; }
+.tx2-outputs .watermark, .tx2-outputs .product-row, .tx2-outputs .products-foot { display: none; }
+.tx2-outputs .section-head { display: block; text-align: center; margin-bottom: 30px; }
+.tx2-outputs .section-head .kicker { justify-content: center; }
+.tx2-outputs .section-head .kicker::after { content: ""; width: 26px; height: 1px; background: currentColor; opacity: 0.55; }
+.tx2-outputs .section-head h2 { font-size: clamp(1.9rem, 2.6vw, 2.35rem); max-width: none; margin-inline: auto; }
+.tx2-outputs .section-head .section-text { margin: 12px auto 0; max-width: 62ch; font-size: 0.95rem; line-height: 1.6; }
+.tx2-output-tabs { margin-bottom: 42px; padding: 5px; gap: 2px; }
+.tx2-output-tab { padding: 10px 20px; font-size: 0.9rem; gap: 8px; }
+.tx2-output-tab::before {
+  content: ""; width: 16px; height: 16px; flex-shrink: 0;
+  background: center / contain no-repeat; opacity: 0.75;
+}
+.tx2-output-tab:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7568' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18'/%3E%3C/svg%3E"); }
+.tx2-output-tab:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7568' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M9 10v10M15 10v10'/%3E%3C/svg%3E"); }
+.tx2-output-tab:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7568' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%236b7568'/%3E%3C/svg%3E"); }
+.tx2-output-tab:nth-child(4)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7568' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3l4 4L8 20l-5 1 1-5L17 3z'/%3E%3C/svg%3E"); }
+.tx2-output-tab:nth-child(5)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7568' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5'/%3E%3Cpath d='M4 20h16'/%3E%3C/svg%3E"); }
+.tx2-output-tab.is-on::before, .tx2-output-tab[aria-selected="true"]::before { filter: brightness(2.6); opacity: 1; }
+.tx2-output-panel {
+  display: block; position: relative; min-height: 372px;
+  padding-inline-start: clamp(400px, 34vw, 448px); padding-bottom: 0;
+  align-content: center;
+}
+/* JS re-renders the panel copy only; the circle is rebuilt in CSS so the
+   reference composition survives tab switches. */
+.tx2-output-panel::before {
+  content: ""; position: absolute; inset-inline-start: 6px; top: 50%;
+  transform: translateY(-50%);
+  width: 360px; height: 360px; border-radius: 50%;
+  border: 10px solid #fff; box-shadow: var(--tx2-shadow);
+  background:
+    radial-gradient(150px 110px at 70% 26%, rgba(216, 242, 110, 0.6), transparent 70%),
+    radial-gradient(190px 150px at 24% 78%, rgba(20, 60, 25, 0.55), transparent 72%),
+    repeating-linear-gradient(112deg, rgba(10, 21, 16, 0.16) 0 2px, transparent 2px 19px),
+    linear-gradient(135deg, #a8c94e 0%, #6f9c38 38%, #3f6d2b 72%, #7fae3f 100%);
+}
+.tx2-output-panel::after {
+  content: "● Citrus    ● Wheat";
+  position: absolute; inset-inline-start: 188px; bottom: 34px;
+  background: #fff; color: var(--tx2-ink-2); border: 1px solid var(--tx2-line);
+  border-radius: 999px; padding: 6px 15px; font-size: 0.76rem; font-weight: 600;
+  box-shadow: var(--tx2-shadow-sm); white-space: nowrap;
+}
+.tx2-output-panel > * { max-width: 560px; }
+.tx2-output-panel .kicker { margin-bottom: 4px; }
+.tx2-output-panel h3 { font-size: 1.9rem; line-height: 1.15; }
+.tx2-output-panel p { color: var(--tx2-muted); font-size: 0.96rem; line-height: 1.65; max-width: 52ch; margin-top: 12px; }
+.tx2-output-panel .tx2-check-list { margin: 20px 0 26px; font-size: 0.94rem; }
+.tx2-output-panel .btn { min-height: 46px; padding: 0 24px; width: fit-content; }
+
+/* carousel (kept, compacted so it does not dominate the reference flow) */
+.tx2-home .carousel.tx2-carousel { margin-top: 76px; min-height: 384px; border-radius: 26px; }
+.tx2-home .carousel-caption { padding: 28px 34px; }
+.tx2-home .carousel-texts { min-height: 132px; }
+.tx2-home .carousel-text h3 { font-size: 1.6rem; }
+.tx2-home .thumb { width: 74px; height: 52px; }
+
+/* two levels */
+.tx2-levels { margin-top: 76px; padding: 48px 54px; border-radius: 26px; }
+.tx2-levels-head { margin-bottom: 32px; align-items: end; }
+.tx2-levels-head h2 { font-size: clamp(1.9rem, 2.6vw, 2.35rem); line-height: 1.16; max-width: 23ch; }
+.tx2-levels-head p { font-size: 0.94rem; line-height: 1.62; }
+.tx2-levels .tx2-level-cards { gap: 16px; }
+.tx2-levels .tx2-level-card {
+  border-radius: 18px; padding: 24px; min-height: 246px;
+  display: flex; flex-direction: column; gap: 0; align-items: flex-start;
+}
+.tx2-level-badge { font-size: 0.72rem; padding: 4px 12px; align-self: flex-start; margin: 0; }
+.tx2-levels .tx2-level-card h3 { font-size: 1.4rem; margin: 16px 0 14px; }
+.tx2-level-card .tx2-class-chips { gap: 7px; }
+.tx2-level-card .tx2-class-chips .chip { font-size: 0.76rem; padding: 5px 11px; }
+.tx2-levels .tx2-level-card > b {
+  font-family: var(--tx2-serif); font-size: 2.5rem; line-height: 1.05;
+  color: #fff; margin-top: auto; padding-top: 28px; font-weight: 600;
+}
+.tx2-levels .tx2-level-card > small { color: var(--tx2-muted-dark); font-size: 0.8rem; margin-top: 3px; }
+.tx2-levels-note { font-size: 0.88rem; }
+
+/* stats band + CTA + footer */
+.tx2-stats-band { margin-top: 68px; padding-block: 6px; gap: 44px; }
+.tx2-band-stat b { font-size: clamp(2.5rem, 3.6vw, 3.3rem); }
+.tx2-band-stat span { font-size: 0.74rem; margin-top: 4px; }
+.tx2-home .cta-band.tx2-cta {
+  margin-top: 64px; border-radius: 26px; padding: 46px 54px;
+  grid-template-columns: minmax(0, 1.2fr) auto; gap: 36px; align-items: center;
+}
+.tx2-cta h2 { font-size: clamp(1.9rem, 2.6vw, 2.35rem); color: #fff; max-width: none; }
+.tx2-cta-map { width: min(300px, 34%); opacity: 0.55; }
+.tx2-cta p { font-size: 0.95rem; line-height: 1.62; margin-top: 12px; max-width: 48ch; }
+.tx2-cta .btn-row { gap: 12px; position: relative; z-index: 1; }
+.tx2-cta .btn-lg, .tx2-cta .btn { min-height: 48px; padding: 0 24px; }
+.tx2-home .home-note { margin-top: 20px; font-size: 0.82rem; }
+.tx2-footer { margin-top: 84px; padding: 54px 0 26px; }
+.tx2-footer-grid { grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 48px; }
+.tx2-footer-brand .footer-about { font-size: 0.9rem; line-height: 1.62; max-width: 36ch; }
+.tx2-footer-col li { margin: 9px 0; font-size: 0.92rem; }
+.tx2-footer-credits { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 38px; }
+.tx2-footer-credits p { font-size: 0.8rem; color: rgba(238, 242, 230, 0.45); }
+.tx2-footer-bottom { margin-top: 22px; padding-top: 18px; }
+
+/* ---------------------------------------------------------- HELP */
+.tx2-help-head.page-head {
+  max-width: none; padding-top: 54px; gap: 0;
+  display: grid; justify-items: center; text-align: center; position: relative;
+}
+.tx2-help-head .kicker { justify-content: center; margin-bottom: 14px; }
+.tx2-help-head .kicker::after { content: ""; width: 26px; height: 1px; background: currentColor; opacity: 0.55; }
+.tx2-help-title { font-size: clamp(2.6rem, 4.2vw, 3.6rem); line-height: 1.08; }
+.tx2-help-sub { margin-top: 16px; font-size: 1rem; }
+.tx2-help-search {
+  width: min(680px, 100%); margin-top: 30px; padding: 6px; padding-inline-start: 22px;
+  gap: 12px; border-radius: 999px;
+}
+.tx2-help-search .icon { width: 19px; height: 19px; color: var(--tx2-muted); flex-shrink: 0; }
+.tx2-help-search input { font-size: 0.95rem; min-height: 44px; }
+.tx2-help-search-btn { min-height: 46px; padding: 0 28px; font-size: 0.94rem; }
+.tx2-help-popular { margin-top: 18px; gap: 9px; font-size: 0.88rem; }
+.tx2-help-popular .chip { padding: 7px 16px; font-size: 0.86rem; font-weight: 600; color: var(--tx2-ink-2); background: #fff; }
+.tx2-help-circle { border-width: 8px; z-index: 1; }
+.tx2-help-circle-a { width: 158px; height: 158px; inset-inline-start: 1%; top: 34px; }
+.tx2-help-circle-b { width: 128px; height: 128px; inset-inline-end: 2%; top: 16px; }
+.tx2-help-circle-c { width: 86px; height: 86px; inset-inline-end: 5.5%; top: 168px; }
+.tx2-help .section { margin-top: 76px; }
+.tx2-help-topics-section .tx2-section-head { margin-bottom: 30px; }
+.tx2-help-topics-section h2 { font-size: clamp(1.9rem, 2.6vw, 2.35rem); }
+.tx2-help-topics-section .tx2-section-head .btn { min-height: 44px; padding: 0 20px; border-radius: 999px; }
+.tx2-help-topics { gap: 16px; }
+.tx2-topic-card {
+  border-radius: 20px; padding: 26px; min-height: 196px;
+  display: flex; flex-direction: column; gap: 0; position: relative;
+}
+.tx2-topic-card::before {
+  content: ""; width: 46px; height: 46px; border-radius: 13px; margin-bottom: 18px;
+  background: var(--tx2-cream-2) center / 22px no-repeat;
+}
+.tx2-topic-card:nth-child(1)::before { background-color: var(--tx2-lime); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4l14 8-14 8z'/%3E%3C/svg%3E"); }
+.tx2-topic-card:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M6 10l6-6 6 6'/%3E%3Cpath d='M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3'/%3E%3C/svg%3E"); }
+.tx2-topic-card:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); }
+.tx2-topic-card:nth-child(4)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='7' width='10' height='10' rx='2'/%3E%3Cpath d='M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3'/%3E%3C/svg%3E"); }
+.tx2-topic-card:nth-child(5)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201a' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%2314201a'/%3E%3C/svg%3E"); }
+.tx2-topic-card:nth-child(6)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E"); }
+.tx2-topic-card::after {
+  content: "→"; position: absolute; bottom: 22px; inset-inline-end: 24px;
+  color: var(--tx2-muted); font-size: 1rem;
+}
+[dir="rtl"] .tx2-topic-card::after { content: "←"; }
+.tx2-topic-card.is-dark::after { color: var(--tx2-lime); }
+.tx2-topic-card h3 { font-size: 1.08rem; }
+.tx2-topic-card p { margin-top: 9px; font-size: 0.92rem; line-height: 1.58; max-width: 34ch; }
+.tx2-topic-card small { margin-top: auto; padding-top: 18px; font-size: 0.86rem; }
+.tx2-help-columns { gap: clamp(36px, 4vw, 56px); margin-top: 76px; }
+.tx2-help-columns .section { margin-top: 0; }
+.tx2-help-steps-panel { margin-top: 0; border-radius: 24px; padding: 34px 36px 22px; }
+.tx2-help-steps-panel h2 { font-size: 1.85rem; line-height: 1.18; max-width: 16ch; }
+.tx2-guide-steps { padding-top: 14px; }
+.tx2-guide-steps .guide-step { padding: 15px 0; grid-template-columns: 38px minmax(0, 1fr); gap: 16px; }
+.tx2-guide-steps .guide-step::before {
+  width: 32px; height: 32px; border-radius: 10px;
+  background: var(--tx2-card); color: var(--tx2-muted-dark);
+  font-family: var(--tx2-serif); font-size: 0.95rem;
+}
+.tx2-guide-steps .guide-step:first-child::before { background: var(--tx2-lime); color: var(--tx2-ink); }
+.tx2-guide-steps .guide-step h3 { font-size: 0.98rem; }
+.tx2-guide-steps .guide-step p { font-size: 0.88rem; line-height: 1.55; margin-top: 3px; }
+.tx2-help-faq-panel { padding-top: 6px; }
+.tx2-help-faq-panel h2 { font-size: 1.85rem; margin-bottom: 24px; }
+.tx2-faq { gap: 11px; }
+.tx2-faq details { border-radius: 16px; padding: 0 22px; }
+.tx2-faq summary { padding: 18px 0; font-size: 0.97rem; }
+.tx2-faq details p { font-size: 0.92rem; line-height: 1.62; padding-bottom: 20px; max-width: 62ch; }
+.tx2-transparency h2 { font-size: clamp(1.9rem, 2.6vw, 2.35rem); margin-bottom: 28px; }
+.tx2-transparency .limits { gap: 16px; margin-top: 0; }
+.tx2-transparency .limit { border-radius: 20px; padding: 26px; }
+.tx2-transparency .limit b { font-size: 0.98rem; }
+.tx2-transparency .limit p { font-size: 0.92rem; line-height: 1.6; }
+.tx2-talk {
+  border-radius: 26px; padding: 42px 48px;
+  display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 2.18fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 0 40px; align-items: start; align-content: start;
+}
+.tx2-talk .kicker { grid-column: 1; margin-bottom: 0; }
+.tx2-talk h2 { grid-column: 1; font-size: 2rem; margin-top: 14px; }
+.tx2-talk > p { grid-column: 1; margin-top: 14px; font-size: 0.93rem; line-height: 1.6; max-width: 30ch; }
+.tx2-talk-cards { grid-column: 2; grid-row: 1 / -1; margin-top: 0; gap: 16px; }
+.tx2-talk-card { border-radius: 18px; padding: 24px; min-height: 176px; }
+.tx2-talk-card::before {
+  content: ""; width: 42px; height: 42px; border-radius: 12px;
+  background: rgba(200, 230, 77, 0.14) center / 20px no-repeat;
+  border: 1px solid rgba(200, 230, 77, 0.35);
+}
+.tx2-talk-card:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8e64d' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E"); }
+.tx2-talk-card:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8e64d' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='13' r='7'/%3E%3Cpath d='M12 6V3M8 4l2 3M16 4l-2 3M5 13H2M22 13h-3M12 8v10'/%3E%3C/svg%3E"); }
+.tx2-talk-card:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8e64d' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='13' height='12' rx='2'/%3E%3Cpath d='M16 10l5-3v10l-5-3'/%3E%3C/svg%3E"); }
+.tx2-talk-card h3 { font-size: 1rem; margin-top: 4px; }
+.tx2-talk-card a { margin-top: auto; padding-top: 14px; font-size: 0.9rem; }
+
+/* ---------------------------------------------------------- SETTINGS */
+.tx2-settings-wrap { padding-bottom: 96px; }
+.tx2-settings-head.page-head { max-width: none; padding-top: 46px; }
+.tx2-settings-title { font-size: clamp(2.6rem, 4vw, 3.4rem); line-height: 1.08; }
+.tx2-settings-head p { margin-top: 14px; font-size: 1rem; line-height: 1.6; max-width: 46ch; color: var(--tx2-muted); }
+.tx2-set-layout.set-layout {
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 76px); margin-top: 44px;
+  border-top: 1px solid var(--tx2-line); padding-top: 38px;
+}
+.tx2-set-rail.set-nav { top: 104px; }
+.tx2-set-rail a {
+  display: block; padding: 9px 16px; font-size: 0.94rem;
+  border-inline-start: 1px solid var(--tx2-line); color: var(--tx2-muted);
+}
+.tx2-set-rail a.is-active, .tx2-set-rail a.active, .tx2-set-rail a[aria-current] {
+  color: var(--tx2-ink); font-weight: 700;
+  border-inline-start: 2px solid var(--tx2-ink); padding-inline-start: 15px;
+}
+.tx2-set-rail-note { margin-top: 30px; font-size: 0.84rem; line-height: 1.6; max-width: 24ch; }
+.tx2-set-section {
+  grid-template-columns: minmax(200px, 0.78fr) minmax(0, 1.55fr);
+  gap: clamp(32px, 4vw, 64px); padding: 40px 0;
+}
+.tx2-set-section:first-child { padding-top: 2px; }
+.tx2-set-intro h2 { font-size: 1.55rem; }
+.tx2-set-intro p { font-size: 0.92rem; line-height: 1.6; max-width: 32ch; }
+.tx2-profile-head { gap: 14px; margin-bottom: 4px; }
+.tx2-avatar-lg { width: 50px; height: 50px; }
+.tx2-profile-id b { font-size: 0.97rem; }
+.tx2-profile-id small { font-size: 0.88rem; }
+.tx2-set-fields { gap: 18px; }
+.tx2-field-grid { gap: 18px 16px; }
+.tx2-settings .field { gap: 7px; font-size: 0.86rem; font-weight: 600; }
+.tx2-settings .field input, .tx2-settings .field select, .tx2-settings .select {
+  min-height: 47px; border-radius: 10px; padding: 8px 15px; font-size: 0.94rem;
+}
+.tx2-email-row { gap: 14px; }
+.tx2-radio-group legend { font-size: 0.86rem; margin-bottom: 12px; }
+.tx2-radio { font-size: 0.95rem; }
+.tx2-toggle-row, .tx2-data-row { padding: 18px 0; }
+.tx2-toggle-row:first-child, .tx2-data-row:first-child { padding-top: 4px; }
+.tx2-unsaved-bar.set-savebar {
+  position: fixed; bottom: 0; inset-inline: 0; z-index: 900;
+  margin: 0; padding: 15px clamp(20px, 4vw, 56px);
+  background: #fff; border-top: 1px solid var(--tx2-line);
+  box-shadow: 0 -12px 32px rgba(20, 32, 26, 0.10);
+  display: flex; align-items: center; gap: 14px;
+}
+.tx2-unsaved-bar[hidden] { display: none !important; }
+.tx2-unsaved-text { font-size: 0.92rem; }
+.tx2-unsaved-bar .btn { min-height: 45px; padding: 0 24px; border-radius: 11px; }
+
+/* ---------------------------------------------------------- ABOUT */
+.tx2-about .crumb { margin-top: 22px; font-size: 0.88rem; }
+.tx2-about-hero.tx-hero { margin-top: 16px; border-radius: 26px; padding: 46px 54px 44px; }
+.tx2-about-logo { margin-bottom: 30px; }
+.tx2-about-hero h1 {
+  font-size: clamp(2.4rem, 3.8vw, 3.4rem); line-height: 1.1;
+  max-width: 27ch; color: #fff;
+}
+.tx2-about-hero .tx-quote { margin-top: 18px; font-size: 1.02rem; line-height: 1.62; max-width: 56ch; }
+.tx2-about-numbers { margin-top: 36px; gap: clamp(32px, 4.5vw, 64px); }
+.tx2-about-numbers b { font-size: 2.05rem; line-height: 1.08; }
+.tx2-about-numbers small { font-size: 0.8rem; margin-top: 3px; }
+.tx2-about .section { margin-top: 64px; }
+.tx2-about .tx-cards { margin-top: 20px; gap: 16px; }
+.tx2-about .limit { border-radius: 20px; padding: 26px; }
+.tx2-about .limit b { font-size: 1rem; }
+.tx2-about .limit p { font-size: 0.92rem; line-height: 1.6; }
+.tx2-about h2.serif { font-size: clamp(1.7rem, 2.4vw, 2.15rem); margin-bottom: 22px; }
+.tx2-about .tx-timeline { display: grid; gap: 0; }
+.tx2-about .tx-step {
+  display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 18px;
+  align-items: center; padding: 16px 0; border-bottom: 1px solid var(--tx2-line);
+  font-size: 0.96rem; line-height: 1.6; color: var(--tx2-ink-2);
+}
+.tx2-about .tx-step .step-num {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--tx2-cream-2); border: 1px solid var(--tx2-line);
+  font-family: var(--tx2-serif); font-size: 1rem; color: var(--tx2-ink);
+}
+.tx2-about .tx-team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.tx2-about .tx-member {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 18px; border-radius: 16px; font-size: 0.92rem; font-weight: 600;
+}
+.tx2-about .tx-member .step-num {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(200, 230, 77, 0.3); font-family: var(--tx2-serif); color: var(--tx2-ink);
+}
+.tx2-about .tx-note { color: var(--tx2-muted); font-size: 0.9rem; margin-top: 18px; }
+
+/* ---------------------------------------------------------- AUTH */
+.tx2-auth .auth-wrap {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(28px, 4vw, 52px); align-items: stretch;
+  min-height: 0; padding-block: 34px 56px;
+}
+.tx2-auth .auth-card { border-radius: 24px; padding: 38px 44px 40px; }
+.tx2-auth .back-link { display: flex; width: fit-content; align-items: center; gap: 5px; font-size: 0.9rem; margin-bottom: 22px; }
+.tx2-auth .back-link .icon { width: 15px; height: 15px; }
+.tx2-auth .auth-card .kicker { margin-bottom: 0; }
+.tx2-auth .auth-card h1 { font-size: clamp(2rem, 2.8vw, 2.5rem); line-height: 1.12; margin: 10px 0 10px; }
+.tx2-auth .auth-card .lead { font-size: 1rem; line-height: 1.6; color: var(--tx2-muted); }
+.tx2-auth .auth-card form { gap: 17px; margin-top: 28px; }
+.tx2-auth .field { gap: 7px; font-size: 0.88rem; font-weight: 600; }
+.tx2-auth .field input, .tx2-auth .field select, .tx2-auth .select {
+  min-height: 50px; border-radius: 11px; padding: 9px 16px; font-size: 0.96rem;
+}
+.tx2-auth .check-row { display: inline-flex; align-items: center; gap: 9px; font-size: 0.92rem; }
+.tx2-auth .auth-card .hint { font-size: 0.9rem; }
+.tx2-auth .btn-block { width: 100%; min-height: 54px; border-radius: 999px; font-size: 1rem; }
+.tx2-auth .auth-or { margin-top: 4px; }
+.tx2-auth .auth-alt { margin-top: 24px; font-size: 0.93rem; }
+.tx2-auth .demo-box {
+  margin-top: 26px; border-radius: 18px; padding: 22px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.tx2-auth .demo-box p { font-size: 0.9rem; line-height: 1.58; margin-top: 5px; max-width: 38ch; }
+.tx2-auth .demo-creds { margin-top: 12px; display: grid; gap: 4px; font-size: 0.86rem; }
+.tx2-auth .demo-creds div { display: flex; gap: 10px; }
+.tx2-auth .demo-creds dt { color: var(--tx2-muted); min-width: 74px; }
+.tx2-auth .demo-creds dd { margin: 0; font-weight: 600; }
+.tx2-auth .demo-box .btn { flex-shrink: 0; min-height: 46px; padding: 0 22px; }
+.tx2-auth .auth-media.tx2-auth-panel {
+  border-radius: 24px; min-height: 560px; aspect-ratio: auto; max-height: none;
+}
+.tx2-auth-panel > img { opacity: 0.42; }
+.tx2-auth-panel-copy { padding: 40px 44px; width: 100%; box-sizing: border-box; }
+.tx2-auth-panel-stats { gap: 48px; }
+.tx2-auth-panel-stats b { font-size: 2.05rem; line-height: 1.08; }
+.tx2-auth-panel-stats small { font-size: 0.82rem; line-height: 1.5; margin-top: 3px; }
+
+/* ---------------------------------------------------------- responsive */
+@media (max-width: 1100px) {
+  #view-home .hero.tx2-hero { padding: 36px 40px; gap: 34px; }
+  .tx2-output-panel::before { width: 300px; height: 300px; }
+  .tx2-output-panel::after { inset-inline-start: 138px; }
+  .tx2-help-circle-a { width: 120px; height: 120px; }
+  .tx2-help-circle-b { width: 104px; height: 104px; }
+  .tx2-help-circle-c { display: none; }
+  .tx2-talk { grid-template-columns: minmax(0, 1fr); }
+  .tx2-talk-cards { grid-column: 1; grid-row: auto; }
+  .tx2-about .tx-team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  #view-home .hero.tx2-hero { grid-template-columns: minmax(0, 1fr); }
+  #view-home .hero-media.tx2-hero-media { min-height: 340px; }
+  #view-home .hero-float.tx2-hero-card { inset-inline-start: 18px; }
+  .tx2-field { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .tx2-outputs.panel-block { padding: 40px 30px; }
+  .tx2-output-panel { padding-inline-start: 0; text-align: center; min-height: 0; }
+  .tx2-output-panel::before { position: relative; inset-inline-start: auto; top: auto; transform: none; display: block; margin: 0 auto 30px; }
+  .tx2-output-panel::after { display: none; }
+  .tx2-output-panel > * { margin-inline: auto; }
+  .tx2-output-panel .tx2-check-list { justify-items: center; }
+  .tx2-output-panel .tx2-check-list li { text-align: start; }
+  .tx2-levels { padding: 38px 30px; }
+  .tx2-home .cta-band.tx2-cta { grid-template-columns: minmax(0, 1fr); padding: 38px 30px; }
+  .tx2-help-circle { display: none; }
+  .tx2-set-layout.set-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .tx2-set-rail.set-nav { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
+  .tx2-set-rail a { border-inline-start: 0; border-radius: 999px; padding: 8px 15px; }
+  .tx2-set-rail a.is-active { border-inline-start: 0; background: var(--tx2-ink); color: #fff; padding-inline-start: 15px; }
+  .tx2-set-rail-note { display: none; }
+  .tx2-auth .auth-wrap { grid-template-columns: minmax(0, 1fr); }
+  .tx2-auth .auth-media.tx2-auth-panel { min-height: 340px; }
+}
+@media (max-width: 720px) {
+  .tx2-home .section, .tx2-help .section { margin-top: 56px; }
+  #view-home .hero.tx2-hero { padding: 30px 24px; }
+  .tx2-hero-stats#hero-stats { flex-wrap: wrap; gap: 24px; }
+  .tx2-steps-grid#steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 18px; }
+  .tx2-steps-grid#steps::before { display: none; }
+  .tx2-field .feature-photos figure { height: 260px; }
+  .tx2-field .tx2-oa-card { position: relative; bottom: auto; width: 100%; margin-top: 16px; }
+  .tx2-field { padding-bottom: 0; }
+  .tx2-output-tab { padding: 9px 14px; font-size: 0.85rem; }
+  .tx2-output-panel::before { width: 260px; height: 260px; }
+  .tx2-stats-band { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+  .tx2-footer-grid { grid-template-columns: 1fr 1fr; gap: 34px; }
+  .tx2-help-head.page-head { padding-top: 36px; }
+  .tx2-help-topics, .tx2-talk-cards, .tx2-transparency .limits { grid-template-columns: minmax(0, 1fr); }
+  .tx2-talk { padding: 32px 26px; }
+  .tx2-set-section { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 32px 0; }
+  .tx2-settings .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .tx2-about-hero.tx-hero { padding: 34px 26px; }
+  .tx2-about .tx-team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tx2-auth .auth-card { padding: 28px 24px; }
+  .tx2-auth .demo-box { flex-direction: column; align-items: flex-start; }
+  .tx2-unsaved-bar.set-savebar { padding: 12px 16px; }
+  .toast.tx2-toast { inset-inline: 16px; bottom: 16px; text-align: center; }
+}
+
+/* =====================================================================
+   WORKSPACE PIXEL POLISH (Worker C): reference layout — nav, then a
+   full-bleed map + full-height right panel; no title bar / banner rows.
+   Step state classes on #view-workspace: .tx2-step-1/2/3, .tx2-has-results,
+   .tx2-show-config, .tx2-aoi-open (set by tx2SyncWorkspace in app.js).
+   ===================================================================== */
+#view-workspace { background: var(--tx2-dark); padding: 0 10px 10px; }
+#view-workspace > .container.tx2-ws-wrap { width: 100%; max-width: none; }
+#view-workspace .ws-grid.tx2-ws-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 29vw, 460px);
+  grid-template-areas: "map side"; grid-template-rows: minmax(0, 1fr);
+  gap: 12px; margin: 0; padding: 0; align-items: stretch;
+  height: calc(100dvh - 98px); min-height: 560px;
+}
+#view-workspace .tx2-map-card {
+  grid-area: map; position: relative; top: auto; height: 100%; min-height: 0;
+  padding: 0; border-radius: 20px; overflow: hidden;
+  background: #16211a; border: 1px solid var(--tx2-line-dark);
+}
+#view-workspace .tx2-map-wrap { position: absolute; inset: 0; border-radius: 20px; }
+#view-workspace #map { height: 100%; min-height: 100%; }
+
+/* right column: config panel and results panel share the slot */
+#view-workspace .ws-side.tx2-panel,
+#view-workspace .ws-results.tx2-results {
+  grid-area: side; height: 100%; max-height: none; min-height: 0; overflow-y: auto;
+  border-radius: 20px; padding: 20px; align-content: start;
+  scrollbar-width: thin; scrollbar-color: rgba(200, 230, 77, 0.4) transparent;
+}
+#view-workspace .ws-side.tx2-panel { display: grid; gap: 4px; }
+#view-workspace .ws-results.tx2-results { display: none; }
+#view-workspace.tx2-has-results:not(.tx2-show-config) .ws-side.tx2-panel { display: none; }
+#view-workspace.tx2-has-results:not(.tx2-show-config) .ws-results.tx2-results { display: grid; gap: 12px; }
+
+/* step gating: step 1 = upload + locked rows; step 2 = config cards */
+#view-workspace.tx2-step-1 #card-level,
+#view-workspace.tx2-step-1 #card-season,
+#view-workspace.tx2-step-1 #card-algorithm,
+#view-workspace.tx2-step-1 .tx2-samples-more { display: none; }
+#view-workspace:not(.tx2-step-1) .tx2-locked { display: none; }
+#view-workspace:not(.tx2-step-1):not(.tx2-aoi-open) #card-aoi { display: none; }
+#view-workspace .tx2-panel .card.tx2-card { padding: 14px 0 4px; }
+#view-workspace .tx2-panel .card.tx2-card:first-of-type { padding-top: 2px; }
+
+/* panel head */
+#view-workspace .tx2-panel-head { gap: 8px; padding-bottom: 4px; }
+#view-workspace .tx2-panel-title { font-size: 1.55rem; line-height: 1.1; }
+#view-workspace .tx2-mode-pill {
+  padding: 6px 13px; font-size: 0.8rem; font-weight: 600;
+  background: rgba(232, 179, 75, 0.14); color: var(--tx2-amber);
+  border: 1px solid rgba(232, 179, 75, 0.45);
+}
+#view-workspace .tx2-mode-pill.is-live {
+  background: rgba(255, 255, 255, 0.04); color: #dfe6d8; border-color: var(--tx2-line-dark);
+}
+#view-workspace .tx2-mode-pill.is-live i { background: var(--tx2-lime); box-shadow: 0 0 0 4px rgba(200, 230, 77, 0.2); }
+
+/* dropzone + icon fix (was lime-on-lime: .ws-side .dropzone .icon outranked
+   the disc rule, and the browse icon inherited the disc) */
+#view-workspace .tx2-dropzone { padding: 24px 18px 20px; gap: 8px; border-radius: 18px; }
+#view-workspace .tx2-dropzone > .tx2-upload-icon {
+  width: 26px; height: 26px; max-width: none; padding: 16px; box-sizing: content-box;
+  border-radius: 50%; background: var(--tx2-lime); color: var(--tx2-ink);
+  stroke-width: 2.2; box-shadow: 0 0 0 12px rgba(200, 230, 77, 0.13); margin-bottom: 8px;
+}
+#view-workspace .tx2-browse-btn { margin-top: 8px; padding: 11px 22px; border-radius: 12px; }
+#view-workspace .tx2-browse-btn .tx2-browse-icon {
+  width: 17px; height: 17px; max-width: none; padding: 0; background: none;
+  box-shadow: none; color: var(--tx2-ink); border-radius: 0;
+}
+#view-workspace .tx2-format-chips { margin-top: 10px; }
+#view-workspace .tx2-shapefile-note { font-size: 0.8rem; }
+#view-workspace .tx2-aoi-ways { margin-top: 2px; }
+#view-workspace .tx2-way-btn { padding: 15px 6px; gap: 7px; font-size: 0.86rem; }
+#view-workspace .tx2-locked { gap: 8px; padding-top: 12px; }
+#view-workspace .tx2-locked-row { padding: 14px 16px; opacity: 0.75; }
+#view-workspace .tx2-locked-row .tx2-chev { margin-inline-start: auto; width: 16px; height: 16px; }
+#view-workspace .tx2-locked-head small { display: inline-flex; align-items: center; gap: 5px; }
+#view-workspace .tx2-lock-icon { width: 13px; height: 13px; }
+
+/* discreet feature drawers */
+#view-workspace .tx2-more { margin-top: 10px; }
+#view-workspace .tx2-more > summary {
+  cursor: pointer; color: var(--tx2-muted-dark); font-size: 0.8rem; font-weight: 600;
+  padding: 6px 2px; list-style: none;
+}
+#view-workspace .tx2-more > summary::-webkit-details-marker { display: none; }
+#view-workspace .tx2-more > summary::after { content: " +"; color: var(--tx2-lime); }
+#view-workspace .tx2-more[open] > summary::after { content: " \2212"; }
+#view-workspace .tx2-more-body { display: grid; gap: 10px; padding: 8px 0 4px; }
+#view-workspace .tx2-more-body .btn { justify-content: center; }
+
+/* config cards */
+#view-workspace .tx2-config-cards { gap: 10px; padding-top: 12px; }
+#view-workspace .tx2-card-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px;
+}
+#view-workspace .tx2-card-head .card-title { margin-bottom: 0; }
+#view-workspace .tx2-compare-link {
+  background: none; border: 0; cursor: pointer; padding: 2px 0;
+  color: var(--tx2-lime); font-size: 0.86rem; font-weight: 600; white-space: nowrap;
+}
+#view-workspace .tx2-compare-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+#view-workspace #level-hint { font-size: 0.8rem; margin-top: 8px; }
+#view-workspace .level-btn { padding: 13px 16px; text-align: start; }
+#view-workspace #season-tabs.tx2-season-pills {
+  display: flex; flex-wrap: wrap; gap: 8px; background: none; border: 0; padding: 0;
+}
+#view-workspace #season-tabs .tab {
+  flex: 1 1 30%; min-height: 42px; border-radius: 12px; padding: 8px 10px;
+  background: var(--tx2-card); border: 1px solid var(--tx2-line-dark); color: #dfe6d8; font-size: 0.88rem;
+}
+#view-workspace #season-tabs .tab.is-on { background: var(--tx2-lime); border-color: var(--tx2-lime); color: var(--tx2-ink); }
+#view-workspace #season-period, #view-workspace #season-competing { font-size: 0.8rem; margin-top: 8px; }
+#view-workspace #algorithm-select { min-height: 52px; border-radius: 14px; font-weight: 600; }
+#view-workspace .tx2-scenes { margin-top: 12px; padding: 14px 10px; }
+#view-workspace .tx2-scenes > span { display: grid; gap: 1px; justify-items: center; }
+#view-workspace .tx2-train-note { display: flex; gap: 7px; align-items: baseline; }
+#view-workspace .tx2-train-note::before { content: "\24D8"; color: var(--tx2-lime); }
+#view-workspace #card-algorithm .btn-ghost { margin-top: 10px; }
+#view-workspace .param-row { padding: 6px 0; }
+
+/* run actions sticky at panel foot */
+#view-workspace .tx2-ws-actions {
+  position: sticky; bottom: -20px; z-index: 5; display: grid; gap: 8px;
+  grid-template-columns: minmax(0, 1fr); padding: 16px 0 20px; margin-top: 8px;
+  background: linear-gradient(180deg, transparent, var(--tx2-panel) 30%);
+}
+#view-workspace #run-btn { width: 100%; min-height: 58px; font-size: 1.02rem; }
+#view-workspace #run-btn .icon { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+#view-workspace .tx2-ws-actions .btn-ghost { min-height: 42px; font-size: 0.88rem; }
+#view-workspace .tx2-back-results:not([hidden]) { display: block; }
+
+/* ---- map chrome ---- */
+#view-workspace .tx2-map-search {
+  position: absolute; z-index: 1240; top: 14px; inset-inline-start: 14px;
+  width: min(390px, calc(100% - 260px)); min-height: 50px;
+}
+#view-workspace .tx2-map-drawtools {
+  position: absolute; z-index: 1240; top: 14px; inset-inline-start: min(418px, calc(100% - 240px));
+  display: grid; gap: 8px; justify-items: start;
+}
+#view-workspace .tx2-map-drawtools .seg { border-radius: 14px; }
+#view-workspace #draw-tools button { min-width: 44px; min-height: 42px; }
+#view-workspace #draw-tools .icon { width: 19px; height: 19px; }
+#view-workspace .tx2-aoi-tabs {
+  display: flex; gap: 2px; padding: 3px; margin: 0; border-radius: 999px;
+  background: var(--tx2-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid var(--tx2-line-dark); box-shadow: var(--tx2-shadow);
+}
+#view-workspace .tx2-aoi-tabs .tab {
+  min-height: 28px; padding: 4px 12px; font-size: 0.74rem; border-radius: 999px; color: #c9d4c6;
+}
+#view-workspace .tx2-aoi-tabs .tab.is-on { background: var(--tx2-lime); color: var(--tx2-ink); }
+#view-workspace.tx2-has-results:not(.tx2-show-config) .tx2-map-search,
+#view-workspace.tx2-has-results:not(.tx2-show-config) .tx2-map-drawtools { display: none; }
+
+/* results title bar over the map (reference step 3) */
+#view-workspace .tx2-results-bar {
+  position: absolute; z-index: 1250; top: 14px; inset-inline: 14px;
+  display: none; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 12px 18px; border-radius: 18px; color: #fff;
+  background: var(--tx2-glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid var(--tx2-line-dark); box-shadow: var(--tx2-shadow);
+}
+#view-workspace.tx2-has-results:not(.tx2-show-config) .tx2-results-bar { display: flex; }
+#view-workspace .tx2-results-title { font-family: var(--tx2-serif); font-size: 1.35rem; color: #fff; line-height: 1.15; }
+[dir="rtl"] #view-workspace .tx2-results-title { font-family: var(--font); }
+#view-workspace .tx2-results-meta { color: var(--tx2-muted-dark); font-size: 0.83rem; margin-top: 2px; }
+#view-workspace .tx2-layer-tabs { flex-wrap: wrap; justify-content: flex-end; }
+#view-workspace .tx2-layer-tabs .seg button { padding: 8px 15px; font-size: 0.87rem; }
+#view-workspace .tx2-layer-tabs .tx2-layer-minor { opacity: 0.72; font-size: 0.78rem; padding: 8px 10px; }
+#view-workspace .tx2-layer-tabs .tx2-layer-minor.is-on { opacity: 1; }
+
+/* preview honesty: slim overlay pill, never pushes layout */
+#view-workspace .tx2-preview-note {
+  position: absolute; z-index: 1230; top: 76px; inset-inline-start: 50%;
+  transform: translateX(-50%); margin: 0; max-width: min(720px, calc(100% - 40px));
+  padding: 8px 16px; border-radius: 999px; font-size: 0.78rem; line-height: 1.45;
+  align-items: center; pointer-events: none; text-align: center;
+  background: rgba(58, 44, 12, 0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+[dir="rtl"] #view-workspace .tx2-preview-note { transform: translateX(50%); }
+#view-workspace .tx2-preview-note[hidden] { display: none; }
+#view-workspace.tx2-has-results:not(.tx2-show-config) .tx2-preview-note { top: 104px; }
+#view-workspace .tx2-located-toast { top: 14px; z-index: 1260; }
+#view-workspace.tx2-has-results .tx2-located-toast { display: none; }
+
+/* zoom + basemap/utility: vertical stack on the inline-end edge (reference),
+   clear of the legend on the opposite side */
+#view-workspace .leaflet-top.leaflet-left { left: auto; right: 14px; top: 118px; }
+[dir="rtl"] #view-workspace .leaflet-top.leaflet-left { right: auto; left: 14px; }
+#view-workspace .leaflet-control-zoom { margin: 0; border-radius: 14px !important; }
+#view-workspace .leaflet-control-zoom a { width: 42px; height: 40px; line-height: 40px; font-size: 18px; }
+#view-workspace .tx2-map-toolbar {
+  position: absolute; z-index: 1100; inset-inline: auto; inset-inline-end: 14px;
+  top: 212px; bottom: auto; display: grid; gap: 8px; justify-items: end; pointer-events: none;
+}
+#view-workspace .tx2-map-toolbar .map-tools { position: static; display: block; }
+#view-workspace .tx2-map-toolbar .seg-icons {
+  display: grid; gap: 2px; padding: 5px; border-radius: 14px;
+}
+#view-workspace .tx2-map-toolbar .seg-icons button { min-width: 40px; min-height: 38px; border-radius: 10px; }
+#view-workspace .map-coords { top: auto; bottom: 30px; inset-inline-end: 14px; z-index: 1100; }
+#view-workspace .leaflet-control-attribution { font-size: 10px; }
+
+/* legend bottom inline-start with opacity inside; nothing overlaps it */
+#view-workspace .tx2-legend-card {
+  position: absolute; z-index: 1200; inset-inline-start: 14px; bottom: 14px;
+  width: min(272px, calc(100% - 28px)); max-height: calc(100% - 150px);
+}
+#view-workspace .tx2-opacity-row .opacity { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; }
+#view-workspace .tx2-opacity-row input[type="range"] { accent-color: var(--tx2-lime); }
+
+/* season timeline bottom centre of the map (reference step 3) */
+#view-workspace .tx2-season-window {
+  position: absolute; z-index: 1200; bottom: 14px; inset-inline-start: 50%;
+  transform: translateX(-50%); width: min(780px, calc(100% - 360px));
+  background: var(--tx2-glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-radius: 18px; padding: 12px 18px; box-shadow: var(--tx2-shadow);
+}
+[dir="rtl"] #view-workspace .tx2-season-window { transform: translateX(50%); }
+#view-workspace .tx2-season-window[hidden] { display: none; }
+
+/* ---- results panel ---- */
+#view-workspace .tx2-results-top { display: grid; gap: 10px; }
+#view-workspace .tx2-results-top[hidden] { display: none; }
+#view-workspace .tx2-new-analysis {
+  margin-inline-start: auto; flex-shrink: 0; cursor: pointer;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--tx2-line-dark);
+  color: #fff; border-radius: 12px; padding: 9px 14px; font-weight: 600; font-size: 0.86rem;
+}
+#view-workspace .tx2-new-analysis:hover { border-color: rgba(200, 230, 77, 0.55); color: var(--tx2-lime); }
+#view-workspace .tx2-level-toggle {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--tx2-line-dark);
+}
+#view-workspace .tx2-level-toggle button {
+  border: 0; background: transparent; cursor: pointer; border-radius: 999px; padding: 9px 10px;
+  color: #c9d4c6; font-weight: 600; font-size: 0.9rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+#view-workspace .tx2-level-toggle button small {
+  background: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 1px 8px; font-size: 0.74rem;
+}
+#view-workspace .tx2-level-toggle button.is-on { background: var(--tx2-lime); color: var(--tx2-ink); }
+#view-workspace .tx2-level-toggle button.is-on small { background: rgba(20, 32, 26, 0.16); }
+#view-workspace .tx2-kpi-card { padding: 13px 14px; }
+#view-workspace .tx2-kpi-card b { font-size: 1.45rem; overflow-wrap: anywhere; }
+#view-workspace .results-head { margin: 0; }
+#view-workspace .results-run { font-size: 0.8rem; margin: 0; }
+#view-workspace .tx2-distribution-head .sub-title { font-size: 1rem; color: #fff; }
+
+/* distribution: reference bar rows built from the class table */
+#view-workspace .tx2-dist-wrap { border: 0; background: transparent; overflow: visible; }
+#view-workspace #class-table { width: 100%; }
+#view-workspace #class-table thead { display: none; }
+#view-workspace #class-table tbody tr {
+  display: grid; grid-template-columns: minmax(104px, 1.05fr) minmax(90px, 1fr) 62px;
+  align-items: center; gap: 10px; padding: 4px 2px;
+}
+#view-workspace #class-table td { border: 0; padding: 2px 0; font-size: 0.86rem; }
+#view-workspace #class-table td:nth-child(1) { order: 1; }
+#view-workspace #class-table td:nth-child(4) {
+  order: 2; display: grid; grid-template-columns: minmax(44px, 1fr) 46px;
+  align-items: center; gap: 8px; text-align: end; font-weight: 600; color: #fff;
+}
+#view-workspace #class-table td:nth-child(4) .bar { order: -1; min-width: 0; height: 7px; }
+#view-workspace #class-table td:nth-child(2) { order: 3; text-align: end; color: var(--tx2-muted-dark); }
+#view-workspace #class-table td:nth-child(3) { display: none; }
+#view-workspace .tx2-results[data-unit="ha"] #class-table td:nth-child(2),
+#view-workspace .tx2-results[data-unit="km2"] #class-table td:nth-child(2) { display: none; }
+#view-workspace .tx2-results[data-unit="ha"] #class-table td:nth-child(3),
+#view-workspace .tx2-results[data-unit="km2"] #class-table td:nth-child(3) {
+  display: block; order: 3; text-align: end; color: var(--tx2-muted-dark);
+}
+/* live accuracy columns: fall back to a real table */
+#view-workspace #class-table tbody tr:has(td:nth-child(5)) { display: table-row; }
+#view-workspace #class-table:has(td:nth-child(5)) thead { display: table-header-group; }
+#view-workspace #class-table:has(td:nth-child(5)) td:nth-child(3) { display: table-cell; }
+#view-workspace #class-table tfoot td { border-top: 1px solid var(--tx2-line-dark); padding-top: 8px; font-size: 0.84rem; }
+
+/* donut + confusion side by side */
+#view-workspace .tx2-accuracy-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch;
+}
+#view-workspace .tx2-accuracy-card { padding: 15px; }
+#view-workspace .tx2-accuracy-card .sub-title,
+#view-workspace #confusion-wrap .sub-title { font-size: 0.92rem; margin: 0 0 8px; color: #fff; }
+#view-workspace .tx2-donut svg { width: min(100%, 148px); }
+#view-workspace #confusion-wrap {
+  background: var(--tx2-card); border: 1px solid var(--tx2-line-dark);
+  border-radius: 18px; padding: 15px; min-width: 0;
+}
+#view-workspace #confusion-wrap[hidden] { display: none; }
+#view-workspace #confusion-table { font-size: 0.66rem; }
+#view-workspace #confusion-table th, #view-workspace #confusion-table td { padding: 2px 3px; }
+#view-workspace #confusion-table th.rowhead { max-width: 54px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#view-workspace #confusion-caption { font-size: 0.74rem; margin-top: 8px; }
+
+/* exports: CSV / GeoTIFF / Print report row (reference) */
+#view-workspace .tx2-export-row {
+  display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 9px; margin-top: 2px;
+}
+#view-workspace .tx2-export-row .btn {
+  min-height: 52px; border-radius: 14px; justify-content: center; gap: 8px; font-weight: 700;
+}
+#view-workspace .tx2-export-row .icon { width: 17px; height: 17px; }
+#view-workspace .tx2-export-more { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+#view-workspace .tx2-export-more .select { width: auto; min-height: 40px; }
+#view-workspace .tx2-results .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 4px; }
+#view-workspace .tx2-results .stat-card { padding: 12px 14px; }
+#view-workspace .tx2-results .stat-card b { font-size: 1.25rem; }
+
+/* ---- responsive ---- */
+@media (max-width: 1180px) {
+  #view-workspace .tx2-season-window { width: min(680px, calc(100% - 330px)); }
+  #view-workspace .tx2-map-search { width: min(330px, calc(100% - 250px)); }
+  #view-workspace .tx2-map-drawtools { inset-inline-start: min(358px, calc(100% - 240px)); }
+}
+@media (max-width: 980px) {
+  #view-workspace .ws-grid.tx2-ws-grid {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "side";
+    grid-template-rows: 62vh auto; height: auto; min-height: 0;
+  }
+  #view-workspace .tx2-map-card { height: 62vh; min-height: 420px; }
+  #view-workspace .ws-side.tx2-panel, #view-workspace .ws-results.tx2-results {
+    height: auto; overflow: visible;
+  }
+  #view-workspace.tx2-has-results:not(.tx2-show-config) .ws-side.tx2-panel { display: grid; }
+  #view-workspace.tx2-has-results .ws-results.tx2-results { display: grid; gap: 12px; }
+  #view-workspace .tx2-season-window { width: calc(100% - 28px); }
+  #view-workspace .tx2-legend-card { bottom: 96px; max-height: 44%; }
+  #view-workspace .tx2-map-search { width: calc(100% - 28px); }
+  #view-workspace .tx2-map-drawtools { inset-inline-start: 14px; top: 76px; }
+  #view-workspace .tx2-preview-note { top: auto; bottom: 96px; }
+}
+@media (max-width: 640px) {
+  #view-workspace .tx2-accuracy-grid, #view-workspace .tx2-export-row { grid-template-columns: minmax(0, 1fr); }
+  #view-workspace .tx2-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #view-workspace .tx2-kpi-card b { font-size: 1.05rem; }
+  #view-workspace #class-table tbody tr { grid-template-columns: minmax(88px, 1fr) minmax(76px, 1fr) 52px; }
+}
+
+/* ---- print: report only, table restored ---- */
+@media print {
+  #view-workspace { padding: 0; }
+  #view-workspace .ws-grid.tx2-ws-grid { display: block; height: auto; }
+  #view-workspace .tx2-map-card { height: auto; }
+  #view-workspace .ws-results.tx2-results { display: block !important; height: auto; overflow: visible; }
+  #view-workspace .tx2-results-bar, #view-workspace .tx2-preview-note,
+  #view-workspace .tx2-legend-card, #view-workspace .tx2-season-window,
+  #view-workspace .tx2-map-toolbar, #view-workspace .tx2-results-top,
+  #view-workspace .tx2-export-row, #view-workspace .tx2-export-more { display: none !important; }
+  #view-workspace #class-table thead { display: table-header-group; }
+  #view-workspace #class-table tbody tr { display: table-row; }
+  #view-workspace #class-table td:nth-child(3) { display: table-cell; }
+}
+
+/* =====================================================================
+   TX3-IDENTITY-ANIM — Worker A: TerraX identity lockup + motion system.
+   Identity: poster wordmark (navy #0a2a6b -> green gradient, bold italic,
+   leaf sprouting from the X, swoosh arc above), subtitle
+   "AI-Powered Land & Crop Intelligence", tagline pill green->navy
+   "Smarter Earth. Smarter Agriculture." Dark variant = white Terra +
+   lime/green X (nav/footer); light variant = navy Terra + green X
+   (auth/about on a white identity plate, settings plain).
+   Motion: transform/opacity only (FAQ height is WAAPI in app.js).
+   Everything entrance-like is gated on html.tx3-anim, which the JS
+   module adds only when motion is allowed — so with JS off, IO
+   missing, prefers-reduced-motion, ?noanim=1 or localStorage
+   tx3_noanim=1, all content is simply visible. Kill switch at the end.
+   ===================================================================== */
+
+/* ---------------------------------------------------------- identity */
+.tx3-logo { display: inline-flex; align-items: center; direction: ltr; }
+.tx3-logo-svg { display: block; width: 100%; height: auto; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+a.brand:hover .tx3-logo-svg, a.brand:focus-visible .tx3-logo-svg { transform: scale(1.035); }
+.tx2-logo-nav.tx3-logo { width: 134px; flex-shrink: 0; }
+.tx3-logo--stack, .tx3-logo--plate { display: grid; justify-items: start; gap: 7px; }
+.tx2-logo-footer.tx3-logo { width: 186px; }
+.tx3-logo--plate {
+  width: min(318px, 86vw); padding: 18px 20px 16px; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 18px 44px rgba(7, 20, 16, 0.28), inset 0 0 0 1px rgba(10, 42, 107, 0.08);
+}
+.tx3-logo--settings { width: 152px; margin-bottom: 14px; }
+.tx3-brand-copy { display: grid; justify-items: start; gap: 7px; width: 100%; }
+.tx3-subtitle {
+  color: #0a2a6b; font-size: 0.86rem; font-weight: 700; font-style: italic;
+  letter-spacing: 0.01em; line-height: 1.3;
+}
+.tx3-subtitle--dark { color: rgba(238, 242, 230, 0.88); }
+.tx3-tagline-pill {
+  display: inline-flex; align-items: center; width: fit-content; max-width: 100%;
+  padding: 0.42em 1.05em; border-radius: 999px; color: #fff;
+  background: linear-gradient(90deg, #3da35d 0%, #0a7a6b 48%, #0a2a6b 100%);
+  font-size: 0.82rem; font-weight: 700; font-style: italic; line-height: 1.35;
+  box-shadow: 0 8px 20px rgba(10, 122, 107, 0.35);
+}
+[dir="rtl"] .tx3-tagline-pill { background: linear-gradient(-90deg, #3da35d 0%, #0a7a6b 48%, #0a2a6b 100%); }
+@media (max-width: 640px) {
+  .tx2-logo-nav.tx3-logo { width: 112px; }
+  .tx3-logo--plate { padding: 14px 16px 13px; }
+  .tx3-subtitle { font-size: 0.8rem; }
+  .tx3-tagline-pill { font-size: 0.76rem; }
+}
+/* print report header logo (injected into #report-head by the JS module) */
+.report-head .tx3-report-logo { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; direction: ltr; }
+.report-head .tx3-report-logo svg { width: 150px; height: auto; display: block; }
+.report-head .tx3-report-logo .tx3-subtitle { font-size: 10pt; }
+.report-head .tx3-report-logo .tx3-tagline-pill { font-size: 8.5pt; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---------------------------------------------------------- keyframes */
+@keyframes tx3-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes tx3-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tx3-view-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes tx3-hero-media { from { opacity: 0; transform: translateY(20px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes tx3-kenburns { from { transform: scale(1.07); } to { transform: scale(1.16); } }
+@keyframes tx3-float { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+@keyframes tx3-pop { 0% { transform: scale(0.92); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes tx3-slide-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes tx3-bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes tx3-donut-in { from { opacity: 0; transform: scale(0.9) rotate(-6deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
+@keyframes tx3-drop-pulse {
+  from { transform: scale(1); box-shadow: 0 0 0 0 rgba(200, 230, 77, 0.45); }
+  to { transform: scale(1.015); box-shadow: 0 0 0 7px rgba(200, 230, 77, 0); }
+}
+@keyframes tx3-dialog-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* ------------------------------------------------- reveal (fail-visible)
+   .reveal is visible by default now; the JS module adds .tx3-pre only to
+   below-the-fold nodes while motion is enabled, then .tx3-in on intersect. */
+.reveal { opacity: 1; transform: none; }
+html.tx3-anim .tx3-pre { opacity: 0; transform: translateY(22px); transition: none; }
+html.tx3-anim .tx3-in {
+  opacity: 1; transform: translateY(0);
+  transition: opacity 0.7s ease var(--tx3-delay, 0ms), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--tx3-delay, 0ms);
+}
+
+/* ---------------------------------------------------------- view change */
+html.tx3-anim .view.is-on { animation: tx3-view-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+html.tx3-anim dialog[open] { animation: tx3-dialog-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+html.tx3-anim dialog[open]::backdrop { animation: tx3-fade 0.3s ease both; }
+
+/* ---------------------------------------------------------- hero */
+html.tx3-anim .tx2-hero-copy > * { animation: tx3-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+html.tx3-anim .tx2-hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
+html.tx3-anim .tx2-hero-copy > *:nth-child(2) { animation-delay: 0.14s; }
+html.tx3-anim .tx2-hero-copy > *:nth-child(3) { animation-delay: 0.24s; }
+html.tx3-anim .tx2-hero-copy > *:nth-child(4) { animation-delay: 0.34s; }
+html.tx3-anim .tx2-hero-copy > *:nth-child(5) { animation-delay: 0.46s; }
+html.tx3-anim .tx2-hero-copy > *:nth-child(6) { animation-delay: 0.56s; }
+html.tx3-anim .tx2-hero-stat { animation: tx3-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+html.tx3-anim .tx2-hero-stat:nth-child(1) { animation-delay: 0.52s; }
+html.tx3-anim .tx2-hero-stat:nth-child(2) { animation-delay: 0.62s; }
+html.tx3-anim .tx2-hero-stat:nth-child(3) { animation-delay: 0.72s; }
+html.tx3-anim .tx2-hero-media { animation: tx3-hero-media 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s both; }
+html.tx3-anim .tx2-hero-media > img {
+  animation: tx3-kenburns 22s ease-in-out infinite alternate;
+  translate: 0 var(--tx3-py, 0px); will-change: transform;
+}
+html.tx3-anim .tx2-hero-card { animation: tx3-float 5.5s ease-in-out 1.2s infinite alternate; will-change: transform; }
+html.tx3-anim .tx3-logo--plate { animation: tx3-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* ---------------------------------------------------------- nav pill */
+#nav-links { position: relative; }
+.tx3-nav-pill {
+  position: absolute; top: 0; left: 0; width: 0; height: 0; border-radius: 999px;
+  background: rgba(200, 230, 77, 0.16); box-shadow: inset 0 0 0 1px rgba(200, 230, 77, 0.28);
+  pointer-events: none; z-index: 0; opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+}
+.tx3-nav-pill.tx3-pill-init { transition: none; }
+#nav-links a { position: relative; z-index: 1; transition: color 0.25s ease, background-color 0.25s ease, transform 0.18s ease; }
+#nav-links a:active { transform: scale(0.96); }
+html.tx3-anim #nav-links a.is-active, html.tx3-anim #nav-links a.active,
+html.tx3-anim #nav-links a[aria-current] { background: transparent; }
+
+/* ---------------------------------------------- buttons / tabs / cards */
+.btn, .tx2-btn, .round-btn, .lang-btn, .tab, .tx2-output-tab, .tx2-tab,
+.seg button, .legend-item, .set-nav a, .tx2-way-btn, .tx2-browse-btn {
+  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+}
+@media (hover: hover) {
+  .btn:not([disabled]):hover, .tx2-btn:not([disabled]):hover, .round-btn:hover,
+  .lang-btn:hover, .tx2-output-tab:hover, .tx2-way-btn:hover { transform: translateY(-1px); }
+  .tx2-step-card, .tx2-level-card, .limit, .tx2-talk-card, .algo-card,
+  .tx2-kpi-card, .stat-card, .tx2-accuracy-card, .feature-grid > * {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, opacity 0.7s ease;
+  }
+  .tx2-step-card:hover, .tx2-level-card:hover, .limit:hover, .tx2-talk-card:hover,
+  .algo-card:hover, .tx2-kpi-card:hover, .stat-card:hover, .feature-grid > *:hover {
+    transform: translateY(-4px); box-shadow: 0 16px 36px rgba(10, 21, 16, 0.16);
+  }
+}
+.btn:not([disabled]):active, .tx2-btn:not([disabled]):active, .round-btn:active,
+.lang-btn:active, .tab:active, .tx2-output-tab:active, .seg button:active,
+.tx2-way-btn:active { transform: scale(0.97); }
+html.tx3-anim .tab.is-on, html.tx3-anim .tx2-output-tab.is-on,
+html.tx3-anim .seg button.is-on { animation: tx3-pop 0.32s ease both; }
+
+/* ---------------------------------------------------------- outputs tab */
+html.tx3-anim #tx2-output-panel > * { animation: tx3-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+html.tx3-anim #tx2-output-panel > *:nth-child(2) { animation-delay: 0.06s; }
+html.tx3-anim #tx2-output-panel > *:nth-child(3) { animation-delay: 0.12s; }
+html.tx3-anim #tx2-output-panel > *:nth-child(4) { animation-delay: 0.18s; }
+html.tx3-anim #tx2-output-panel > *:nth-child(5) { animation-delay: 0.24s; }
+html.tx3-anim #tx2-output-panel > *:nth-child(6) { animation-delay: 0.3s; }
+html.tx3-anim .tabpanel.is-on { animation: tx3-view-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+html.tx3-anim #carousel-stage .slide { transition: opacity 0.8s ease, transform 0.8s ease; transform: scale(1.04); }
+html.tx3-anim #carousel-stage .slide.is-on { transform: scale(1); }
+
+/* ---------------------------------------------------------- toast / bars */
+.toast.tx2-toast {
+  transform: translateY(20px) scale(0.96);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 1.35, 0.3, 1);
+}
+.toast.tx2-toast.is-on { transform: translateY(0) scale(1); }
+html.tx3-anim #tx2-unsaved-bar:not([hidden]) { animation: tx3-slide-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+#tx2-progress i { transition: background-color 0.4s ease, transform 0.4s ease, opacity 0.4s ease; }
+html.tx3-anim #tx2-progress i.is-on { animation: tx3-pop 0.45s ease both; }
+.run-progress-bar i { transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+html.tx3-anim .tx3-step-in .tx2-panel-head,
+html.tx3-anim .tx3-step-in .tx2-card { animation: tx3-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+html.tx3-anim .tx3-step-in .tx2-card:nth-of-type(2) { animation-delay: 0.07s; }
+html.tx3-anim .tx3-step-in .tx2-card:nth-of-type(3) { animation-delay: 0.14s; }
+html.tx3-anim .tx3-step-in .tx2-card:nth-of-type(4) { animation-delay: 0.21s; }
+
+/* ---------------------------------------------------------- dropzone */
+.dropzone { transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.25s ease; }
+html.tx3-anim .dropzone.is-over, html.tx3-anim .dropzone.tx3-dragover {
+  animation: tx3-drop-pulse 0.8s ease-in-out infinite alternate;
+}
+
+/* ---------------------------------------------------------- FAQ */
+.faq summary::after, #about-steps summary::after { transition: transform 0.3s ease, background-color 0.25s ease, color 0.25s ease; }
+.faq details[open] summary::after, #about-steps details[open] summary::after { transform: rotate(180deg); }
+
+/* ------------------------------------------- results: bars/donut/legend
+   Triggered by .tx3-results-in on the results container (JS module adds
+   it when results are visible; coordinators may add it manually too).
+   Bars are .bar > i (width set inline by app.js) and generic .bar-fill. */
+html.tx3-anim .tx3-results-in .bar i, html.tx3-anim .tx3-results-in .bar-fill {
+  transform-origin: left center; animation: tx3-bar-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+[dir="rtl"] html.tx3-anim .tx3-results-in .bar i,
+html[dir="rtl"].tx3-anim .tx3-results-in .bar i,
+html[dir="rtl"].tx3-anim .tx3-results-in .bar-fill { transform-origin: right center; }
+html.tx3-anim .tx3-results-in tbody tr:nth-child(2) .bar i { animation-delay: 0.06s; }
+html.tx3-anim .tx3-results-in tbody tr:nth-child(3) .bar i { animation-delay: 0.12s; }
+html.tx3-anim .tx3-results-in tbody tr:nth-child(4) .bar i { animation-delay: 0.18s; }
+html.tx3-anim .tx3-results-in tbody tr:nth-child(5) .bar i { animation-delay: 0.24s; }
+html.tx3-anim .tx3-results-in tbody tr:nth-child(6) .bar i { animation-delay: 0.3s; }
+html.tx3-anim .tx3-results-in tbody tr:nth-child(7) .bar i { animation-delay: 0.36s; }
+html.tx3-anim .tx3-results-in tbody tr:nth-child(8) .bar i { animation-delay: 0.42s; }
+html.tx3-anim .tx3-results-in .donut svg path {
+  transform-box: fill-box; transform-origin: center;
+  animation: tx3-donut-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+html.tx3-anim .tx3-results-in .donut svg path:nth-child(2) { animation-delay: 0.08s; }
+html.tx3-anim .tx3-results-in .donut svg path:nth-child(3) { animation-delay: 0.16s; }
+html.tx3-anim .tx3-results-in .donut svg path:nth-child(4) { animation-delay: 0.24s; }
+html.tx3-anim .tx3-results-in .donut svg path:nth-child(5) { animation-delay: 0.32s; }
+html.tx3-anim .tx3-results-in .donut svg path:nth-child(6) { animation-delay: 0.4s; }
+html.tx3-anim .tx3-results-in .tx2-kpi-card, html.tx3-anim .tx3-results-in .stat-card,
+html.tx3-anim .tx3-results-in .tx2-accuracy-card {
+  animation: tx3-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+html.tx3-anim .tx3-results-in .tx2-kpi-card:nth-child(2),
+html.tx3-anim .tx3-results-in .stat-card:nth-child(2) { animation-delay: 0.08s; }
+html.tx3-anim .tx3-results-in .tx2-kpi-card:nth-child(3),
+html.tx3-anim .tx3-results-in .stat-card:nth-child(3) { animation-delay: 0.16s; }
+html.tx3-anim .tx3-results-in .tx2-kpi-card:nth-child(4),
+html.tx3-anim .tx3-results-in .stat-card:nth-child(4) { animation-delay: 0.24s; }
+html.tx3-anim .tx3-legend-in .legend-item { animation: tx3-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+html.tx3-anim .tx3-legend-in .legend-item:nth-child(2) { animation-delay: 0.05s; }
+html.tx3-anim .tx3-legend-in .legend-item:nth-child(3) { animation-delay: 0.1s; }
+html.tx3-anim .tx3-legend-in .legend-item:nth-child(4) { animation-delay: 0.15s; }
+html.tx3-anim .tx3-legend-in .legend-item:nth-child(5) { animation-delay: 0.2s; }
+html.tx3-anim .tx3-legend-in .legend-item:nth-child(6) { animation-delay: 0.25s; }
+html.tx3-anim .tx3-legend-in .legend-item:nth-child(7) { animation-delay: 0.3s; }
+html.tx3-anim .tx3-legend-in .legend-item:nth-child(8) { animation-delay: 0.35s; }
+
+/* ---------------------------------------------------------- kill switch
+   ?noanim=1 / localStorage tx3_noanim=1 (JS adds .tx3-noanim) and
+   prefers-reduced-motion: no animation, no transition, all visible. */
+html.tx3-noanim *, html.tx3-noanim *::before, html.tx3-noanim *::after {
+  animation: none !important; transition: none !important;
+}
+html.tx3-noanim .reveal, html.tx3-noanim .tx3-pre { opacity: 1 !important; transform: none !important; }
+html.tx3-noanim .tx2-hero-media > img { translate: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .tx3-pre { opacity: 1 !important; transform: none !important; }
+  .tx2-hero-media > img { translate: none; }
+  .tx3-nav-pill { transition: none; }
+}
+@media print {
+  .tx3-nav-pill { display: none !important; }
+  .view.is-on, .tx2-hero-copy > *, .tx2-hero-media, .tx2-hero-card { animation: none !important; }
+}
+/* /TX3-IDENTITY-ANIM */
+
+/* workspace polish refinements (from screenshot pass) */
+#view-workspace #gee-badge { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; border: 0; }
+#view-workspace .ws-side.tx2-panel, #view-workspace .ws-results.tx2-results { padding: 18px; }
+#view-workspace .tx2-panel-title { font-size: 1.45rem; }
+#view-workspace .tx2-dropzone { padding: 18px 16px 16px; gap: 6px; }
+#view-workspace .tx2-dropzone > .tx2-upload-icon { padding: 14px; margin-bottom: 6px; }
+#view-workspace .tx2-browse-btn { margin-top: 6px; padding: 10px 20px; }
+#view-workspace .tx2-format-chips { margin-top: 8px; }
+#view-workspace .tx2-more { margin-top: 6px; }
+#view-workspace .tx2-more > summary { font-size: 0.76rem; padding: 4px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-workspace .tx2-way-btn { padding: 12px 6px; }
+#view-workspace .tx2-locked { padding-top: 10px; gap: 7px; }
+#view-workspace .tx2-locked-row { padding: 12px 16px; }
+#view-workspace .tx2-panel .card.tx2-card { padding: 10px 0 2px; }
+#view-workspace .tx2-config-cards { padding-top: 10px; gap: 8px; }
+#view-workspace .tx2-file-card { padding: 12px 14px; }
+#view-workspace .tx2-located-card { padding: 10px 14px; }
+#view-workspace .level-btn { padding: 11px 14px; }
+#view-workspace #level-hint { margin-top: 6px; font-size: 0.78rem; }
+#view-workspace #season-tabs .tab { flex-basis: 22%; min-height: 38px; font-size: 0.82rem; padding: 6px 6px; }
+#view-workspace #algorithm-select { min-height: 48px; }
+#view-workspace .param-row { padding: 3px 0; }
+#view-workspace .tx2-scenes { margin-top: 10px; padding: 12px 10px; }
+#view-workspace .tx2-preview-note {
+  top: auto; bottom: 14px; inset-inline-start: calc(50% + 110px);
+  width: min(680px, calc(100% - 430px));
+}
+#view-workspace.tx2-has-results:not(.tx2-show-config) .tx2-preview-note {
+  top: 104px; bottom: auto; inset-inline-start: 50%; width: auto;
+}
+#view-workspace .tx2-located-toast { top: 114px; }
+#view-workspace .leaflet-control-attribution { background: rgba(10, 21, 16, 0.55); color: rgba(238, 242, 230, 0.65); padding: 2px 8px; }
+#view-workspace .leaflet-control-attribution a { color: rgba(238, 242, 230, 0.8); }
+#view-workspace .tx2-layer-tabs .tx2-layer-minor.is-on { background: rgba(200, 230, 77, 0.18); color: var(--tx2-lime); }
+#view-workspace .tx2-season-window { inset-inline-start: calc(50% + 130px); width: min(760px, calc(100% - 440px)); }
+#view-workspace .results-run { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#view-workspace #class-table tbody tr { grid-template-columns: minmax(96px, 1fr) minmax(96px, 1fr) 74px; gap: 12px; padding: 3px 2px; }
+#view-workspace #class-table td:nth-child(4) { grid-template-columns: minmax(40px, 1fr) 50px; }
+#view-workspace .tx2-insight { padding: 13px 15px; }
+#view-workspace .tx2-kpi-card { padding: 11px 13px; }
+#view-workspace .tx2-export-row { position: sticky; bottom: -18px; z-index: 5; padding: 12px 0 18px; background: linear-gradient(180deg, transparent, var(--tx2-panel) 34%); }
+@media (max-width: 980px) {
+  #view-workspace .tx2-preview-note { bottom: 96px; inset-inline-start: 50%; width: calc(100% - 28px); }
+  #view-workspace .tx2-season-window { inset-inline-start: 50%; width: calc(100% - 28px); }
+  #view-workspace .tx2-export-row { position: static; padding: 0; background: none; }
+}
+#view-workspace .tx2-export-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.35fr); }
+#view-workspace .tx2-export-row .btn { padding-inline: 8px; font-size: 0.92rem; white-space: nowrap; }
+#view-workspace .tx2-results .results-head { order: 6; }
+#view-workspace .tx2-results #results-body { order: 5; }
+#view-workspace .tx2-results #results-empty { order: 5; }
+#view-workspace .tx2-opacity-row .opacity > span { white-space: nowrap; }
+#view-workspace .tx2-opacity-row input[type="range"] { min-width: 64px; }
+#view-workspace .tx2-panel .card.tx2-card:first-of-type { padding-top: 6px; }
+#view-workspace .tx2-dropzone-title { font-size: 1.32rem; }
+#view-workspace .tx2-format-chips .chip { padding: 5px 11px; }
+#view-workspace .tx2-way-btn { padding: 11px 6px; gap: 6px; }
+#view-workspace .tx2-locked-row { padding: 11px 16px; }
+#view-workspace #run-btn { min-height: 54px; }
+#view-workspace .tx2-ws-actions { padding-top: 12px; }
+#view-workspace #results-body, #view-workspace .results-body, #view-workspace #results-body .stack > * { min-width: 0; }
+#view-workspace #class-table { table-layout: fixed; }
+#view-workspace #class-table td:nth-child(1) .cell-class { max-width: 100%; }
+#view-workspace #class-table td:nth-child(1) .cell-class span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-workspace #level-hint, #view-workspace #season-period { display: none; }
+#view-workspace #season-competing:empty, #view-workspace #season-full-note[hidden] { display: none; }
+#view-workspace #season-tabs .tab { flex-basis: 30%; }
+#view-workspace .season-badge { margin-top: 8px; }
+#view-workspace #season-competing { display: none; }
+#view-workspace .tx2-opacity-row { gap: 8px; }
+#view-workspace .tx2-opacity-row input[type="range"] { min-width: 40px; }
+#view-workspace .tx2-accuracy-grid:has(> #confusion-wrap[hidden]) .tx2-accuracy-card { grid-column: 1 / -1; }
+
 </style>
 </head>
 <body>
 <noscript><p style="text-align:center;padding:24px;font-family:sans-serif">This application needs JavaScript. — هذا التطبيق يحتاج تشغيل الجافاسكربت في المتصفح.</p></noscript>
-<svg class="tx2-svg-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-<linearGradient id="tx2-logo-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f99d"/><stop offset="1" stop-color="#a3e635"/></linearGradient>
-<symbol id="tx2-logo-symbol" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tx2-logo-grad)"/><path d="M13 12l8 10-8 14h7.5L24 29l3.5 7H35L27 22l8-10h-7.5L24 18l-3.5-6z" fill="#071410"/><path d="M40 4c-6.5.2-11 3.4-12.4 9.2C33.4 14.4 38.8 11 40 4z" fill="#2f7d05"/><path d="M14 38c6-2.4 13-2.8 20-1" fill="none" stroke="#071410" stroke-width="2.2" stroke-linecap="round" opacity=".35"/></symbol>
+<svg class="tx2-svg-sprite tx3-svg-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="tx3-x-grad" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#8bd10f"/><stop offset=".45" stop-color="#2fa84f"/><stop offset="1" stop-color="#0a7a6b"/></linearGradient>
+<linearGradient id="tx3-x-grad-dark" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#e3f78a"/><stop offset=".45" stop-color="#a3e635"/><stop offset="1" stop-color="#4d9e06"/></linearGradient>
+<linearGradient id="tx3-leaf-grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f9e44"/><stop offset=".55" stop-color="#57b81e"/><stop offset="1" stop-color="#8bd10f"/></linearGradient>
+<linearGradient id="tx3-swoosh-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7ac70c"/><stop offset=".55" stop-color="#0a7a6b"/><stop offset="1" stop-color="#0a2a6b"/></linearGradient>
+<linearGradient id="tx3-swoosh-grad-dark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8f26e"/><stop offset=".55" stop-color="#84cc16"/><stop offset="1" stop-color="#22c55e"/></linearGradient>
+<symbol id="tx3-logo-light" viewBox="0 0 180 66"><path d="M12 30C50 5 104-1 142 12" fill="none" stroke="url(#tx3-swoosh-grad)" stroke-width="5.5" stroke-linecap="round"/><path d="M18 35C54 14 102 7 136 17" fill="none" stroke="#0a2a6b" stroke-width="3" stroke-linecap="round" opacity=".9"/><g transform="translate(9 0) skewX(-4)"><text x="2" y="58" font-family="Poppins,Cairo,sans-serif" font-size="46" font-weight="700" font-style="italic" letter-spacing="-2" textLength="148" lengthAdjust="spacingAndGlyphs"><tspan fill="#0a2a6b" stroke="#0a2a6b" stroke-width=".8" stroke-linejoin="round">Terra</tspan><tspan fill="url(#tx3-x-grad)" stroke="url(#tx3-x-grad)" stroke-width=".8" stroke-linejoin="round" font-size="57">X</tspan></text></g><path d="M150 24C150 10 160 3 176 2C175 16 165 25 150 24Z" fill="url(#tx3-leaf-grad)"/><path d="M153 22C160 15 167 9 174 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></symbol>
+<symbol id="tx3-logo-dark" viewBox="0 0 180 66"><path d="M12 30C50 5 104-1 142 12" fill="none" stroke="url(#tx3-swoosh-grad-dark)" stroke-width="5.5" stroke-linecap="round"/><path d="M18 35C54 14 102 7 136 17" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" opacity=".8"/><g transform="translate(9 0) skewX(-4)"><text x="2" y="58" font-family="Poppins,Cairo,sans-serif" font-size="46" font-weight="700" font-style="italic" letter-spacing="-2" textLength="148" lengthAdjust="spacingAndGlyphs"><tspan fill="#ffffff" stroke="#ffffff" stroke-width=".8" stroke-linejoin="round">Terra</tspan><tspan fill="url(#tx3-x-grad-dark)" stroke="url(#tx3-x-grad-dark)" stroke-width=".8" stroke-linejoin="round" font-size="57">X</tspan></text></g><path d="M150 24C150 10 160 3 176 2C175 16 165 25 150 24Z" fill="url(#tx3-leaf-grad)"/><path d="M153 22C160 15 167 9 174 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></symbol>
+<symbol id="tx3-mark" viewBox="0 0 64 64"><path d="M7 21C20 8 41 4 53 11" fill="none" stroke="url(#tx3-swoosh-grad)" stroke-width="4.5" stroke-linecap="round"/><path d="M11 25C22 15 39 11 49 15" fill="none" stroke="#0a2a6b" stroke-width="2.6" stroke-linecap="round"/><path d="M17 25h9l6 9 6-9h9L37 39l10 15h-9l-6-9-6 9h-9l10-15z" fill="url(#tx3-x-grad)"/><path d="M43 23C43 13 49 6 59 5C59 15 53 23 43 23Z" fill="url(#tx3-leaf-grad)"/></symbol>
 </defs></svg>
 
 <header class="nav tx2-nav" id="nav">
   <div class="container nav-inner tx2-nav-inner">
-    <a class="brand tx2-brand" href="#/" data-nav aria-label="TerraX"><span class="tx2-logo tx2-logo-nav"><span class="tx2-logo-mark tx2-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tx2-logo-symbol"></use></svg></span><span class="tx2-wordmark " aria-label="TerraX"><span class="tx2-wordmark-terra">Terra</span><span class="tx2-wordmark-x">X<svg class="tx2-wordmark-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 9 4 18c8 1 15-4 16-14zM4 20c3-6 8-10 14-13-5 4-9 8-12 13z"/></svg></span></span></span></a>
+    <a class="brand tx2-brand" href="#/" data-nav aria-label="TerraX"><span class="tx2-logo tx2-logo-nav tx3-logo tx3-logo--dark" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-dark"></use></svg></span></a>
     <div class="nav-drawer tx2-nav-drawer" id="nav-drawer">
       <nav class="nav-links tx2-nav-links" id="nav-links" aria-label="TerraX">
         <a class="tx2-nav-link" href="#/" data-nav data-route="home"><svg class="icon tx2-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"></path></svg><span data-i18n="nav.home"></span></a>
@@ -3410,6 +4631,11 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
           <div class="stat tx2-hero-stat"><b class="num">11</b><span data-i18n="tx2.heroStatAlgo">algorithms</span></div>
           <div class="stat tx2-hero-stat"><b class="num">10 m</b><span data-i18n="tx2.heroStatRes">Sentinel resolution</span></div>
           <div class="stat tx2-hero-stat"><b class="num">4 + 11</b><span data-i18n="tx2.heroStatClasses">land-cover + crop classes</span></div>
+        </div>
+        <div class="tx2-hero-stats tx2-hero-stats-ref" aria-hidden="false">
+          <div class="tx2-hero-stat"><b class="num">11</b><span data-i18n="tx2.heroStatAlgo">algorithms</span></div>
+          <div class="tx2-hero-stat"><b class="num">10 m</b><span data-i18n="tx2.heroStatRes">Sentinel resolution</span></div>
+          <div class="tx2-hero-stat"><b class="num">4 + 11</b><span data-i18n="tx2.heroStatClasses">land-cover + crop classes</span></div>
         </div>
         <div class="chip-row tx2-hero-chips" aria-hidden="true">
           <span class="chip" data-i18n="home.chipAlgo"></span><span class="chip" data-i18n="home.chipRes"></span><span class="chip" data-i18n="home.chipShp"></span>
@@ -3448,7 +4674,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
         <span class="kicker tx2-kicker" data-i18n="tx2.home.honestyEyebrow">Accuracy, honestly</span><h2 class="tx2-serif" data-i18n="tx2.home.honestyTitle">Built on real field points, not guesses</h2>
         <div class="split-head-side">
           <p data-i18n="tx2.home.honestyText">Every supervised model trains on the professor’s dedicated field points for the Borg El Arab area and is judged on strictly separate validation points. The number on the screen is a measurement — never a copied claim.</p><ul class="tx2-check-list tx2-checks"><li data-i18n="tx2.fieldPoint1">455 training · 340 validation points</li><li data-i18n="tx2.fieldPoint2">Strictly disjoint — 20 overlaps removed</li><li data-i18n="tx2.fieldPoint3">Area reported in feddan, hectares and km²</li></ul>
-          <a class="btn btn-lime" href="#/workspace" data-i18n="home.features.cta"></a>
+          <a class="btn btn-dark" href="#/workspace" data-i18n="home.features.cta"></a>
         </div>
       </div>
       <div class="feature-layout">
@@ -3563,7 +4789,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
         <p data-i18n="tx2.home.ctaText">Create a free demo account — every algorithm runs on Google Earth Engine, and your areas stay saved to your account.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-outline-dark btn-lg" href="#/signup" data-i18n="home.cta.button"></a>
+        <a class="btn btn-lime btn-lg" href="#/signup" data-i18n="home.cta.button"></a>
         <a class="btn btn-outline-dark" href="#/login" data-i18n="home.cta.login"></a>
       </div>
     </section>
@@ -3614,7 +4840,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
           <button class="btn btn-dark" id="demo-btn" data-i18n="login.demoButton"></button>
         </div>
       </section>
-      <figure class="auth-media auth-logo-panel tx2-auth-panel"><img data-img="c_wheat" alt="" id="img-login"><figcaption class="tx2-auth-panel-copy"><span class="tx2-logo tx2-logo-auth"><span class="tx2-logo-mark tx2-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tx2-logo-symbol"></use></svg></span><span class="tx2-brand-copy"><span class="tx2-wordmark " aria-label="TerraX"><span class="tx2-wordmark-terra">Terra</span><span class="tx2-wordmark-x">X<svg class="tx2-wordmark-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 9 4 18c8 1 15-4 16-14zM4 20c3-6 8-10 14-13-5 4-9 8-12 13z"/></svg></span></span><small class="tx2-brand-subtitle" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span><span class="tx2-auth-panel-stats"><span><b class="num">86.1%</b><small data-i18n="tx2.oaLabel">Overall accuracy</small></span><span><b class="num">141,840.48</b><small data-i18n="tx2.feddanMapped">feddan mapped in Borg El Arab</small></span></span></figcaption></figure>
+      <figure class="auth-media auth-logo-panel tx2-auth-panel"><img data-img="c_wheat" alt="" id="img-login"><figcaption class="tx2-auth-panel-copy"><span class="tx2-logo tx2-logo-auth tx3-logo tx3-logo--light tx3-logo--plate" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-light"></use></svg><span class="tx2-brand-copy tx3-brand-copy"><small class="tx2-brand-subtitle tx3-subtitle" dir="auto" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline tx3-tagline-pill" dir="auto" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span><span class="tx2-auth-panel-stats"><span><b class="num">86.1%</b><small data-i18n="tx2.oaLabel">Overall accuracy</small></span><span><b class="num">141,840.48</b><small data-i18n="tx2.feddanMapped">feddan mapped in Borg El Arab</small></span></span></figcaption></figure>
     </div>
   </div>
 </div>
@@ -3669,7 +4895,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
         <div class="auth-alt"><span data-i18n="signup.alt"></span> <a href="#/login" data-i18n="signup.toLogin"></a></div>
         <p class="fineprint auth-note" data-i18n="signup.note"></p>
       </section>
-      <figure class="auth-media auth-logo-panel tx2-auth-panel"><img data-img="c_rice" alt="" id="img-signup"><figcaption class="tx2-auth-panel-copy"><span class="tx2-logo tx2-logo-auth"><span class="tx2-logo-mark tx2-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tx2-logo-symbol"></use></svg></span><span class="tx2-brand-copy"><span class="tx2-wordmark " aria-label="TerraX"><span class="tx2-wordmark-terra">Terra</span><span class="tx2-wordmark-x">X<svg class="tx2-wordmark-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 9 4 18c8 1 15-4 16-14zM4 20c3-6 8-10 14-13-5 4-9 8-12 13z"/></svg></span></span><small class="tx2-brand-subtitle" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span><span class="tx2-auth-panel-stats"><span><b class="num">86.1%</b><small data-i18n="tx2.oaLabel">Overall accuracy</small></span><span><b class="num">141,840.48</b><small data-i18n="tx2.feddanMapped">feddan mapped in Borg El Arab</small></span></span></figcaption></figure>
+      <figure class="auth-media auth-logo-panel tx2-auth-panel"><img data-img="c_rice" alt="" id="img-signup"><figcaption class="tx2-auth-panel-copy"><span class="tx2-logo tx2-logo-auth tx3-logo tx3-logo--light tx3-logo--plate" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-light"></use></svg><span class="tx2-brand-copy tx3-brand-copy"><small class="tx2-brand-subtitle tx3-subtitle" dir="auto" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline tx3-tagline-pill" dir="auto" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span><span class="tx2-auth-panel-stats"><span><b class="num">86.1%</b><small data-i18n="tx2.oaLabel">Overall accuracy</small></span><span><b class="num">141,840.48</b><small data-i18n="tx2.feddanMapped">feddan mapped in Borg El Arab</small></span></span></figcaption></figure>
     </div>
   </div>
 </div>
@@ -3677,53 +4903,27 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
 <!-- ================================================================ WORKSPACE -->
 <div class="view tx2-workspace" id="view-workspace">
   <div class="container tx2-ws-wrap">
-    <div class="ws-head tx2-ws-titlebar">
-      <div>
-        <h1 id="ws-head-title" data-i18n="ws.title"></h1><p class="tx2-results-title" id="tx2-results-title" hidden><span data-i18n="tx2.workspace.borgElArab">Borg El Arab</span> · <span data-i18n="tx2.resultsWinterCrops">Winter crops</span></p>
-        <p data-i18n="ws.subtitle"></p>
-      </div>
-      <span class="preview-badge" id="mode-badge"><i></i><span data-i18n="ws.previewBadge"></span></span><div class="tx2-layer-tabs"><span class="seg seg-layers" id="layer-toggles">
-                <button class="is-on" type="button" data-layer="overlay" data-i18n="ws.map.overlay"></button>
-                <button type="button" data-layer="gt" data-i18n="ws.map.gt" id="gt-toggle" data-i18n-title="ws.samples.gtHint"></button>
-                <button class="is-on" type="button" data-layer="aoi" data-i18n="ws.map.aoi"></button>
-                <button type="button" data-layer="ab" data-i18n="ws.map.ab" id="ab-toggle" data-i18n-title="ws.map.abHint"></button>
-              </span>
-              <span class="seg" id="scene-seg" hidden>
-                <button type="button" data-scene="truecolor" data-i18n="ws.map.scene.truecolor"></button>
-                <button type="button" data-scene="ndvi" data-i18n="ws.map.scene.ndvi"></button>
-                <button type="button" data-scene="ndwi" data-i18n="ws.map.scene.ndwi"></button>
-              </span></div>
-    </div>
-    <div class="preview-note tx2-preview-note">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.01"></path></svg>
-      <span data-i18n="ws.previewText"></span>
-    </div>
+
     <div class="ws-grid tx2-ws-grid">
       <aside class="ws-side tx2-panel" aria-label="Analysis panel">
 <div class="tx2-panel-head">
-          <div class="tx2-panel-head-row"><span class="tx2-step-label" id="tx2-step-label" data-i18n="tx2.workspace.step1">STEP 1 OF 3 · STUDY AREA</span><span class="chip" id="gee-badge" aria-live="polite"></span><span class="tx2-ee-pill"><i></i><span data-i18n="tx2.workspace.earthEngine">Earth Engine</span></span></div>
+          <div class="tx2-panel-head-row"><span class="tx2-step-label" id="tx2-step-label" data-i18n="tx2.workspace.step1">STEP 1 OF 3 · STUDY AREA</span><span class="chip sr-only" id="gee-badge" aria-live="polite"></span><span class="preview-badge tx2-mode-pill" id="mode-badge"><i></i><span data-i18n="ws.previewBadge"></span></span></div>
           <h2 class="tx2-panel-title" data-i18n="tx2.workspace.newAnalysis">New analysis</h2>
           <div class="tx2-progress" id="tx2-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><i class="is-on"></i><i></i><i></i></div>
         </div>
         
         <section class="card tx2-card tx2-aoi-card" id="card-aoi">
-          <h2 class="card-title tx2-card-title" data-i18n="ws.studyArea"></h2>
-          <div class="tabs tx2-aoi-tabs" id="aoi-tabs" role="tablist">
-            <button class="tab is-on" data-tab="upload" data-i18n="ws.tabs.upload"></button>
-            <button class="tab" data-tab="draw" data-i18n="ws.tabs.draw"></button>
-            <button class="tab" data-tab="circle" data-i18n="ws.tabs.circle"></button>
-            <button class="tab" data-tab="bbox" data-i18n="ws.tabs.bbox"></button>
-          </div>
+          <h2 class="card-title tx2-card-title sr-only" data-i18n="ws.studyArea"></h2>
 
           <div class="tabpanel tx2-tabpanel is-on" id="panel-upload">
             <div class="dropzone tx2-dropzone" id="shp-drop">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"></path></svg>
+              <svg class="icon tx2-upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"></path></svg>
               <b class="tx2-dropzone-title" data-i18n="tx2.workspace.uploadTitle">Upload your study area</b><small class="tx2-dropzone-sub" data-i18n="tx2.workspace.dragNote">Drag a file here — the map zooms to it automatically</small>
-              <span class="tx2-browse-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"></path><path d="M14 3v5h5"></path></svg><span data-i18n="tx2.workspace.browse">Browse files</span></span><small class="tx2-dropzone-or"><span data-i18n="ws.upload.or"></span> <span class="dz-browse" data-i18n="ws.upload.browse"></span></small>
+              <span class="tx2-browse-btn"><svg class="icon tx2-browse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"></path><path d="M14 3v5h5"></path></svg><span data-i18n="tx2.workspace.browse">Browse files</span></span>              <div class="tx2-format-chips" aria-hidden="true"><span class="chip">.rar</span><span class="chip">.zip</span><span class="chip">.shp</span><span class="chip">.geojson</span><span class="chip">.kml</span><span class="chip">.csv</span><span class="chip">.xlsx</span></div>
+            <p class="tx2-shapefile-note" data-i18n="tx2.workspace.shapefileNote">Shapefiles: include .shp, .dbf, .prj (and .shx). Up to 50 MB.</p>
               <input type="file" id="shp-input" multiple accept=".shp,.dbf,.prj,.cpg,.shx,.zip" aria-label="Shapefile">
             </div>
-            <div class="tx2-format-chips" aria-hidden="true"><span class="chip">.rar</span><span class="chip">.zip</span><span class="chip">.shp</span><span class="chip">.geojson</span><span class="chip">.kml</span><span class="chip">.csv</span><span class="chip">.xlsx</span></div>
-            <p class="tx2-shapefile-note" data-i18n="tx2.workspace.shapefileNote">Shapefiles: include .shp, .dbf, .prj (and .shx). Up to 50 MB.</p>
+            <details class="tx2-more"><summary data-i18n="tx2.workspace.formats">Accepted formats &amp; file options</summary><div class="tx2-more-body">
             <p class="hint" data-i18n="ws.upload.hint"></p>
             <div class="field">
               <span data-i18n="ws.upload.encoding"></span>
@@ -3740,6 +4940,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
               <input type="file" id="geojson-input" accept=".json,.geojson,application/json" hidden>
             </label>
             <p class="hint" id="sample-text"></p>
+            </div></details>
             <div class="tx2-or-divider"><span data-i18n="tx2.workspace.or">or</span></div>
             <div class="tx2-aoi-ways">
               <button type="button" class="tx2-way-btn" id="tx2-draw-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 6-3 11H7L4 9z"></path></svg><span data-i18n="tx2.workspace.drawOnMap">Draw on map</span></button>
@@ -3778,12 +4979,11 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
             <button class="btn btn-dark btn-sm" id="bb-apply" data-i18n="ws.bbox.apply"></button>
           </div>
 
-          <div class="aoi-summary" id="aoi-summary" hidden></div>
           <div class="tx2-locked" id="tx2-locked">
-            <div class="tx2-locked-head"><span data-i18n="tx2.workspace.thenChoose">THEN CHOOSE</span><small data-i18n="tx2.workspace.unlocks">Unlocks after upload</small></div>
-            <div class="tx2-locked-row" aria-disabled="true"><span data-i18n="tx2.workspace.levelRow">Level · land cover or crop type</span></div>
-            <div class="tx2-locked-row" aria-disabled="true"><span data-i18n="tx2.workspace.seasonRow">Season &amp; dates</span></div>
-            <div class="tx2-locked-row" aria-disabled="true"><span data-i18n="tx2.workspace.algorithmRow">Algorithm</span></div>
+            <div class="tx2-locked-head"><span data-i18n="tx2.workspace.thenChoose">THEN CHOOSE</span><small><svg class="icon tx2-lock-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 018 0v3"></path></svg><span data-i18n="tx2.workspace.unlocks">Unlocks after upload</span></small></div>
+            <div class="tx2-locked-row" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"></path></svg><span data-i18n="tx2.workspace.levelRow">Level · land cover or crop type</span><svg class="icon tx2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
+            <div class="tx2-locked-row" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span data-i18n="tx2.workspace.seasonRow">Season &amp; dates</span><svg class="icon tx2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
+            <div class="tx2-locked-row" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg><span data-i18n="tx2.workspace.algorithmRow">Algorithm</span><svg class="icon tx2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
           </div>
         </section>
 
@@ -3795,6 +4995,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
             <div class="tx2-located-card"><small data-i18n="tx2.workspace.area">Area</small><b class="num" id="tx2-area-fd">141,840.48 fd</b></div>
             <div class="tx2-located-card"><small data-i18n="tx2.workspace.also">Also</small><b class="num" id="tx2-area-km">595.73 km²</b></div>
           </div>
+          <details class="tx2-more"><summary data-i18n="ws.studyArea">Study area</summary><div class="tx2-more-body"><div class="aoi-summary" id="aoi-summary" hidden></div></div></details>
         </div>
         <section class="card tx2-card tx2-level-card" id="card-level">
           <h2 class="card-title" data-i18n="ws.level.title"></h2>
@@ -3812,8 +5013,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
         </section>
 
         <section class="card tx2-card tx2-season-card" id="card-season">
-          <h2 class="card-title" data-i18n="ws.season.title"></h2>
-          <div class="tx2-season-head"><span class="tx2-season-range num" id="tx2-season-range">1 Nov 2025 → 30 Apr 2026</span></div><div class="tabs tx2-season-pills" id="season-tabs" role="tablist">
+          <div class="tx2-card-head"><h2 class="card-title" data-i18n="ws.season.title"></h2><span class="tx2-season-range num" id="tx2-season-range">1 Nov 2025 → 30 Apr 2026</span></div><div class="tabs tx2-season-pills" id="season-tabs" role="tablist">
             <button class="tab" type="button" data-season="winter" data-i18n="ws.season.winter"></button>
             <button class="tab" type="button" data-season="early_winter" data-i18n="ws.season.early_winter"></button>
             <button class="tab" type="button" data-season="late_winter" data-i18n="ws.season.late_winter"></button>
@@ -3821,6 +5021,8 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
             <button class="tab" type="button" data-season="summer_peak" data-i18n="ws.season.summer_peak"></button>
             <button class="tab" type="button" data-season="full" data-i18n="ws.season.full"></button>
           </div>
+
+          <details class="tx2-more"><summary data-i18n="tx2.workspace.custom">Custom</summary><div class="tx2-more-body">
           <div class="field">
             <span data-i18n="ws.season.year"></span>
             <select class="select" id="year-select"></select>
@@ -3833,6 +5035,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
               <button class="btn btn-ghost btn-sm" type="button" id="custom-clear" data-i18n="ws.season.customClear" hidden></button>
             </div>
           </div>
+          </div></details>
           <p class="hint num" id="season-period"></p>
           <div class="season-badge" id="season-badge" hidden>
             <span class="sb-active" id="sb-active"></span>
@@ -3844,7 +5047,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
         </section>
 
         <section class="card tx2-card tx2-algorithm-card" id="card-algorithm">
-          <h2 class="card-title" data-i18n="ws.algorithm.title"></h2><div class="tx2-compare-row"><button class="btn btn-ghost" id="compare-btn" data-i18n="ws.compareBtn"></button><span class="tx2-compare-label" data-i18n="tx2.workspace.compareAll">Compare all</span></div>
+          <div class="tx2-card-head"><h2 class="card-title" data-i18n="ws.algorithm.title"></h2><button class="tx2-compare-link" id="compare-btn" data-i18n="tx2.workspace.compareAll">Compare all</button></div>
           <div class="field">
             <select class="select" id="algorithm-select"></select>
           </div>
@@ -3858,8 +5061,9 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
           <a class="btn btn-ghost btn-sm" href="#/algorithms" data-i18n="ws.algorithm.more"></a>
         </section>
 
+        <details class="tx2-more tx2-samples-more"><summary data-i18n="ws.samples.title">Training samples</summary>
         <section class="card tx2-card tx2-samples-card" id="card-samples">
-          <h2 class="card-title" data-i18n="ws.samples.title"></h2>
+          <h2 class="card-title sr-only" data-i18n="ws.samples.title"></h2>
           <p class="hint" data-i18n="ws.samples.hint"></p>
           <div class="field">
             <span data-i18n="ws.samples.class"></span>
@@ -3876,7 +5080,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
           <p class="hint" id="samples-state"></p>
           <ul class="samples-list" id="samples-list" hidden></ul>
           <p class="hint" id="samples-csv-hint" data-i18n="ws.samples.csvHint"></p>
-        </section>
+        </section></details>
 
         <div class="ws-actions tx2-ws-actions">
           
@@ -3884,8 +5088,8 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
             <div class="run-progress-bar"><i></i></div>
             <span class="run-progress-label" id="run-progress-label"></span>
           </div>
-          <button class="btn btn-lime btn-lg tx2-run-btn" id="run-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg><span data-i18n="tx2.workspace.run">Run classification</span></button>
-          <button class="btn btn-ghost" id="history-btn" data-i18n="ws.historyBtn" hidden></button>
+          <button class="btn btn-lime btn-lg tx2-run-btn" id="run-btn" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg><span data-i18n="tx2.workspace.run">Run classification</span></button>
+          <button class="btn btn-ghost tx2-back-results" id="tx2-back-results" type="button" data-i18n="ws.results.title" hidden></button><button class="btn btn-ghost" id="history-btn" data-i18n="ws.historyBtn" hidden></button>
           
           <button class="btn btn-ghost" id="league-btn" data-i18n="ws.leagueBtn" hidden></button>
         </div>
@@ -3894,33 +5098,57 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
       <div class="card ws-map tx2-map-card">
         <div class="map-wrap tx2-map-wrap" id="map-wrap">
           <div id="map" dir="ltr" data-i18n-aria="ws.map.aria"></div>
+          <div class="tx2-results-bar" id="tx2-results-bar">
+            <div class="tx2-results-bar-copy"><p class="tx2-results-title" id="tx2-results-title" hidden><span data-i18n="tx2.workspace.borgElArab">Borg El Arab</span> · <span data-i18n="tx2.resultsWinterCrops">Winter crops</span></p><p class="tx2-results-meta num" id="tx2-results-meta"></p></div>
+            <div class="tx2-layer-tabs"><span class="seg seg-layers" id="layer-toggles">
+                <button class="is-on" type="button" data-layer="overlay" data-i18n="tx2.workspace.tabs.classification"></button>
+                <button type="button" data-layer="gt" class="tx2-layer-minor" data-i18n="ws.map.gt" id="gt-toggle" data-i18n-title="ws.samples.gtHint"></button>
+                <button class="is-on tx2-layer-minor" type="button" data-layer="aoi" data-i18n="ws.map.aoi"></button>
+                <button type="button" data-layer="ab" data-i18n="tx2.workspace.tabs.ab" id="ab-toggle" data-i18n-title="ws.map.abHint"></button>
+              </span>
+              <span class="seg" id="scene-seg" hidden>
+                <button type="button" data-scene="truecolor" data-i18n="tx2.workspace.tabs.satellite"></button>
+                <button type="button" data-scene="ndvi" data-i18n="tx2.workspace.tabs.ndvi"></button>
+                <button type="button" data-scene="ndwi" data-i18n="ws.map.scene.ndwi"></button>
+              </span></div>
+          </div>
+          <div class="preview-note tx2-preview-note" role="note">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.01"></path></svg>
+            <span data-i18n="ws.previewText"></span>
+          </div>
           <form class="tx2-map-search" id="tx2-map-search" role="search">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
             <input type="search" id="tx2-map-search-input" data-i18n-ph="tx2.workspace.searchPh" placeholder="Search a place or coordinates…" aria-label="Search a place or coordinates">
           </form>
           <div class="tx2-map-drawtools"><span class="seg seg-icons" id="draw-tools">
                 <button type="button" data-draw="poly" data-i18n-title="ws.draw.polygon" data-i18n-aria="ws.draw.polygon">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 14-16 4z"></path></svg>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8.5 6.2-3.2 10.3H6.7L3.5 9.2z"></path></svg>
                 </button>
                 <button type="button" data-draw="rect" data-i18n-title="ws.draw.rectangle" data-i18n-aria="ws.draw.rectangle">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1"></rect></svg>
                 </button>
-                <button type="button" data-draw="triangle" data-i18n-title="ws.draw.triangle" data-i18n-aria="ws.draw.triangle">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 16H4z"></path></svg>
-                </button>
                 <button type="button" data-draw="circle" data-i18n-title="ws.draw.circle" data-i18n-aria="ws.draw.circle">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="1.4"></circle></svg>
                 </button>
+                <button type="button" data-draw="triangle" data-i18n-title="ws.draw.triangle" data-i18n-aria="ws.draw.triangle">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 16H4z"></path></svg>
+                </button>
               </span>
+              <div class="tabs tx2-aoi-tabs" id="aoi-tabs" role="tablist">
+            <button class="tab is-on" data-tab="upload" data-i18n="ws.tabs.upload"></button>
+            <button class="tab" data-tab="draw" data-i18n="ws.tabs.draw"></button>
+            <button class="tab" data-tab="circle" data-i18n="ws.tabs.circle"></button>
+            <button class="tab" data-tab="bbox" data-i18n="ws.tabs.bbox"></button>
+          </div>
               </div>
-          <div class="tx2-map-empty" id="tx2-map-empty"><span class="tx2-map-empty-icon" aria-hidden="true">▱</span><span><b data-i18n="tx2.workspace.noAreaTitle">No study area yet</b><small data-i18n="tx2.workspace.noAreaText">Upload a file and the map will find it for you</small></span></div>
+          <div class="tx2-map-empty" id="tx2-map-empty"><span class="tx2-map-empty-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"></path></svg></span><span><b data-i18n="tx2.workspace.noAreaTitle">No study area yet</b><small data-i18n="tx2.workspace.noAreaText">Upload a file and the map will find it for you</small></span></div>
           <div class="tx2-located-toast" id="tx2-located-toast" hidden><span class="tx2-file-ok" aria-hidden="true">✓</span><span><b>Bourj_Elarab.rar <span data-i18n="tx2.locatedToast">located</span></b><small data-i18n="tx2.locatedToastSub">Map zoomed to Borg El Arab, Alexandria</small></span></div>
           <div class="tx2-legend-card" id="tx2-legend-card">
             <h3 class="tx2-legend-title" data-i18n="tx2.legendTitle">LEGEND</h3>
             <div class="legend" id="legend"></div>
             <div class="tx2-opacity-row"><label class="opacity">
-                <span data-i18n="ws.map.opacity"></span>
-                <input type="range" id="overlay-opacity" min="0" max="1" step="0.05" value="0.85">
+                <span data-i18n="tx2.workspace.opacity">Overlay opacity</span>
+                <input type="range" id="overlay-opacity" min="0" max="1" step="0.05" value="0.8">
               </label><span class="num tx2-opacity-value">80%</span></div>
           </div>
           <div class="map-toolbar tx2-map-toolbar">
@@ -3962,6 +5190,11 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
               </span>
             </div>
           </div>
+          <div class="tx2-season-window" id="tx2-season-window" hidden>
+          <div class="tx2-season-window-meta"><small data-i18n="tx2.workspace.seasonWindow">Season window</small><b class="num">78 S2 · 46 S1 <span data-i18n="tx2.scenes">scenes</span></b></div>
+          <div class="tx2-season-timeline" aria-hidden="true"><span class="tx2-season-peak" data-i18n="tx2.workspace.ndviPeak">Feb · NDVI peak</span><i></i><span class="tx2-season-months"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></span></div>
+          <button type="button" class="tx2-season-play" id="tx2-season-play" aria-label="Play season"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg></button>
+        </div>
           <div class="map-coords num" id="map-coords" hidden dir="ltr"></div>
           <div class="map-ab" id="ab-slider" hidden>
             <div class="ab-band"></div>
@@ -3973,6 +5206,13 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
 
       <section class="card ws-results tx2-results" id="results-card">
         <div class="report-head" id="report-head"></div>
+        <div class="tx2-results-top" id="tx2-results-top" hidden>
+          <div class="tx2-file-card tx2-results-file"><span class="tx2-file-ext" id="tx2-results-ext">RAR</span><span class="tx2-file-meta"><b class="tx2-file-name" id="tx2-results-file">Results · Bourj_Elarab.rar</b><small class="num" id="tx2-results-area">Borg El Arab · 595.73 km²</small></span><button type="button" class="tx2-new-analysis" id="tx2-new-analysis" data-i18n="tx2.workspace.newAnalysisBtn">+ New analysis</button></div>
+          <div class="tx2-level-toggle" id="tx2-level-toggle" role="tablist">
+            <button type="button" data-tx2-level="general"><span data-i18n="tx2.workspace.landCover">Land cover</span><small class="num">4</small></button>
+            <button type="button" data-tx2-level="crops"><span data-i18n="tx2.workspace.cropType">Crop type</span><small class="num" id="tx2-level-crop-meta">9 · winter</small></button>
+          </div>
+        </div>
         <div class="tx2-insight" id="tx2-insight" hidden><span aria-hidden="true">✦</span><p data-i18n="tx2.insightText">Citrus (13.8%) and sugar beet (9.5%) lead the winter crops. Crop-type accuracy is low — check the land-cover level before deciding.</p></div>
         <div class="tx2-kpi-grid" id="tx2-kpi-grid" hidden>
           <div class="tx2-kpi-card"><small data-i18n="tx2.workspace.totalArea">Total area</small><b class="num" id="tx2-kpi-area">141,840</b><span data-i18n="tx2.workspace.feddanUnit">feddan</span><small class="num">595.73 km²</small></div>
@@ -3989,17 +5229,11 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
         </div>
         <div class="results-head">
           <div>
-            <h2 class="card-title" data-i18n="ws.results.title"></h2>
+            <h2 class="card-title sr-only" data-i18n="ws.results.title"></h2>
             <p class="results-run" id="results-run"></p>
           </div>
-          <div class="results-actions">
-            <select class="select" id="unit-second" aria-label=""><option value="km2">km²</option><option value="ha">ha</option><option value="m2">m²</option></select>
-            <button class="btn btn-dark btn-sm" id="png-btn" data-i18n="ws.results.png" data-i18n-title="ws.results.pngHint"></button>
-            <button class="btn btn-ghost btn-sm" id="csv-btn" data-i18n="ws.results.export"></button>
-            <button class="btn btn-ghost btn-sm" id="parcels-csv-btn" data-i18n="ws.results.parcelsCsv" hidden></button>
-            <button class="btn btn-dark btn-sm" id="print-btn" data-i18n="ws.results.print"></button><button class="btn btn-ghost btn-sm tx2-geotiff-btn" type="button" id="tx2-geotiff-btn" data-i18n="tx2.workspace.geotiff">GeoTIFF</button>
-          </div>
         </div>
+
         <div class="stack" id="results-empty">
           <div class="empty">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M4 10h16M9 19V10"></path></svg>
@@ -4008,16 +5242,29 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
           </div>
         </div>
         <div class="stack" id="results-body" hidden>
-          <div class="stat-row" id="stat-row"></div>
           <div class="results-body">
             <div class="stack">
-              <h3 class="sub-title" data-i18n="ws.results.tableTitle"></h3>
-              <div class="table-wrap"><table class="dv-table" id="class-table"></table></div>
-              <div class="stack" id="confusion-wrap" hidden>
-                <h3 class="sub-title" data-i18n="ws.results.confusionTitle"></h3>
+              <h3 class="sub-title sr-only" data-i18n="ws.results.tableTitle"></h3>
+              <div class="table-wrap tx2-dist-wrap"><table class="dv-table" id="class-table"></table></div>
+              <div class="tx2-accuracy-grid"><div class="tx2-accuracy-card"><h3 class="sub-title" data-i18n="tx2.workspace.measuredAccuracy">Measured accuracy</h3><figure class="donut tx2-donut" id="donut"></figure>
+              <div class="tx2-lc-bar" id="tx2-lc-bar"><span data-i18n="tx2.workspace.landCoverLevel">Land-cover level</span><b class="num">86.1%</b><span class="tx2-lc-track" aria-hidden="true"><i style="width:86.1%"></i></span></div></div>
+<div class="stack" id="confusion-wrap" hidden>
+                <h3 class="sub-title" data-i18n="tx2.workspace.confusionMatrix"></h3>
                 <div class="table-wrap"><table class="dv-table matrix" id="confusion-table"></table></div>
                 <p class="hint" id="confusion-caption"></p>
               </div>
+              </div>
+              <div class="results-actions tx2-export-row">
+            <button class="btn btn-ghost btn-sm" id="csv-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M4 10h16M4 15h16M10 4v16M15 4v16"></path></svg><span data-i18n="tx2.workspace.csv">CSV</span></button>
+            <button class="btn btn-ghost btn-sm tx2-geotiff-btn" type="button" id="tx2-geotiff-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"></path></svg><span data-i18n="tx2.workspace.geotiff">GeoTIFF</span></button>
+            <button class="btn btn-dark btn-sm" id="print-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"></path></svg><span data-i18n="tx2.workspace.printReport">Print report</span></button>
+          </div>
+          <div class="tx2-export-more">
+            <select class="select" id="unit-second" aria-label=""><option value="km2">km²</option><option value="ha">ha</option><option value="m2">m²</option></select>
+            <button class="btn btn-ghost btn-sm" id="png-btn" data-i18n="ws.results.png" data-i18n-title="ws.results.pngHint"></button>
+            <button class="btn btn-ghost btn-sm" id="parcels-csv-btn" data-i18n="ws.results.parcelsCsv" hidden></button>
+          </div>
+              <div class="stat-row" id="stat-row"></div>
               <div class="stack" id="dss-wrap" hidden>
                 <h3 class="sub-title" data-i18n="ws.results.dssTitle"></h3>
                 <p class="hint" data-i18n="ws.results.dssHint"></p>
@@ -4032,17 +5279,13 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
                 <figure class="signature" id="signature-chart"></figure>
               </div>
             </div>
-            <div class="tx2-accuracy-card"><h3 class="sub-title" data-i18n="tx2.workspace.measuredAccuracy">Measured accuracy</h3><figure class="donut tx2-donut" id="donut"></figure>
-              <div class="tx2-lc-bar" id="tx2-lc-bar"><span data-i18n="tx2.workspace.landCoverLevel">Land-cover level</span><b class="num">86.1%</b><span class="tx2-lc-track" aria-hidden="true"><i style="width:86.1%"></i></span></div></div>
           </div>
         </div>
+
       </section>
     
-        <div class="tx2-season-window" id="tx2-season-window" hidden>
-          <div class="tx2-season-window-meta"><small data-i18n="tx2.workspace.seasonWindow">Season window</small><b class="num">78 S2 · 46 S1 <span data-i18n="tx2.scenes">scenes</span></b></div>
-          <div class="tx2-season-timeline" aria-hidden="true"><span class="tx2-season-peak" data-i18n="tx2.workspace.ndviPeak">Feb · NDVI peak</span><i></i><span class="tx2-season-months"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></span></div>
-          <button type="button" class="tx2-season-play" id="tx2-season-play" aria-label="Play season"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg></button>
-        </div>
+
+
     </div>
   </div>
 </div>
@@ -4141,7 +5384,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
   <div class="container">
     <p class="crumb" data-i18n="tx.aboutCrumb"></p>
     <section class="tx-hero tx2-about-hero">
-      <div class="tx2-about-logo"><span class="tx2-logo tx2-logo-about"><span class="tx2-logo-mark tx2-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tx2-logo-symbol"></use></svg></span><span class="tx2-brand-copy"><span class="tx2-wordmark " aria-label="TerraX"><span class="tx2-wordmark-terra">Terra</span><span class="tx2-wordmark-x">X<svg class="tx2-wordmark-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 9 4 18c8 1 15-4 16-14zM4 20c3-6 8-10 14-13-5 4-9 8-12 13z"/></svg></span></span><small class="tx2-brand-subtitle" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span></div>
+      <div class="tx2-about-logo"><span class="tx2-logo tx2-logo-about tx3-logo tx3-logo--light tx3-logo--plate" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-light"></use></svg><span class="tx2-brand-copy tx3-brand-copy"><small class="tx2-brand-subtitle tx3-subtitle" dir="auto" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline tx3-tagline-pill" dir="auto" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span></div>
       <h1 class="serif" data-i18n="tx.aboutTitle"></h1>
       <p class="tx-quote" data-i18n="tx.aboutQuote"></p>
       <div class="tx2-about-numbers">
@@ -4181,6 +5424,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
     <div class="page-head tx2-help-head">
       <figure class="tx2-help-circle tx2-help-circle-a" aria-hidden="true"><img data-img="p_mosaic" alt=""></figure>
       <figure class="tx2-help-circle tx2-help-circle-b" aria-hidden="true"><img data-img="c_drone" alt=""></figure>
+      <figure class="tx2-help-circle tx2-help-circle-c" aria-hidden="true"><img data-img="c_wheat" alt=""></figure>
       <span class="kicker tx2-kicker" data-i18n="tx2.help.eyebrow">Help center</span>
       <h1 class="serif tx2-help-title"><span data-i18n="tx2.helpTitleA">How can we</span> <em data-i18n="tx2.helpTitleB">help?</em></h1>
       <p class="tx2-help-sub" data-i18n="tx2.help.subtitle">Guides, answers and the method behind every number — in English and العربية.</p>
@@ -4241,12 +5485,13 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
 <div class="view tx2-settings" id="view-settings">
   <div class="container tx2-settings-wrap">
     <div class="page-head tx2-settings-head">
+      <span class="tx3-logo tx3-logo--light tx3-logo--settings" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-light"></use></svg></span>
       <h1 class="serif tx2-settings-title" data-i18n="tx2.settings.title">Settings</h1>
       <p data-i18n="tx2.settings.subtitle">How you appear on exported reports, and what the workspace fills in for you before each run.</p>
     </div>
     <div class="set-layout tx2-set-layout">
       <nav class="set-nav tx2-set-rail" aria-label="Settings">
-        <a href="#set-profile" data-anchor="set-profile" data-i18n="tx2.settings.rail.profile">Profile</a>
+        <a href="#set-profile" class="is-active" data-anchor="set-profile" data-i18n="tx2.settings.rail.profile">Profile</a>
         <a href="#set-prefs" data-anchor="set-prefs" data-i18n="tx2.settings.rail.preferences">Preferences</a>
         <a href="#set-defaults" data-anchor="set-defaults" data-i18n="tx2.settings.rail.defaults">Analysis defaults</a>
         <a href="#set-map" data-anchor="set-map" data-i18n="tx2.settings.rail.map">Map</a>
@@ -4348,7 +5593,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
   <div class="container tx2-footer-wrap">
     <div class="footer-grid tx2-footer-grid">
       <div class="tx2-footer-brand">
-        <span class="tx2-logo tx2-logo-footer"><span class="tx2-logo-mark tx2-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#tx2-logo-symbol"></use></svg></span><span class="tx2-brand-copy"><span class="tx2-wordmark " aria-label="TerraX"><span class="tx2-wordmark-terra">Terra</span><span class="tx2-wordmark-x">X<svg class="tx2-wordmark-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 9 4 18c8 1 15-4 16-14zM4 20c3-6 8-10 14-13-5 4-9 8-12 13z"/></svg></span></span><small class="tx2-brand-subtitle" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span>
+        <span class="tx2-logo tx2-logo-footer tx3-logo tx3-logo--dark tx3-logo--stack" dir="ltr"><svg class="tx3-logo-svg" viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-dark"></use></svg><span class="tx2-brand-copy tx3-brand-copy"><small class="tx2-brand-subtitle tx3-subtitle tx3-subtitle--dark" dir="auto" data-i18n="tx2.brand.tagline">AI-Powered Land &amp; Crop Intelligence</small><small class="tx2-brand-tagline tx3-tagline-pill" dir="auto" data-i18n="tx2.brand.slogan">Smarter Earth. Smarter Agriculture.</small></span></span>
         <p class="footer-about" data-i18n="tx2.footer.about">Satellite land-cover and crop maps of Borg El Arab and Egyptian agricultural lands, trained on real field points and reported in feddan.</p>
       </div>
       <nav class="tx2-footer-col" aria-label="Product">
@@ -6482,7 +7727,7 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
       home: {
         badge: "SENTINEL-1 + SENTINEL-2 · GOOGLE EARTH ENGINE · BORG EL ARAB",
         title: "Crop maps of Borg El Arab, measured in feddan.",
-        subtitle: "TerraX classifies Sentinel-1 and Sentinel-2 imagery at two levels — a reliable land-cover map and a seasonally filtered crop-type map — trained on the professor's 455 field points and measured on 340 strictly withheld validation points. Draw or upload a study area, pick a season and an algorithm, and read the result on the map and in the table.",
+        subtitle: "TerraX classifies Sentinel-1 and Sentinel-2 imagery at two levels — reliable land cover and seasonal crop types — trained on 455 field points, measured on 340 withheld validation points.",
         ctaPrimary: "Create an account",
         ctaSecondary: "Open the demo",
         stats: [
@@ -10263,8 +11508,8 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
       aoiName: state.aoi.name
     };
     var cacheKey = runCacheKey(input);
-    btn.disabled = true; btn.textContent = t("ws.running");
-    var done = function () { btn.disabled = false; btn.textContent = t("ws.run"); hideRunProgress(); };
+    btn.disabled = true; btn.dataset.running = "1"; var runLab = btn.querySelector("span"); if (runLab) runLab.textContent = t("ws.running");
+    var done = function () { delete btn.dataset.running; btn.disabled = !state.aoi; var l2 = btn.querySelector("span"); if (l2) l2.textContent = t("tx2.workspace.run"); hideRunProgress(); };
     var finish = function (res, fromCache) {
       state.results = res;
       state.results._input = input;   // the export endpoint replays exactly this
@@ -10718,7 +11963,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
       td(tr, feddan(c.areaM2), "num");
       td(tr, secondUnitValue(c.areaM2), "num");
       var tdp = td(tr, fmt(c.percent, 1) + "%", "num");
-      tdp.appendChild(barEl(c.percent));
+      tdp.appendChild(barEl(c.percent, c.color, Math.max.apply(null, r.classes.map(function (x) { return x.percent; }))));
       if (liveAcc) {
         td(tr, c.pa != null ? fmt(c.pa * 100, 1) + "%" : "—", "num");
         td(tr, c.ua != null ? fmt(c.ua * 100, 1) + "%" : "—", "num");
@@ -10960,9 +12205,11 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
     c.appendChild(el("span", null, label));
     row.appendChild(c);
   }
-  function barEl(percent) {
+  function barEl(percent, color, maxPercent) {
     var b = el("span", "bar");
-    var i = el("i"); i.style.width = Math.max(2, Math.min(100, percent)) + "%";
+    var scaled = maxPercent > 0 ? percent / maxPercent * 100 : percent;
+    var i = el("i"); i.style.width = Math.max(3, Math.min(100, scaled)) + "%";
+    if (color) i.style.background = color;
     b.appendChild(i);
     return b;
   }
@@ -11000,7 +12247,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
     var hole = document.createElementNS("http://www.w3.org/2000/svg", "text");
     hole.setAttribute("x", String(cx)); hole.setAttribute("y", String(cy - 6));
     hole.setAttribute("text-anchor", "middle");
-    hole.setAttribute("style", "font:600 26px var(--font);fill:var(--ink)");
+    hole.setAttribute("style", "font:600 26px var(--font);fill:#fff");
     hole.textContent = fmt(classes.length, 0);
     svg.appendChild(hole);
     var sub = document.createElementNS("http://www.w3.org/2000/svg", "text");
@@ -12184,6 +13431,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
       var name = b.getAttribute("data-tab");
       $$("#aoi-tabs .tab").forEach(function (x) { x.classList.toggle("is-on", x === b); });
       $$("#card-aoi .tabpanel").forEach(function (p) { p.classList.toggle("is-on", p.id === "panel-" + name); });
+      tx2SyncWorkspace();
     });
     $("#season-tabs").addEventListener("click", function (ev) {
       var b = ev.target.closest(".tab"); if (!b || b.disabled) return;
@@ -12321,8 +13569,23 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
 
 
   // ---------------------------------------------------------------- TerraX v2 UI wiring
+  var tx2LastResults = null;
   function tx2SyncWorkspace() {
     var step = state.results ? 3 : (state.aoi ? 2 : 1);
+    var ws = $("#view-workspace");
+    if (ws) {
+      if (state.results !== tx2LastResults) { tx2LastResults = state.results; ws.classList.remove("tx2-show-config"); }
+      ws.classList.toggle("tx2-step-1", step === 1);
+      ws.classList.toggle("tx2-step-2", step === 2);
+      ws.classList.toggle("tx2-step-3", step === 3);
+      ws.classList.toggle("tx2-has-results", !!state.results);
+      var activeTab = document.querySelector("#aoi-tabs .tab.is-on");
+      ws.classList.toggle("tx2-aoi-open", !!(activeTab && activeTab.getAttribute("data-tab") !== "upload"));
+      var backBtn = $("#tx2-back-results");
+      if (backBtn) backBtn.hidden = !(state.results && ws.classList.contains("tx2-show-config"));
+    }
+    var runBtn = $("#run-btn");
+    if (runBtn && !runBtn.dataset.running) runBtn.disabled = !state.aoi;
     var lab = $("#tx2-step-label"); if (lab) lab.textContent = t("tx2.workspace.step" + step);
     var prog = $("#tx2-progress");
     if (prog) Array.prototype.forEach.call(prog.children, function (s, i) { s.classList.toggle("is-on", i < step); });
@@ -12334,16 +13597,23 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
       var fd = $("#tx2-area-fd"), km = $("#tx2-area-km"), loc = $("#tx2-located"), gov = $("#tx2-gov");
       if (fd) fd.textContent = feddan(state.aoi.areaM2) + " fd";
       if (km) km.textContent = fmt(G.m2ToKm2(state.aoi.areaM2), 2) + " km²";
-      if (loc) loc.textContent = state.aoi.name || t("tx2.workspace.qesmBorg");
+      if (loc) loc.textContent = state.aoi.kind === "sample" ? t("tx2.workspace.qesmBorg") : (state.aoi.name || t("tx2.workspace.qesmBorg"));
       if (gov) gov.textContent = t("tx2.workspace.alexandria");
       var fc = $("#tx2-file-card");
-      if (fc) { fc.hidden = false; var fn = fc.querySelector("b"); if (fn && state.aoi.name) fn.textContent = state.aoi.name; }
+      if (fc) {
+        fc.hidden = false;
+        var fn = fc.querySelector("b");
+        if (fn) fn.textContent = state.aoi.kind === "sample" ? "Bourj_Elarab.rar" : (state.aoi.name || "");
+        var ext = (String(state.aoi.name || "").match(/\.([a-z0-9]+)$/i) || [])[1];
+        var extEl = fc.querySelector(".tx2-file-ext");
+        if (extEl) extEl.textContent = state.aoi.kind === "sample" ? "RAR" : (ext ? ext.toUpperCase() : "AOI");
+      }
     }
     var per = currentPeriod();
     var sr = $("#tx2-season-range");
     if (sr && per) sr.textContent = t("tx2.workspace.dateRange", { from: per.dateFrom, to: per.dateTo });
     var r = state.results;
-    ["#tx2-insight", "#tx2-kpi-grid", "#tx2-season-window", "#tx2-results-title"].forEach(function (id) {
+    ["#tx2-insight", "#tx2-kpi-grid", "#tx2-season-window", "#tx2-results-title", "#tx2-results-top"].forEach(function (id) {
       var n = $(id); if (n) n.hidden = !r;
     });
     if (r) {
@@ -12362,16 +13632,43 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
           season: t("ws.season." + r.season)
         });
       }
-      var rt = $("#tx2-results-title h2, #tx2-results-title b, #tx2-results-title");
-      if (rt && rt.id === "tx2-results-title" && !rt.children.length) rt.textContent = (state.aoi && state.aoi.name ? state.aoi.name : "Borg El Arab") + " · " + t("ws.season." + r.season);
+      var isSample = state.aoi && state.aoi.kind === "sample";
+      var areaName = isSample ? t("tx2.workspace.borgElArab")
+        : ((state.aoi && state.aoi.name) ? state.aoi.name.replace(/\.[a-z0-9]+$/i, "") : t("tx2.workspace.borgElArab"));
+      var rt = $("#tx2-results-title");
+      if (rt) rt.textContent = r.scheme === "crops"
+        ? t("tx2.workspace.resultsTitle", { area: areaName, season: t("ws.season." + r.season) })
+        : areaName + " · " + t("tx2.workspace.landCover");
+      var rm = $("#tx2-results-meta");
+      if (rm) rm.textContent = t("algo.names." + r.algorithm) + " · " +
+        (r.scheme === "crops" ? t("tx2.workspace.cropType") : t("tx2.workspace.landCover")) +
+        " · " + r.dateFrom + " \u2192 " + r.dateTo;
+      var rf = $("#tx2-results-file");
+      if (rf) rf.textContent = t("tx2.workspace.resultsFile", { file: isSample ? "Bourj_Elarab.rar" : ((state.aoi && state.aoi.name) || "Bourj_Elarab.rar") });
+      var ra = $("#tx2-results-area");
+      if (ra) ra.textContent = areaName + " · " + fmt(G.m2ToKm2(totalM2), 2) + " km\u00B2";
+      var rex = $("#tx2-results-ext");
+      if (rex) { var m2 = String((state.aoi && state.aoi.name) || "").match(/\.([a-z0-9]+)$/i); rex.textContent = isSample ? "RAR" : (m2 ? m2[1].toUpperCase() : "AOI"); }
+      var peak = document.querySelector(".tx2-season-peak");
+      if (peak) {
+        var pd = new Date(r.dateFrom + "T00:00:00"); pd.setMonth(pd.getMonth() + 3);
+        peak.textContent = t("tx2.workspace.ndviPeak", { month: pd.toLocaleDateString(state.lang === "ar" ? "ar-EG" : "en-GB", { month: "short" }) });
+      }
+      $$("#tx2-level-toggle [data-tx2-level]").forEach(function (b) {
+        b.classList.toggle("is-on", b.getAttribute("data-tx2-level") === currentScheme());
+      });
+      var lcm = $("#tx2-level-crop-meta");
+      if (lcm) lcm.textContent = (r.scheme === "crops" ? r.classes.length : 9) + " · " + t("ws.season." + r.season);
+      var lgT = document.querySelector(".tx2-legend-title");
+      if (lgT) lgT.textContent = t("tx2.workspace.legendTitle", { n: r.classes.length });
       var lc = $("#tx2-lc-bar");
       if (lc) {
         var pct = r.scheme === "general" && typeof r.oa === "number" ? r.oa * 100 : 86.1;
         lc.style.setProperty("--tx2-lc", pct + "%");
         var lcv = lc.querySelector("b, .num"); if (lcv) lcv.textContent = fmt(pct, 1) + "%";
       }
-      var sw = $("#tx2-season-window .tx2-season-dates, #tx2-season-window small");
-      if (sw) sw.textContent = r.dateFrom + " → " + r.dateTo;
+      var sw = $("#tx2-season-window");
+      if (sw) sw.title = r.dateFrom + " \u2192 " + r.dateTo;
     }
     var navUser = $("#tx2-nav-user");
     if (navUser) navUser.hidden = !!authSession();
@@ -12400,6 +13697,10 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
       ["#tx2-set-email", "#set-email"], ["#tx2-set-unit", "#set-unit"], ["#tx2-set-theme", "#set-theme"],
       ["#tx2-set-cloud", "#set-cloud"], ["#tx2-set-basemap", "#set-basemap"], ["#tx2-set-opacity", "#set-opacity"]];
     map2.forEach(function (p) { var a = $(p[0]), b = $(p[1]); if (a && b) { if (b.value) a.value = b.value; else b.value = a.value; } });
+    // Display identity: demo credential keeps its real login domain internally,
+    // but the UI shows the TerraX identity (demo@terrax.app / Demo user).
+    var em = $("#tx2-set-email"); if (em && /@deltavision\.app$/i.test(em.value)) em.value = "demo@terrax.app";
+    var nm = $("#tx2-set-name"); if (nm && nm.value === "Demo") nm.value = "Demo user";
     var unitEl = $("#tx2-set-unit"); if (unitEl) unitEl.value = state.secondUnit || "km2";
     var themeEl = $("#tx2-set-theme"); if (themeEl && themeEl.value === "light") themeEl.value = "system";
     var algo = $("#tx2-set-algo");
@@ -12490,9 +13791,31 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
       b.addEventListener("click", function () {
         $$("#tx2-unit-toggle [data-unit]").forEach(function (x) { x.classList.toggle("is-on", x === b); });
         var u = b.getAttribute("data-unit");
+        var rc = $("#results-card"); if (rc) rc.setAttribute("data-unit", u);
         if (u === "ha" || u === "km2") { state.secondUnit = u; var sel = $("#unit-second"); if (sel) sel.value = u; savePrefs(); renderResults(); }
       });
     });
+    var newBtn = $("#tx2-new-analysis");
+    if (newBtn) newBtn.addEventListener("click", function () {
+      var w = $("#view-workspace"); if (w) w.classList.add("tx2-show-config");
+      var panel = document.querySelector("#view-workspace .tx2-panel"); if (panel) panel.scrollTop = 0;
+      tx2SyncWorkspace();
+    });
+    var backRes = $("#tx2-back-results");
+    if (backRes) backRes.addEventListener("click", function () {
+      var w = $("#view-workspace"); if (w) w.classList.remove("tx2-show-config");
+      tx2SyncWorkspace();
+    });
+    $$("#tx2-level-toggle [data-tx2-level]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var target = document.querySelector('#level-seg .level-btn[data-scheme="' + b.getAttribute("data-tx2-level") + '"]');
+        if (target) target.click();
+        tx2SyncWorkspace();
+      });
+    });
+    var op = $("#overlay-opacity"), opVal = document.querySelector(".tx2-opacity-value");
+    function syncOpacity() { if (op && opVal) opVal.textContent = Math.round(parseFloat(op.value) * 100) + "%"; }
+    if (op) { op.addEventListener("input", syncOpacity); syncOpacity(); }
     var play = $("#tx2-season-play");
     if (play) play.addEventListener("click", function () {
       var ndvi = document.querySelector('#scene-seg button[data-scene="ndvi"]');
@@ -12539,6 +13862,433 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRhhfAgBXRUJQVlA4IAxfAgBQ5wedASp
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+
+/* =====================================================================
+   TX3-IDENTITY-ANIM — Worker A animation module (standalone, DOM-only;
+   the main app IIFE above is untouched). Identity: injects the poster
+   TerraX lockup into the print-report header + in-page report head.
+   Motion: scroll-reveal, counters, nav pill, hero parallax, FAQ,
+   dropzone pulse hooks, workspace step fade, results stagger trigger.
+   Fail-visible: nothing is hidden unless this module runs with motion
+   enabled. Disable with ?noanim=1 or localStorage tx3_noanim=1;
+   prefers-reduced-motion is honoured automatically.
+   ===================================================================== */
+(function () {
+  "use strict";
+  if (window.__tx3Anim) return;
+  window.__tx3Anim = true;
+  var root = document.documentElement;
+  function each(list, fn) { if (list) Array.prototype.forEach.call(list, fn); }
+  function safe(fn) { try { fn(); } catch (e) { /* one broken hook must not kill the rest */ } }
+  function closest(node, sel) {
+    while (node && node.nodeType === 1) {
+      if (node.matches ? node.matches(sel) : node.msMatchesSelector(sel)) return node;
+      node = node.parentElement;
+    }
+    return null;
+  }
+
+  var noanim = /[?&#]noanim=1\b/.test(location.href);
+  try { if (localStorage.getItem("tx3_noanim") === "1") noanim = true; } catch (e) { /* private mode */ }
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var enabled = !noanim && !reduced;
+  if (noanim) root.classList.add("tx3-noanim");
+
+  /* ------------------------------------------------ print identity logo */
+  function logoSvgString(prefix) {
+    return '<svg viewBox="0 0 180 66" width="168" height="62" role="img" aria-label="TerraX" xmlns="http://www.w3.org/2000/svg">'
+      + '<defs>'
+      + '<linearGradient id="' + prefix + '-x" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#8bd10f"/><stop offset=".45" stop-color="#2fa84f"/><stop offset="1" stop-color="#0a7a6b"/></linearGradient>'
+      + '<linearGradient id="' + prefix + '-leaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f9e44"/><stop offset=".55" stop-color="#57b81e"/><stop offset="1" stop-color="#8bd10f"/></linearGradient>'
+      + '<linearGradient id="' + prefix + '-swoosh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7ac70c"/><stop offset=".55" stop-color="#0a7a6b"/><stop offset="1" stop-color="#0a2a6b"/></linearGradient>'
+      + '</defs>'
+      + '<path d="M12 30C50 5 104-1 142 12" fill="none" stroke="url(#' + prefix + '-swoosh)" stroke-width="5.5" stroke-linecap="round"/>'
+      + '<path d="M18 35C54 14 102 7 136 17" fill="none" stroke="#0a2a6b" stroke-width="3" stroke-linecap="round" opacity=".9"/>'
+      + '<g transform="translate(9 0) skewX(-4)"><text x="2" y="58" font-family="Poppins,Cairo,sans-serif" font-size="46" font-weight="700" font-style="italic" letter-spacing="-2" textLength="148" lengthAdjust="spacingAndGlyphs">'
+      + '<tspan fill="#0a2a6b" stroke="#0a2a6b" stroke-width=".8" stroke-linejoin="round">Terra</tspan>'
+      + '<tspan fill="url(#' + prefix + '-x)" stroke="url(#' + prefix + '-x)" stroke-width=".8" stroke-linejoin="round" font-size="57">X</tspan></text></g>'
+      + '<path d="M150 24C150 10 160 3 176 2C175 16 165 25 150 24Z" fill="url(#' + prefix + '-leaf)"/>'
+      + '<path d="M153 22C160 15 167 9 174 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>'
+      + '</svg>';
+  }
+  function lockupHtml(prefix) {
+    return '<div class="tx3-print-logo" dir="ltr" style="display:flex;align-items:center;gap:16px;margin:0 0 10px">'
+      + logoSvgString(prefix)
+      + '<div><div style="color:#0a2a6b;font:italic 700 13px Poppins,Cairo,sans-serif">AI-Powered Land &amp; Crop Intelligence</div>'
+      + '<div style="display:inline-block;margin-top:6px;padding:4px 14px;border-radius:999px;color:#fff;'
+      + 'background:linear-gradient(90deg,#3da35d,#0a7a6b 48%,#0a2a6b);font:italic 700 11.5px Poppins,Cairo,sans-serif;'
+      + '-webkit-print-color-adjust:exact;print-color-adjust:exact">Smarter Earth. Smarter Agriculture.</div></div></div>';
+  }
+  safe(function printWindowLogo() {
+    var origOpen = window.open;
+    if (!origOpen || origOpen.__tx3) return;
+    var wrapped = function () {
+      var w = origOpen.apply(window, arguments);
+      if (w) {
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries++;
+          try {
+            if (w.closed || tries > 60) { clearInterval(timer); return; }
+            var d = w.document;
+            if (!d || d.querySelector(".tx3-print-logo")) { if (d && d.querySelector(".tx3-print-logo")) clearInterval(timer); return; }
+            var header = d.querySelector("header");
+            /* only the print report: header + classified map/table */
+            if (header && d.querySelector("img.map, table")) {
+              var holder = d.createElement("div");
+              holder.innerHTML = lockupHtml("tx3p");
+              header.insertBefore(holder.firstChild, header.firstChild);
+              clearInterval(timer);
+            }
+          } catch (e) { clearInterval(timer); }
+        }, 70);
+      }
+      return w;
+    };
+    wrapped.__tx3 = true;
+    window.open = wrapped;
+  });
+  safe(function reportHeadLogo() {
+    var rh = document.getElementById("report-head");
+    if (!rh || !window.MutationObserver) return;
+    var inject = function () {
+      if (!rh.children.length || rh.querySelector(".tx3-report-logo")) return;
+      var holder = document.createElement("div");
+      holder.innerHTML = '<div class="tx3-report-logo" dir="ltr">'
+        + '<svg viewBox="0 0 180 66" role="img" aria-label="TerraX" focusable="false"><use href="#tx3-logo-light"></use></svg>'
+        + '<span class="tx3-brand-copy"><small class="tx3-subtitle">AI-Powered Land &amp; Crop Intelligence</small>'
+        + '<small class="tx3-tagline-pill">Smarter Earth. Smarter Agriculture.</small></span></div>';
+      rh.insertBefore(holder.firstChild, rh.firstChild);
+    };
+    new MutationObserver(inject).observe(rh, { childList: true });
+    inject();
+  });
+
+  if (!enabled) {
+    each(document.querySelectorAll(".reveal"), function (n) { n.classList.add("is-in"); });
+    return;
+  }
+  root.classList.add("tx3-anim");
+  window.TX3 = {
+    disable: function () {
+      root.classList.remove("tx3-anim");
+      root.classList.add("tx3-noanim");
+      each(document.querySelectorAll(".tx3-pre"), function (n) { n.classList.remove("tx3-pre"); n.classList.add("is-in"); });
+    }
+  };
+
+  /* ------------------------------------------------------ scroll reveal */
+  var revealIO = null;
+  var revealSeen = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+  function revealIn(node) {
+    node.classList.add("tx3-in");
+    node.classList.add("is-in");
+    var delay = parseInt(node.getAttribute("data-tx3-delay") || "0", 10) || 0;
+    setTimeout(function () {
+      node.classList.remove("tx3-pre");
+      node.classList.remove("tx3-in");
+      node.style.removeProperty("--tx3-delay");
+    }, 800 + delay);
+  }
+  function scanReveals() {
+    var sel = ".reveal, .tx3-reveal, .tx2-step-card, .tx2-level-card, .tx2-band-stat,"
+      + " .limit, .tx2-talk-card, .tx2-set-section, .tx2-footer-grid > *,"
+      + " .feature-grid > *, .tx2-about-numbers > *";
+    var perParent = typeof WeakMap !== "undefined" ? new WeakMap() : null;
+    each(document.querySelectorAll(sel), function (node) {
+      if (revealSeen && revealSeen.has(node)) return;
+      var rect = node.getBoundingClientRect();
+      if (!rect.height && !rect.width) return; /* hidden view: rescan on route change */
+      if (revealSeen) revealSeen.add(node);
+      if (!revealIO || rect.top < window.innerHeight * 0.92) { node.classList.add("is-in"); return; }
+      var idx = 0;
+      if (perParent && node.parentElement) {
+        idx = perParent.get(node.parentElement) || 0;
+        perParent.set(node.parentElement, idx + 1);
+      }
+      var delay = Math.min(idx * 70, 350);
+      node.setAttribute("data-tx3-delay", String(delay));
+      node.style.setProperty("--tx3-delay", delay + "ms");
+      node.classList.add("tx3-pre");
+      revealIO.observe(node);
+    });
+  }
+  safe(function initReveal() {
+    if ("IntersectionObserver" in window) {
+      revealIO = new IntersectionObserver(function (entries) {
+        each(entries, function (en) {
+          if (en.isIntersecting) { revealIO.unobserve(en.target); revealIn(en.target); }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    }
+    scanReveals();
+    /* safety net: anything pre-hidden that is on screen after 3s shows */
+    setTimeout(function () {
+      each(document.querySelectorAll(".tx3-pre"), function (node) {
+        var r = node.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) revealIn(node);
+      });
+    }, 3000);
+  });
+
+  /* ---------------------------------------------------------- counters */
+  var counterSeen = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+  function formatCount(value, decimals, grouped) {
+    var s = value.toFixed(decimals);
+    if (grouped) {
+      var parts = s.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      s = parts.join(".");
+    }
+    return s;
+  }
+  function runCounter(node) {
+    var original = node.textContent;
+    var value, decimals, grouped = false, prefix = "", suffix = "";
+    if (node.hasAttribute("data-count")) {
+      value = parseFloat(node.getAttribute("data-count"));
+      var raw = String(node.getAttribute("data-count"));
+      decimals = node.hasAttribute("data-count-decimals")
+        ? parseInt(node.getAttribute("data-count-decimals"), 10)
+        : (raw.indexOf(".") >= 0 ? raw.split(".")[1].length : 0);
+      prefix = node.getAttribute("data-count-prefix") || "";
+      suffix = node.getAttribute("data-count-suffix") || "";
+      grouped = Math.abs(value) >= 10000;
+    } else {
+      var groups = original.match(/\d[\d,]*(?:\.\d+)?/g) || [];
+      if (groups.length !== 1) return; /* e.g. "4 + 11", "455 / 340" stay as-is */
+      var m = original.match(/^(\D*?)([\d,]+(?:\.\d+)?)(\D*)$/);
+      if (!m) return;
+      prefix = m[1]; suffix = m[3];
+      grouped = m[2].indexOf(",") >= 0;
+      decimals = m[2].indexOf(".") >= 0 ? m[2].split(".")[1].length : 0;
+      value = parseFloat(m[2].replace(/,/g, ""));
+    }
+    if (!isFinite(value)) return;
+    var duration = 900, start = null;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = prefix + formatCount(value * eased, decimals, grouped) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+      else node.textContent = original; /* land on the exact published value */
+    }
+    requestAnimationFrame(frame);
+  }
+  safe(function initCounters() {
+    var sel = "[data-count], .tx2-band-stat b, .tx2-hero-stat b," /* #hero-feddan excluded: exact published area stays stable */
+      + " .tx2-oa-card b, .tx2-level-card b.num, .tx2-about-numbers b,"
+      + " .tx2-auth-panel-stats b";
+    var nodes = [];
+    each(document.querySelectorAll(sel), function (node) {
+      if (counterSeen && counterSeen.has(node)) return;
+      if (counterSeen) counterSeen.add(node);
+      nodes.push(node);
+    });
+    if (!("IntersectionObserver" in window)) return; /* values already correct */
+    var io = new IntersectionObserver(function (entries) {
+      var batch = 0;
+      each(entries, function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var delay = Math.min(batch++ * 90, 360);
+        setTimeout(function () { runCounter(en.target); }, delay);
+      });
+    }, { threshold: 0.35 });
+    each(nodes, function (node) { io.observe(node); });
+  });
+
+  /* ------------------------------------------------------------ nav pill */
+  var positionPill = function () {};
+  safe(function initNavPill() {
+    var links = document.getElementById("nav-links");
+    if (!links) return;
+    var pill = document.createElement("span");
+    pill.className = "tx3-nav-pill tx3-pill-init";
+    pill.setAttribute("aria-hidden", "true");
+    links.appendChild(pill);
+    positionPill = function () {
+      var active = links.querySelector("a.is-active, a.active, a[aria-current]");
+      if (!active || !active.offsetWidth) { pill.style.opacity = "0"; return; }
+      pill.style.width = active.offsetWidth + "px";
+      pill.style.height = active.offsetHeight + "px";
+      pill.style.transform = "translate(" + active.offsetLeft + "px," + active.offsetTop + "px)";
+      pill.style.opacity = "1";
+    };
+    requestAnimationFrame(function () {
+      positionPill();
+      requestAnimationFrame(function () { pill.classList.remove("tx3-pill-init"); });
+    });
+    window.addEventListener("resize", positionPill);
+    window.addEventListener("load", positionPill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionPill);
+    if (window.MutationObserver) {
+      new MutationObserver(function () { requestAnimationFrame(positionPill); })
+        .observe(links, { attributes: true, attributeFilter: ["class"], subtree: true });
+      new MutationObserver(function () {
+        setTimeout(positionPill, 80); setTimeout(positionPill, 400);
+      }).observe(root, { attributes: true, attributeFilter: ["lang", "dir"] });
+    }
+  });
+
+  /* ------------------------------------------------------- hero parallax */
+  safe(function initParallax() {
+    var media = document.querySelector(".tx2-hero-media");
+    var img = media && media.querySelector("img");
+    if (!img) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (window.innerWidth <= 640) { img.style.removeProperty("--tx3-py"); return; }
+      var rect = media.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      var offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.03;
+      offset = Math.max(-14, Math.min(14, offset));
+      img.style.setProperty("--tx3-py", offset.toFixed(1) + "px");
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+
+  /* ------------------------------------------------------------ FAQ */
+  safe(function initFaq() {
+    document.addEventListener("click", function (e) {
+      var summary = closest(e.target, ".faq summary, #about-steps summary");
+      if (!summary) return;
+      var det = summary.parentElement;
+      var body = det && det.children[1];
+      if (!det || !body || det.dataset.tx3Busy || !body.animate) return; /* native toggle */
+      e.preventDefault();
+      det.dataset.tx3Busy = "1";
+      var done = function () {
+        body.style.height = ""; body.style.overflow = "";
+        delete det.dataset.tx3Busy;
+      };
+      if (!det.open) {
+        det.open = true;
+        var h = body.scrollHeight;
+        body.style.overflow = "hidden";
+        var open = body.animate(
+          [{ height: "0px", opacity: 0, transform: "translateY(-4px)" },
+           { height: h + "px", opacity: 1, transform: "translateY(0)" }],
+          { duration: 340, easing: "cubic-bezier(0.2,0.8,0.2,1)" });
+        open.onfinish = done; open.oncancel = done;
+      } else {
+        var h2 = body.scrollHeight;
+        body.style.overflow = "hidden";
+        var close = body.animate(
+          [{ height: h2 + "px", opacity: 1, transform: "translateY(0)" },
+           { height: "0px", opacity: 0, transform: "translateY(-4px)" }],
+          { duration: 300, easing: "cubic-bezier(0.2,0.8,0.2,1)" });
+        close.onfinish = function () { det.open = false; done(); };
+        close.oncancel = done;
+      }
+    });
+  });
+
+  /* --------------------------------------------------------- dropzones */
+  safe(function initDropzones() {
+    function clearAll() {
+      each(document.querySelectorAll(".dropzone.tx3-dragover"), function (n) {
+        n.classList.remove("tx3-dragover");
+      });
+    }
+    document.addEventListener("dragenter", function (e) {
+      var dz = closest(e.target, ".dropzone");
+      if (dz) dz.classList.add("tx3-dragover");
+    });
+    document.addEventListener("dragleave", function (e) {
+      var dz = closest(e.target, ".dropzone");
+      if (dz && !(e.relatedTarget && dz.contains(e.relatedTarget))) dz.classList.remove("tx3-dragover");
+    });
+    document.addEventListener("drop", clearAll);
+    document.addEventListener("dragend", clearAll);
+  });
+
+  /* ------------------------------------------- workspace step transition */
+  safe(function initStepFade() {
+    var prog = document.getElementById("tx2-progress");
+    var panel = document.querySelector(".tx2-panel");
+    if (!prog || !panel || !window.MutationObserver) return;
+    function currentStep() {
+      var n = 0;
+      each(prog.children, function (seg) { if (seg.classList.contains("is-on")) n++; });
+      return n || 1;
+    }
+    var last = currentStep();
+    prog.setAttribute("aria-valuenow", String(last));
+    var timer = null;
+    new MutationObserver(function () {
+      var step = currentStep();
+      if (step === last) return;
+      last = step;
+      prog.setAttribute("aria-valuenow", String(step));
+      var ws = document.getElementById("view-workspace");
+      if (!ws || !ws.classList.contains("is-on")) return;
+      panel.classList.remove("tx3-step-in");
+      void panel.offsetWidth; /* restart the fade */
+      panel.classList.add("tx3-step-in");
+      clearTimeout(timer);
+      timer = setTimeout(function () { panel.classList.remove("tx3-step-in"); }, 900);
+    }).observe(prog, { attributes: true, attributeFilter: ["class"], subtree: true });
+  });
+
+  /* ------------------------------------- results / legend stagger trigger */
+  safe(function initResults() {
+    var card = document.getElementById("results-card");
+    var body = document.getElementById("results-body");
+    var legendCard = document.getElementById("tx2-legend-card");
+    var legend = document.getElementById("legend");
+    function inView(node) {
+      if (!node) return false;
+      var r = node.getBoundingClientRect();
+      return r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
+    }
+    function check() {
+      if (card && body && !body.hidden && inView(card)) card.classList.add("tx3-results-in");
+      if (legendCard && legend && legend.children.length && inView(legendCard)) {
+        legendCard.classList.add("tx3-legend-in");
+      }
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(check, { threshold: 0.12 });
+      if (card) io.observe(card);
+      if (legendCard) io.observe(legendCard);
+      each(document.querySelectorAll("[data-tx3-results], .tx3-results"), function (node) {
+        new IntersectionObserver(function (entries) {
+          each(entries, function (en) {
+            if (en.isIntersecting) en.target.classList.add("tx3-results-in");
+          });
+        }, { threshold: 0.12 }).observe(node);
+      });
+    }
+    if (window.MutationObserver) {
+      var queued = false;
+      var queue = function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; check(); });
+      };
+      if (card) new MutationObserver(queue).observe(card, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      if (legend) new MutationObserver(queue).observe(legend, { childList: true });
+    }
+    check();
+  });
+
+  /* ------------------------------------------------------- route changes */
+  window.addEventListener("hashchange", function () {
+    requestAnimationFrame(function () {
+      safe(scanReveals);
+      safe(positionPill);
+    });
+  });
+})();
+/* /TX3-IDENTITY-ANIM */
 
 </script>
 </body>

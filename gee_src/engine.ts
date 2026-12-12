@@ -562,12 +562,13 @@ const DISTANCE_BASED: AlgoKey[] = ["svm", "knn", "mindist_e"];
  *  standardized image and a mapper that applies the SAME transform to any
  *  sampled table (training and validation rows alike). */
 export function standardize(feats: any, trainTable: any, bands: any) {
-  const stats = trainTable.reduceColumns({
-    selectors: bands,
-    reducer: ee.Reducer.mean().combine({ reducer2: ee.Reducer.stdDev(), sharedInputs: true }),
-  });
-  const mu = ee.List(stats.get("mean"));
-  const sd = ee.List(stats.get("stdDev")).map((v: any) => ee.Number(v).max(1e-6));
+  // NOTE: reduceColumns with a combined mean+stdDev reducer over many
+  // selectors fails server-side ("Need 1 inputs for Reducer.combine") —
+  // that is exactly why SVM/k-NN/minimum-distance showed "failed" in the
+  // league. Per-band aggregates build a valid graph.
+  const mu = bands.map((b: any) => trainTable.aggregate_mean(b));
+  const sd = bands.map((b: any) => ee.Number(
+    ee.Dictionary(trainTable.aggregate_stats(b)).get("variance")).sqrt().max(1e-6));
   const featsStd = feats.select(bands)
     .subtract(ee.Image.constant(mu)).divide(ee.Image.constant(sd)).rename(bands);
   const idx = ee.List.sequence(0, bands.size().subtract(1));

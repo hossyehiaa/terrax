@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/version.json",
-  "buildCommand": "python3 -m pip install -r requirements.txt && python3 build.py && bash scripts/build_gee.sh",
+  "buildCommand": "python3 build.py && bash scripts/build_gee.sh",
   "outputDirectory": "public",
   "cleanUrls": true,
   "functions": {

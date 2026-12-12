@@ -23,7 +23,7 @@ OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "public" / "ind
 # ---------------------------------------------------------------- images
 # name -> (source png, max width, webp quality). Verified by VLM earlier.
 IMAGE_SPEC = {
-    "hero":      ("hero.png", 1100, 76),
+    "hero":      ("hero.png", 1600, 86),
     "c_space":   ("c_space.png", 900, 72),
     "c_drone":   ("c_drone.png", 900, 72),
     "c_tablet":  ("c_tablet.png", 800, 74),

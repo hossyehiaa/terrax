@@ -53,12 +53,21 @@ module.exports = async function (req, res) {
       ...sanitizeHistory(b.history),
       { role: "user", content: message },
     ];
-    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + process.env.GROQ_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile", messages, temperature: 0.4, max_tokens: 700 }),
-    });
-    if (!r.ok) return json(res, { ok: false, error: "CHAT_UPSTREAM" }, 502);
+    const models = [process.env.GROQ_MODEL || "llama-3.3-70b-versatile", "llama-3.1-8b-instant", "openai/gpt-oss-120b"];
+    let r = null, lastStatus = 0, lastBody = "";
+    for (const model of [...new Set(models)]) {
+      r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + process.env.GROQ_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ model, messages, temperature: 0.4, max_tokens: 700 }),
+      });
+      if (r.ok) break;
+      lastStatus = r.status;
+      lastBody = (await r.text().catch(() => "")).slice(0, 300);
+      console.error("groq chat failed", model, lastStatus, lastBody);
+      if (lastStatus !== 400 && lastStatus !== 404) break; // auth/rate errors won't heal by switching model
+    }
+    if (!r || !r.ok) return json(res, { ok: false, error: "CHAT_UPSTREAM", upstreamStatus: lastStatus }, 502);
     const j = await r.json();
     const reply = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
     if (!reply) return json(res, { ok: false, error: "CHAT_UPSTREAM" }, 502);

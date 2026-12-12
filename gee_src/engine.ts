@@ -566,9 +566,11 @@ export function standardize(feats: any, trainTable: any, bands: any) {
   // selectors fails server-side ("Need 1 inputs for Reducer.combine") —
   // that is exactly why SVM/k-NN/minimum-distance showed "failed" in the
   // league. Per-band aggregates build a valid graph.
-  const mu = bands.map((b: any) => trainTable.aggregate_mean(b));
-  const sd = bands.map((b: any) => ee.Number(
-    ee.Dictionary(trainTable.aggregate_stats(b)).get("variance")).sqrt().max(1e-6));
+  const mu = ee.List(trainTable.reduceColumns({
+    reducer: ee.Reducer.mean(), selectors: bands }).get("mean"));
+  const sd = ee.List(trainTable.reduceColumns({
+    reducer: ee.Reducer.stdDev(), selectors: bands }).get("stdDev"))
+    .map((v: any) => ee.Number(v).max(1e-6));
   const featsStd = feats.select(bands)
     .subtract(ee.Image.constant(mu)).divide(ee.Image.constant(sd)).rename(bands);
   const idx = ee.List.sequence(0, bands.size().subtract(1));

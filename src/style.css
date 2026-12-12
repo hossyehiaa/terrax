@@ -4157,3 +4157,104 @@ body.is-workspace .tx-chat { bottom: 14px; }
   #view-workspace .tx2-results-bar { overflow-x: auto; scrollbar-width: none; }
   #view-workspace .tx2-results-bar::-webkit-scrollbar { display: none; }
 }
+
+/* =====================================================================
+   MOBILE WORKSPACE MAP CHROME — <=768px only, desktop untouched.
+   One search bar, one scrollable tool pill, no stacked overlays.
+   ===================================================================== */
+@media (max-width: 768px) {
+  /* map ~46vh, panel below scrolls with room for the chat bubble */
+  #view-workspace .ws-grid.tx2-ws-grid { grid-template-rows: 46dvh auto auto; }
+  #view-workspace .tx2-map-card { height: 46dvh; min-height: 340px; }
+  #view-workspace .ws-side.tx2-panel, #view-workspace .ws-results.tx2-results { padding-bottom: 84px; }
+
+  /* search: compact, full width */
+  #view-workspace .tx2-map-search { top: 10px; inset-inline: 10px; width: auto; min-height: 44px; padding-inline: 14px; }
+
+  /* draw icons + Upload/Draw/Circle/Box: ONE horizontally scrollable pill */
+  #view-workspace .tx2-map-drawtools {
+    top: 62px; inset-inline: 10px; display: flex; align-items: center; gap: 6px;
+    padding: 4px; border-radius: 999px; overflow-x: auto; overflow-y: hidden;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    background: var(--tx2-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid var(--tx2-line-dark); box-shadow: var(--tx2-shadow);
+  }
+  #view-workspace .tx2-map-drawtools::-webkit-scrollbar { display: none; }
+  #view-workspace .tx2-map-drawtools .seg { display: flex; flex: 0 0 auto; background: none; border: 0; box-shadow: none; padding: 0; }
+  #view-workspace #draw-tools button { min-width: 44px; min-height: 44px; border-radius: 999px; }
+  #view-workspace .tx2-aoi-tabs {
+    display: flex; flex: 0 0 auto; flex-wrap: nowrap; gap: 2px; padding: 0;
+    background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  #view-workspace .tx2-aoi-tabs .tab { flex: 0 0 auto; min-height: 44px; padding: 6px 14px; font-size: .82rem; white-space: nowrap; }
+
+  /* hint card: hidden on mobile (panel below explains the next step) */
+  #view-workspace .tx2-map-empty { display: none !important; }
+
+  /* preview honesty note: slim strip under the tool pill, clear of zoom */
+  #view-workspace .tx2-preview-note {
+    top: 122px; bottom: auto; inset-inline-start: 10px; inset-inline-end: auto; transform: none;
+    width: calc(100% - 68px); max-width: calc(100% - 68px);
+    padding: 7px 12px; border-radius: 14px; font-size: .72rem; line-height: 1.4; text-align: start;
+  }
+  [dir="rtl"] #view-workspace .tx2-preview-note { transform: none; }
+  #view-workspace.tx2-has-results:not(.tx2-show-config) .tx2-preview-note { display: none; }
+  #view-workspace .tx2-located-toast { top: 122px; inset-inline: 10px; width: auto; }
+
+  /* zoom: small, inline-end, below the tool pill */
+  #view-workspace .leaflet-top.leaflet-left { top: 122px; right: 10px; left: auto; }
+  [dir="rtl"] #view-workspace .leaflet-top.leaflet-left { right: auto; left: 10px; }
+  #view-workspace .leaflet-control-zoom a { width: 38px; height: 38px; line-height: 38px; font-size: 16px; }
+  #view-workspace.tx2-has-results:not(.tx2-show-config) .leaflet-top.leaflet-left { top: 132px; }
+
+  /* basemap + fit: one slim horizontal pill at the map's bottom-end */
+  #view-workspace .tx2-map-toolbar {
+    top: auto; bottom: 10px; inset-inline-end: 10px; inset-inline-start: auto;
+    display: flex; gap: 6px; align-items: center;
+  }
+  #view-workspace .tx2-map-toolbar .seg-icons { display: flex; gap: 2px; padding: 3px; border-radius: 999px; }
+  #view-workspace .tx2-map-toolbar .seg-icons button { min-width: 38px; min-height: 38px; border-radius: 999px; }
+  #view-workspace #map-utility button:not(#fit-btn) { display: none; }
+  #view-workspace .map-coords { display: none !important; }
+  #view-workspace .leaflet-bottom.leaflet-right { bottom: 56px; right: 10px; }
+  #view-workspace .leaflet-control-attribution {
+    max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 8.5px; border-radius: 8px; margin: 0;
+  }
+
+  /* legend + opacity: only with results, slim, above the basemap pill */
+  #view-workspace:not(.tx2-has-results) .tx2-legend-card { display: none !important; }
+  #view-workspace .tx2-legend-card {
+    bottom: 56px; inset-inline-start: 10px; width: min(220px, 54%); max-width: 54%;
+    max-height: calc(100% - 188px); overflow-y: auto; padding: 10px 12px 8px;
+  }
+  #view-workspace .tx2-legend-title { margin-bottom: 4px; }
+  #view-workspace .tx2-legend-card .legend-item { min-height: 26px; padding: 2px 6px; font-size: .76rem; }
+  #view-workspace .tx2-opacity-row { margin-top: 8px; padding-top: 8px; gap: 8px; }
+  #view-workspace .tx2-opacity-row .opacity > span { display: none; }
+  #view-workspace .tx2-opacity-row input[type="range"] { min-width: 0; }
+  #view-workspace .tx2-season-window { display: none !important; }
+
+  /* results bar: compact, layer tabs scroll in one row */
+  #view-workspace .tx2-results-bar {
+    top: 10px; inset-inline: 10px; margin: 0; padding: 10px 12px; max-width: none;
+    flex-wrap: wrap; gap: 8px; overflow: hidden;
+  }
+  #view-workspace .tx2-results-title { font-size: 1.05rem; }
+  #view-workspace .tx2-results-meta { font-size: .74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #view-workspace .tx2-layer-tabs {
+    flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start;
+  }
+  #view-workspace .tx2-layer-tabs::-webkit-scrollbar { display: none; }
+  #view-workspace .tx2-layer-tabs .seg { flex: 0 0 auto; display: flex; }
+  #view-workspace .tx2-layer-tabs .seg button { min-height: 34px; padding: 6px 12px; font-size: .8rem; white-space: nowrap; }
+
+  /* chatbot bubble smaller, clear of panel CTAs (panel has bottom room) */
+  .tx-chat { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); inset-inline-end: 12px; }
+  .tx-chat-fab { width: 48px; height: 48px; }
+  .tx-chat-fab svg { width: 23px; height: 23px; }
+}
+@media (max-width: 480px) {
+  #view-workspace .ws-grid.tx2-ws-grid { grid-template-rows: 46dvh auto auto; }
+  #view-workspace .tx2-map-card { height: 46dvh; min-height: 340px; }
+}

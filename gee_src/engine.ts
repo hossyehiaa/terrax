@@ -842,7 +842,7 @@ export function aoiBbox(aoiGeo?: AoiGeoInput): [number, number, number, number] 
  *  Steps down the dimension ladder until a render succeeds; returns the
  *  verified URL (the fetch also warms EE's cache for the browser) or null. */
 async function verifiedThumbUrl(
-  classified: any, vis: any, aoi: any, dims: number[], timeoutMs = 45000
+  classified: any, vis: any, aoi: any, dims: number[], timeoutMs = 30000
 ): Promise<string | null> {
   for (const dim of dims) {
     try {
@@ -1675,7 +1675,7 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
     if (accP) accP.catch(() => { /* not needed for the export */ });
     const wantDim = (input as any).thumbDim || 1400;
     const thumbUrl = await verifiedThumbUrl(classified, vis, aoi,
-      [wantDim, 1000, 720, 512].filter((d, i, a) => d <= wantDim && a.indexOf(d) === i));
+      [wantDim, 900, 640].filter((d, i, a) => d <= wantDim && a.indexOf(d) === i));
     return {
       mode: "live", algorithm: input.algorithm, season: input.season, scheme,
       family, activeClassIds: active, excludedClassIds: excluded,

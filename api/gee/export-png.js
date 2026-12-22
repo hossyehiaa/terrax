@@ -108,7 +108,7 @@ module.exports = async function (req, res) {
         return undefined;
       })(),
       aoiName: body.aoiName ? String(body.aoiName) : undefined,
-      thumbDim: 1400,
+      thumbDim: 1100,
     };
     if (!input.algorithm) return json(res, { error: "unknown_algorithm" }, 400);
     const key = cache.runKey(input) + ':png';   // normalized input — same key family as /run (raw body split the cache)

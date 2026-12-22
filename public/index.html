@@ -3796,6 +3796,16 @@ input.tx2-toggle:focus-visible { outline: 3px solid rgba(200, 230, 77, 0.85); ou
   background: rgba(200, 230, 77, 0.3); font-family: var(--tx2-serif); color: var(--tx2-ink);
 }
 .tx2-about .tx-note { color: var(--tx2-muted); font-size: 0.9rem; margin-top: 18px; }
+.tx2-about .tx-member-body b { display: block; line-height: 1.35; }
+.tx2-about .tx-member-body small { display: block; margin-top: 2px; color: var(--tx2-muted); font-size: .78rem; font-weight: 500; }
+.tx2-about .tx-member-lead { outline: 2px solid rgba(200,230,77,.7); }
+.tx2-about .tx-sup-title { margin: 30px 0 14px; font-family: var(--tx2-serif); font-size: 1.35rem; color: var(--tx2-ink); }
+.tx2-about .tx-supervisors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tx2-about .tx-supervisor { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; background: var(--tx2-dark, #0d1f16); color: #f4f4ec; border: 1px solid rgba(200,230,77,.35); }
+.tx2-about .tx-supervisor b { display: block; font-size: 1.05rem; }
+.tx2-about .tx-supervisor small { display: block; margin-top: 3px; color: #c8e64d; font-size: .82rem; letter-spacing: .04em; }
+.tx2-about .tx-sup-avatar { width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: rgba(200,230,77,.18); color: #c8e64d; font-family: var(--tx2-serif); font-weight: 700; }
+@media (max-width: 640px) { .tx2-about .tx-supervisors { grid-template-columns: minmax(0,1fr); } }
 
 /* ---------------------------------------------------------- AUTH */
 .tx2-auth .auth-wrap {
@@ -5319,9 +5329,9 @@ body.is-workspace .tx-chat { bottom: 14px; }
             <div class="dropzone tx2-dropzone" id="shp-drop">
               <svg class="icon tx2-upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"></path></svg>
               <b class="tx2-dropzone-title" data-i18n="tx2.workspace.uploadTitle">Upload your study area</b><small class="tx2-dropzone-sub" data-i18n="tx2.workspace.dragNote">Drag a file here — the map zooms to it automatically</small>
-              <span class="tx2-browse-btn"><svg class="icon tx2-browse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"></path><path d="M14 3v5h5"></path></svg><span data-i18n="tx2.workspace.browse">Browse files</span></span>              <div class="tx2-format-chips" aria-hidden="true"><span class="chip">.rar</span><span class="chip">.zip</span><span class="chip">.shp</span><span class="chip">.geojson</span><span class="chip">.kml</span><span class="chip">.csv</span><span class="chip">.xlsx</span></div>
+              <span class="tx2-browse-btn"><svg class="icon tx2-browse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"></path><path d="M14 3v5h5"></path></svg><span data-i18n="tx2.workspace.browse">Browse files</span></span>              <div class="tx2-format-chips" aria-hidden="true"><span class="chip">.zip</span><span class="chip">.shp</span><span class="chip">.geojson</span></div>
             <p class="tx2-shapefile-note" data-i18n="tx2.workspace.shapefileNote">Shapefiles: include .shp, .dbf, .prj (and .shx). Up to 50 MB.</p>
-              <input type="file" id="shp-input" multiple accept=".shp,.dbf,.prj,.cpg,.shx,.zip" aria-label="Shapefile">
+              <input type="file" id="shp-input" multiple accept=".shp,.dbf,.prj,.cpg,.shx,.zip,.geojson,.json,.rar,.7z" aria-label="Shapefile">
             </div>
             <details class="tx2-more"><summary data-i18n="tx2.workspace.formats">Accepted formats &amp; file options</summary><div class="tx2-more-body">
             <p class="hint" data-i18n="ws.upload.hint"></p>
@@ -5355,6 +5365,7 @@ body.is-workspace .tx-chat { bottom: 14px; }
               <button class="btn btn-ghost btn-sm" id="draw-poly" data-i18n="ws.draw.polygon"></button>
               <button class="btn btn-ghost btn-sm" id="draw-rect" data-i18n="ws.draw.rectangle"></button>
               <button class="btn btn-danger btn-sm" id="draw-clear" data-i18n="ws.draw.clear"></button>
+              <button class="btn btn-primary btn-sm" id="draw-finish" data-i18n="ws.draw.finish" hidden></button>
             </div>
             <p class="hint" id="draw-state"></p>
           </div>
@@ -5388,7 +5399,7 @@ body.is-workspace .tx-chat { bottom: 14px; }
         </section>
 
         <div class="tx2-config-cards" id="tx2-config-cards" hidden>
-          <div class="tx2-file-card" id="tx2-file-card"><span class="tx2-file-ext">RAR</span><span class="tx2-file-meta"><b class="tx2-file-name">Bourj_Elarab.rar</b><small>.shp · .shx · .dbf · .prj · .cpg — 21 KB</small></span><span class="tx2-file-ok" aria-hidden="true">✓</span></div>
+          <div class="tx2-file-card" id="tx2-file-card"><span class="tx2-file-ext">AOI</span><span class="tx2-file-meta"><b class="tx2-file-name">Borg_El_Arab</b><small>.shp · .shx · .dbf · .prj · .cpg — 21 KB</small></span><span class="tx2-file-ok" aria-hidden="true">✓</span></div>
           <div class="tx2-located-grid">
             <div class="tx2-located-card"><small data-i18n="tx2.workspace.located">Located</small><b id="tx2-located">Qesm Borg El Arab</b></div>
             <div class="tx2-located-card"><small data-i18n="tx2.workspace.governorate">Governorate</small><b id="tx2-gov">Alexandria</b></div>
@@ -5542,13 +5553,13 @@ body.is-workspace .tx-chat { bottom: 14px; }
           </div>
               </div>
           <div class="tx2-map-empty" id="tx2-map-empty"><span class="tx2-map-empty-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"></path></svg></span><span><b data-i18n="tx2.workspace.noAreaTitle">No study area yet</b><small data-i18n="tx2.workspace.noAreaText">Upload a file and the map will find it for you</small></span></div>
-          <div class="tx2-located-toast" id="tx2-located-toast" hidden><span class="tx2-file-ok" aria-hidden="true">✓</span><span><b>Bourj_Elarab.rar <span data-i18n="tx2.locatedToast">located</span></b><small data-i18n="tx2.locatedToastSub">Map zoomed to Borg El Arab, Alexandria</small></span></div>
+          <div class="tx2-located-toast" id="tx2-located-toast" hidden><span class="tx2-file-ok" aria-hidden="true">✓</span><span><b>Borg_El_Arab <span data-i18n="tx2.locatedToast">located</span></b><small data-i18n="tx2.locatedToastSub">Map zoomed to Borg El Arab, Alexandria</small></span></div>
           <div class="tx2-legend-card" id="tx2-legend-card">
             <h3 class="tx2-legend-title" data-i18n="tx2.legendTitle">LEGEND</h3>
             <div class="legend" id="legend"></div>
             <div class="tx2-opacity-row"><label class="opacity">
                 <span data-i18n="tx2.workspace.opacity">Overlay opacity</span>
-                <input type="range" id="overlay-opacity" min="0" max="1" step="0.05" value="0.8">
+                <input type="range" id="overlay-opacity" min="0.2" max="1" step="0.05" value="0.8">
               </label><span class="num tx2-opacity-value">80%</span></div>
           </div>
           <div class="map-toolbar tx2-map-toolbar">
@@ -5607,7 +5618,7 @@ body.is-workspace .tx-chat { bottom: 14px; }
       <section class="card ws-results tx2-results" id="results-card">
         <div class="report-head" id="report-head"></div>
         <div class="tx2-results-top" id="tx2-results-top" hidden>
-          <div class="tx2-file-card tx2-results-file"><span class="tx2-file-ext" id="tx2-results-ext">RAR</span><span class="tx2-file-meta"><b class="tx2-file-name" id="tx2-results-file">Results · Bourj_Elarab.rar</b><small class="num" id="tx2-results-area">Borg El Arab · 595.73 km²</small></span><button type="button" class="tx2-new-analysis" id="tx2-new-analysis" data-i18n="tx2.workspace.newAnalysisBtn">+ New analysis</button></div>
+          <div class="tx2-file-card tx2-results-file"><span class="tx2-file-ext" id="tx2-results-ext">AOI</span><span class="tx2-file-meta"><b class="tx2-file-name" id="tx2-results-file">Results · Borg_El_Arab</b><small class="num" id="tx2-results-area">Borg El Arab · 595.73 km²</small></span><button type="button" class="tx2-new-analysis" id="tx2-new-analysis" data-i18n="tx2.workspace.newAnalysisBtn">+ New analysis</button></div>
           <div class="tx2-level-toggle" id="tx2-level-toggle" role="tablist">
             <button type="button" data-tx2-level="general"><span data-i18n="tx2.workspace.landCover">Land cover</span><small class="num">4</small></button>
             <button type="button" data-tx2-level="crops"><span data-i18n="tx2.workspace.cropType">Crop type</span><small class="num" id="tx2-level-crop-meta">9 · winter</small></button>
@@ -5726,7 +5737,7 @@ body.is-workspace .tx-chat { bottom: 14px; }
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"></path></svg>
           <b data-i18n="ws.upload.drop"></b>
           <small><span data-i18n="ws.upload.or"></span> <span class="dz-browse" data-i18n="ws.upload.browse"></span></small>
-          <input type="file" id="up-shp-input" multiple accept=".shp,.dbf,.prj,.cpg,.shx,.zip" aria-label="Shapefile">
+          <input type="file" id="up-shp-input" multiple accept=".shp,.dbf,.prj,.cpg,.shx,.zip,.geojson,.json,.rar,.7z" aria-label="Shapefile">
         </div>
         <p class="hint" data-i18n="ws.upload.hint"></p>
       </section>
@@ -5812,7 +5823,11 @@ body.is-workspace .tx-chat { bottom: 14px; }
       <h2 class="serif" data-i18n="tx.aboutTeamTitle"></h2>
       <p data-i18n="tx.aboutTeamText"></p>
       <div class="tx-team" id="about-team"></div>
-      <p class="tx-note" data-i18n="tx.aboutSup"></p>
+      <h3 class="tx-sup-title" data-i18n="tx.aboutSupTitle"></h3>
+      <div class="tx-supervisors">
+        <article class="tx-supervisor"><span class="tx-sup-avatar" aria-hidden="true">ME</span><div><b data-i18n="tx.aboutSup1"></b><small data-i18n="tx.aboutSupRole"></small></div></article>
+        <article class="tx-supervisor"><span class="tx-sup-avatar" aria-hidden="true">AI</span><div><b data-i18n="tx.aboutSup2"></b><small data-i18n="tx.aboutSupRole"></small></div></article>
+      </div>
       <div class="chip-row" style="margin-top:14px"><span class="chip">Sentinel-1 SAR</span><span class="chip">Sentinel-2</span><span class="chip">Google Earth Engine</span><span class="chip">Neon PostgreSQL</span><span class="chip" data-i18n="tx.project"></span></div>
     </section>
   </div>
@@ -7747,7 +7762,7 @@ body.is-workspace .tx-chat { bottom: 14px; }
         button: "Use the built-in study area (Borg El Arab)",
         text: "Borg El Arab: {area} feddan, {vertices} vertices, geodesic area."
       },
-      draw: { hint: "Click the map to add corners; click the first corner (or press Esc) to finish.", polygon: "Draw polygon", rectangle: "Draw rectangle", clear: "Cancel", first: "Click the first corner again to close the polygon." },
+      draw: { hint: "Click the map to add corners. To finish: click near the first corner, double-click, press Enter, or use Finish area. Esc cancels.", polygon: "Draw polygon", rectangle: "Draw rectangle", clear: "Cancel", finish: "Finish area", first: "Click near the first corner, double-click, or press Finish area to close the polygon." },
       circle: { hint: "Centre and radius in kilometres — a circular AOI is built geodesically.", lon: "Centre longitude", lat: "Centre latitude", radius: "Radius (km)", apply: "Build circle" },
       bbox: { hint: "Two corners of a box in degrees.", minLon: "West", minLat: "South", maxLon: "East", maxLat: "North", apply: "Build box" },
       aoi: {
@@ -7866,7 +7881,7 @@ body.is-workspace .tx-chat { bottom: 14px; }
     },
 
     errors: {
-      SHP_MISSING: "A .shp file is required.", DBF_MISSING: "A .dbf file is required (the attribute table).",
+      SHP_MISSING: "A .shp file is required (or a .zip containing one, or a .geojson).", ARCHIVE_UNSUPPORTED: "RAR/7z archives are not supported. Please re-pack the shapefile as .zip, or upload the .shp/.shx/.dbf files directly.", DBF_MISSING: "A .dbf file is required (the attribute table).",
       NO_POLYGONS: "No polygons found in that shapefile.", NOT_SHAPEFILE: "That file is not a shapefile.",
       BAD_SHP: "The shapefile could not be read.", BAD_PRJ: "The .prj could not be parsed.", BAD_GEOJSON: "The GeoJSON could not be read.",
       CSV_EMPTY: "The CSV file is empty.", CSV_COLUMNS: "The CSV needs longitude, latitude and class columns.",
@@ -7995,8 +8010,8 @@ body.is-workspace .tx-chat { bottom: 14px; }
       aboutSteps: "Sentinel-2 L2A + Sentinel-1 SAR|Cloud mask (60% max)|Monthly median composites|Feature stack — 72 bands|Train on 455 points|Validate on 340 withheld points|Feddan-first report",
       aboutAlgoTitle: "Algorithms & measured league",
       aboutTeamTitle: "Team",
-      aboutTeamText: "Twelve graduation-project members — names and roles are added here by the team.",
-      aboutSup: "Supervisor — to be added by the team.",
+      aboutTeamText: "Twelve graduation-project members building TerraX together.", aboutMembers: "Hassan Yehia Hassan~Tech Lead & Integrator|Donia Karam Abdelkarim~Interaction Modeling|Youssef Mohamed Abdallah~Interaction Modeling|Omar Badr Kamel~Class Diagram|Ali Mahmoud Ibrahim~Team Member|Nour Elden Emad Mahmoud~Data-Driven Modeling|Marwan Ahmed Fathy~Data Modeling|Marwan Mohamed Mostafa~Team Member|Youssef Mohamed Zamzam~Team Member|Omar Ashraf Ezzat~Team Member|Ali Abdelmonem Ali~Team Member|Hassan Abdallah Abdallah~Team Member",
+      aboutSupTitle: "Project Supervisors", aboutSupRole: "Project Supervisor", aboutSup1: "Dr. Mohamed El Adham", aboutSup2: "Dr. Amr Ibrahim",
       helpEyebrow: "HELP CENTER",
       helpTitle: "How can we help?",
       helpSearchPh: "Search the guide…",
@@ -8843,8 +8858,8 @@ body.is-workspace .tx-chat { bottom: 14px; }
           }
         ],
         teamTitle: "Team",
-        teamText: "A graduation-project team — names and roles are added here by the team.",
-        supervisor: "Supervisor — to be added by the team."
+        teamText: "A twelve-member graduation-project team building TerraX together.",
+        supervisor: "Supervisors: Dr. Mohamed El Adham & Dr. Amr Ibrahim"
       },
       auth: {
         welcomeBack: "WELCOME BACK",
@@ -9017,7 +9032,7 @@ body.is-workspace .tx-chat { bottom: 14px; }
         button: "استخدم منطقة الدراسة المدمجة (برج العرب)",
         text: "برج العرب: {area} فدان، {vertices} رأسًا، مساحة جيوديسية."
       },
-      draw: { hint: "انقر على الخريطة لإضافة الرؤوس؛ وانقر الرأس الأول (أو اضغط Esc) للإنهاء.", polygon: "رسم مضلع", rectangle: "رسم مستطيل", clear: "إلغاء", first: "انقر الرأس الأول مرة أخرى لإغلاق المضلع." },
+      draw: { hint: "انقر على الخريطة لإضافة الرؤوس. للإنهاء: انقر قرب الرأس الأول، أو انقر مرتين، أو اضغط Enter، أو زر إنهاء المنطقة. وEsc للإلغاء.", polygon: "رسم مضلع", rectangle: "رسم مستطيل", clear: "إلغاء", finish: "إنهاء المنطقة", first: "انقر قرب الرأس الأول، أو انقر مرتين، أو اضغط إنهاء المنطقة لإغلاق المضلع." },
       circle: { hint: "المركز ونصف القطر بالكيلومترات — تُبنى الدائرة جيوديسيًا.", lon: "خط طول المركز", lat: "دائرة عرض المركز", radius: "نصف القطر (كم)", apply: "بناء الدائرة" },
       bbox: { hint: "رأسان متقابلان للمربع بالدرجات.", minLon: "غربًا", minLat: "جنوبًا", maxLon: "شرقًا", maxLat: "شمالًا", apply: "بناء المربع" },
       aoi: {
@@ -9137,7 +9152,7 @@ body.is-workspace .tx-chat { bottom: 14px; }
     },
 
     errors: {
-      SHP_MISSING: "ملف .shp مطلوب.", DBF_MISSING: "ملف .dbf مطلوب (جدول الخصائص).",
+      SHP_MISSING: "ملف .shp مطلوب (أو .zip يحتويه، أو .geojson).", ARCHIVE_UNSUPPORTED: "أرشيفات RAR/7z غير مدعومة. أعد ضغط ملفات الشكل بصيغة .zip، أو ارفع ملفات .shp/.shx/.dbf مباشرة.", DBF_MISSING: "ملف .dbf مطلوب (جدول الخصائص).",
       NO_POLYGONS: "لا مضلعات في ملف الشكل هذا.", NOT_SHAPEFILE: "هذا الملف ليس ملف شكل.",
       BAD_SHP: "تعذّرت قراءة ملف الشكل.", BAD_PRJ: "تعذّر تحليل .prj.", BAD_GEOJSON: "تعذّرت قراءة GeoJSON.",
       CSV_EMPTY: "ملف CSV فارغ.", CSV_COLUMNS: "يحتاج CSV أعمدة خط الطول ودائرة العرض والفئة.",
@@ -9266,8 +9281,8 @@ body.is-workspace .tx-chat { bottom: 14px; }
       aboutSteps: "صور Sentinel-2 و Sentinel-1 الرادارية|قناع السحب (60% كحد أقصى)|مركّبات وسيطة شهرية|حزمة خصائص — 72 نطاقًا|التدريب على 455 نقطة|التحقق على 340 نقطة محجوبة|تقرير بالفدان أولًا",
       aboutAlgoTitle: "الخوارزميات وجدول الدقة المقاسة",
       aboutTeamTitle: "الفريق",
-      aboutTeamText: "اثنا عشر عضوًا في مشروع التخرج — يضيف الفريق الأسماء والأدوار هنا.",
-      aboutSup: "المشرف — يضيفه الفريق لاحقًا.",
+      aboutTeamText: "اثنا عشر عضوًا في مشروع التخرج يبنون TerraX معًا.", aboutMembers: "حسن يحيى حسن~قائد تقني ومسؤول التكامل|دنيا كرم عبد الكريم~نمذجة التفاعل|يوسف محمد عبد الله~نمذجة التفاعل|عمر بدر كامل~مخطط الفئات|علي محمود إبراهيم~عضو فريق|نور الدين عماد محمود~النمذجة المعتمدة على البيانات|مروان أحمد فتحي~نمذجة البيانات|مروان محمد مصطفى~عضو فريق|يوسف محمد زمزم~عضو فريق|عمر أشرف عزت~عضو فريق|علي عبد المنعم علي~عضو فريق|حسن عبد الله عبد الله~عضو فريق",
+      aboutSupTitle: "مشرفا المشروع", aboutSupRole: "مشرف المشروع", aboutSup1: "د. محمد الأدهم", aboutSup2: "د. عمرو إبراهيم",
       helpEyebrow: "مركز المساعدة",
       helpTitle: "كيف يمكننا مساعدتك؟",
       helpSearchPh: "ابحث في الدليل…",
@@ -10114,8 +10129,8 @@ body.is-workspace .tx-chat { bottom: 14px; }
           }
         ],
         teamTitle: "الفريق",
-        teamText: "فريق مشروع تخرج — يضيف الفريق الأسماء والأدوار هنا.",
-        supervisor: "المشرف — يضيفه الفريق لاحقًا."
+        teamText: "فريق مشروع تخرج من اثني عشر عضوًا يبنون TerraX معًا.",
+        supervisor: "المشرفان: د. محمد الأدهم ود. عمرو إبراهيم"
       },
       auth: {
         welcomeBack: "أهلًا بعودتك",
@@ -10877,6 +10892,11 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
     });
     initAbSlider();
     map.on("keypress", function (ev) { if (ev.originalEvent.key === "Escape") endDrawing(false); });
+    map.on("dblclick", function () { if (state.drawing && state.drawing.mode === "poly" && state.drawing.points.length >= 3) endDrawing(true); });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" && state.drawing && state.drawing.mode === "poly" && state.drawing.points.length >= 3) endDrawing(true);
+      if (ev.key === "Escape" && state.drawing) endDrawing(false);
+    });
   }
   function toggleFullscreen() {
     // fullscreen the WHOLE map card: the map fills 100% of the viewport and
@@ -11019,7 +11039,8 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
   function renderLegend() {
     var lg = $("#legend"); lg.innerHTML = "";
     if (!state.results) {
-      var note = el("span", "fineprint", t("ws.map.outline"));
+      var note = el("span", "fineprint", state.lastRunError || t("ws.map.outline"));
+      if (state.lastRunError) note.style.color = "#f87171";
       lg.appendChild(note);
       return;
     }
@@ -11061,6 +11082,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
   // ---------------------------------------------------------------- AOI: shapefile upload
   function setAoi(aoi) {
     state.aoi = aoi;
+    state.lastRunError = null;
     state.results = null;
     resetClassificationOverlay();   // stale baked Borj raster never outlives its AOI
     drawAoi();
@@ -11096,7 +11118,8 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
 
   async function loadShapefileFiles(fileList, encoding) {
     var files = Array.prototype.slice.call(fileList);
-    var valid = files.filter(function (f) { return /\.(shp|shx|dbf|prj|cpg|zip)$/i.test(f.name); });
+    if (files.some(function (f) { return /\.(rar|7z|tar|gz)$/i.test(f.name); })) throw G.fail("ARCHIVE_UNSUPPORTED");
+    var valid = files.filter(function (f) { return /\.(shp|shx|dbf|prj|cpg|zip|geojson|json)$/i.test(f.name); });
     if (!valid.length) throw G.fail("SHP_MISSING");
     var res = await G.loadShapefiles(valid, { encoding: encoding || "auto" });
     return res;
@@ -11146,6 +11169,8 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
       var enc = encSel.value === "auto" ? "auto" : encSel.value;
       try {
         toast(t("ws.upload.processing"));
+        var gj = Array.prototype.slice.call(fileList).filter(function (f) { return /\.(geojson|json)$/i.test(f.name); });
+        if (gj.length && gj.length === fileList.length) { loadGeoJson(await gj[0].text()); toast(t("ws.upload.applied")); showFileList(fileList); return; }
         var res = await loadShapefileFiles(fileList, enc);
         var aoi = describeShp(res);
         aoi.buffers = res.buffers;
@@ -11250,6 +11275,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
     drawLayer.clearLayers();
     var wrap = $("#map");
     wrap.classList.add("crosshair");
+    if (map && map.doubleClickZoom) map.doubleClickZoom.disable();
     syncDrawToolButtons();
     updateDrawState();
   }
@@ -11269,6 +11295,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
     var d = state.drawing;
     state.drawing = null;
     $("#map").classList.remove("crosshair");
+    if (map && map.doubleClickZoom) map.doubleClickZoom.enable();
     syncDrawToolButtons();
     updateDrawState();
     if (!d) return;
@@ -11282,6 +11309,8 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
     } else drawLayer.clearLayers();
   }
   function updateDrawState() {
+    var fb = $("#draw-finish");
+    if (fb) fb.hidden = !(state.drawing && state.drawing.mode === "poly" && state.drawing.points.length >= 3);
     var node = $("#draw-state"); if (!node) return;
     if (!state.drawing) { node.textContent = ""; return; }
     var mode = state.drawing.mode;
@@ -11332,16 +11361,20 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
       }
     } else if (d.mode === "circle_preview") { /* handled by mousemove */ }
     else if (d.mode === "poly") {
+      // close when clicking NEAR the first corner (20px snap) — exact
+      // coordinate equality never happens from a mouse click, which left
+      // drawn polygons impossible to finish on any city
+      if (d.points.length >= 3 && map) {
+        var fp = map.latLngToContainerPoint([d.points[0][0], d.points[0][1]]);
+        var cp = map.latLngToContainerPoint(ev.latlng);
+        if (Math.hypot(fp.x - cp.x, fp.y - cp.y) <= 20) { endDrawing(true); return; }
+      }
       d.points.push([ev.latlng.lat, ev.latlng.lng]);
       L.circleMarker(ev.latlng, { radius: 5, color: "#151515", fillColor: "#c6f24e", fillOpacity: 1 }).addTo(drawLayer);
       if (d.points.length >= 2) {
         var pts = d.points.slice();
         if (d._line) drawLayer.removeLayer(d._line);
         d._line = L.polyline(pts.map(function (p) { return [p[0], p[1]]; }), { color: "#151515", weight: 2, dashArray: "6 6" }).addTo(drawLayer);
-      }
-      if (d.points.length >= 3) {
-        var first = d.points[0];
-        if (Math.abs(ev.latlng.lat - first[0]) < 1e-9 && Math.abs(ev.latlng.lng - first[1]) < 1e-9) { endDrawing(true); return; }
       }
       updateDrawState();
     } else if (d.mode === "rect") {
@@ -12228,10 +12261,11 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
         if (cached) { finish(cached, true); return; }
       }
       showRunProgress();
-      runLive(input, opts.fresh).then(function (res) { finish(res, false); }, function (err) {
-        toast(errorText(err), true);
+      runLive(input, opts.fresh).then(function (res) { state.lastRunError = null; finish(res, false); }, function (err) {
+        state.lastRunError = errorText(err);
+        toast(state.lastRunError, true);
         state.results = null;
-        renderResults();
+        renderResults(); renderLegend();
         done();
       });
     } else {
@@ -12257,6 +12291,8 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
     if (bakedOverlay) { map.removeLayer(bakedOverlay); bakedOverlay = null; }
     bakedCanvas = null; bakePromise = null; bakeSettled = true;   // a new run bakes a new raster
     if (!state.results) return;
+    var opEl = $("#overlay-opacity");
+    if (opEl && parseFloat(opEl.value) < 0.2) { opEl.value = "0.8"; opEl.dispatchEvent(new Event("input")); }
     if (state.results.tileUrl) {
       // live Earth Engine run: an instant z11 preview (a handful of tiles)
       // shows the classification right away while the z12 bake runs in the
@@ -14021,12 +14057,16 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
     var team = $("#about-team");
     if (team) {
       team.innerHTML = "";
-      for (var i = 1; i <= 12; i++) {
-        var c = el("div", "tx-member");
-        c.appendChild(el("span", "step-num num", String(i)));
-        c.appendChild(el("span", null, t("tx.aboutTeamTitle") + " " + i));
+      String(t("tx.aboutMembers")).split("|").forEach(function (entry, i) {
+        var parts = entry.split("~");
+        var c = el("div", "tx-member" + (i === 0 ? " tx-member-lead" : ""));
+        c.appendChild(el("span", "step-num num", String(i + 1)));
+        var body = el("span", "tx-member-body");
+        body.appendChild(el("b", null, parts[0] || ""));
+        if (parts[1]) body.appendChild(el("small", null, parts[1]));
+        c.appendChild(body);
         team.appendChild(c);
-      }
+      });
     }
     var hs = $("#help-steps");
     if (hs) {
@@ -14097,7 +14137,7 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
       unit: val("#set-unit"), theme: val("#set-theme"), algo: val("#set-algo"),
       trees: Math.min(500, Math.max(10, parseInt(val("#set-trees"), 10) || 300)),
       cloud: Math.min(90, Math.max(0, parseInt(val("#set-cloud"), 10) || 60)),
-      basemap: val("#set-basemap"), opacity: parseFloat(val("#set-opacity")) || 0.85,
+      basemap: val("#set-basemap"), opacity: Math.max(0.2, parseFloat(val("#set-opacity")) || 0.85),
       n1: chk("#set-n1"), n2: chk("#set-n2"), n3: chk("#set-n3") };
     try { localStorage.setItem(KEY_SETTINGS, JSON.stringify(st)); } catch (e) { /* ignore */ }
     state.algorithm = st.algo; state.params.rfTrees = st.trees; state.params.cloudMax = st.cloud;
@@ -14206,6 +14246,8 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
     $("#draw-poly").addEventListener("click", function () { startDrawing("poly"); });
     $("#draw-rect").addEventListener("click", function () { startDrawing("rect"); });
     $("#draw-clear").addEventListener("click", function () { endDrawing(false); drawLayer.clearLayers(); clearAoi(); });
+    var dfb = $("#draw-finish");
+    if (dfb) dfb.addEventListener("click", function () { if (state.drawing && state.drawing.points.length >= 3) endDrawing(true); });
     // map-toolbar draw tools: the same drawing engine as the study-area panel,
     // one click away from the map (polygon / rectangle / triangle / circle)
     $$("#draw-tools button").forEach(function (b) {
@@ -14290,10 +14332,10 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
       if (fc) {
         fc.hidden = false;
         var fn = fc.querySelector("b");
-        if (fn) fn.textContent = state.aoi.kind === "sample" ? "Bourj_Elarab.rar" : (state.aoi.name || "");
+        if (fn) fn.textContent = state.aoi.kind === "sample" ? "Borg_El_Arab" : (state.aoi.name || "");
         var ext = (String(state.aoi.name || "").match(/\.([a-z0-9]+)$/i) || [])[1];
         var extEl = fc.querySelector(".tx2-file-ext");
-        if (extEl) extEl.textContent = state.aoi.kind === "sample" ? "RAR" : (ext ? ext.toUpperCase() : "AOI");
+        if (extEl) extEl.textContent = state.aoi.kind === "sample" ? "AOI" : (ext ? ext.toUpperCase() : "AOI");
       }
     }
     var per = currentPeriod();
@@ -14331,11 +14373,11 @@ window.DVIMG = {hero:"data:image/webp;base64,UklGRsYiBABXRUJQVlA4ILoiBADwZRGdASp
         (r.scheme === "crops" ? t("tx2.workspace.cropType") : t("tx2.workspace.landCover")) +
         " · " + r.dateFrom + " \u2192 " + r.dateTo;
       var rf = $("#tx2-results-file");
-      if (rf) rf.textContent = t("tx2.workspace.resultsFile", { file: isSample ? "Bourj_Elarab.rar" : ((state.aoi && state.aoi.name) || "Bourj_Elarab.rar") });
+      if (rf) rf.textContent = t("tx2.workspace.resultsFile", { file: isSample ? "Borg_El_Arab" : ((state.aoi && state.aoi.name) || "Borg_El_Arab") });
       var ra = $("#tx2-results-area");
       if (ra) ra.textContent = areaName + " · " + fmt(G.m2ToKm2(totalM2), 2) + " km\u00B2";
       var rex = $("#tx2-results-ext");
-      if (rex) { var m2 = String((state.aoi && state.aoi.name) || "").match(/\.([a-z0-9]+)$/i); rex.textContent = isSample ? "RAR" : (m2 ? m2[1].toUpperCase() : "AOI"); }
+      if (rex) { var m2 = String((state.aoi && state.aoi.name) || "").match(/\.([a-z0-9]+)$/i); rex.textContent = isSample ? "AOI" : (m2 ? m2[1].toUpperCase() : "AOI"); }
       var peak = document.querySelector(".tx2-season-peak");
       if (peak) {
         var pd = new Date(r.dateFrom + "T00:00:00"); pd.setMonth(pd.getMonth() + 3);

@@ -725,6 +725,11 @@
     });
     initAbSlider();
     map.on("keypress", function (ev) { if (ev.originalEvent.key === "Escape") endDrawing(false); });
+    map.on("dblclick", function () { if (state.drawing && state.drawing.mode === "poly" && state.drawing.points.length >= 3) endDrawing(true); });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" && state.drawing && state.drawing.mode === "poly" && state.drawing.points.length >= 3) endDrawing(true);
+      if (ev.key === "Escape" && state.drawing) endDrawing(false);
+    });
   }
   function toggleFullscreen() {
     // fullscreen the WHOLE map card: the map fills 100% of the viewport and
@@ -867,7 +872,8 @@
   function renderLegend() {
     var lg = $("#legend"); lg.innerHTML = "";
     if (!state.results) {
-      var note = el("span", "fineprint", t("ws.map.outline"));
+      var note = el("span", "fineprint", state.lastRunError || t("ws.map.outline"));
+      if (state.lastRunError) note.style.color = "#f87171";
       lg.appendChild(note);
       return;
     }
@@ -909,6 +915,7 @@
   // ---------------------------------------------------------------- AOI: shapefile upload
   function setAoi(aoi) {
     state.aoi = aoi;
+    state.lastRunError = null;
     state.results = null;
     resetClassificationOverlay();   // stale baked Borj raster never outlives its AOI
     drawAoi();
@@ -944,7 +951,8 @@
 
   async function loadShapefileFiles(fileList, encoding) {
     var files = Array.prototype.slice.call(fileList);
-    var valid = files.filter(function (f) { return /\.(shp|shx|dbf|prj|cpg|zip)$/i.test(f.name); });
+    if (files.some(function (f) { return /\.(rar|7z|tar|gz)$/i.test(f.name); })) throw G.fail("ARCHIVE_UNSUPPORTED");
+    var valid = files.filter(function (f) { return /\.(shp|shx|dbf|prj|cpg|zip|geojson|json)$/i.test(f.name); });
     if (!valid.length) throw G.fail("SHP_MISSING");
     var res = await G.loadShapefiles(valid, { encoding: encoding || "auto" });
     return res;
@@ -994,6 +1002,8 @@
       var enc = encSel.value === "auto" ? "auto" : encSel.value;
       try {
         toast(t("ws.upload.processing"));
+        var gj = Array.prototype.slice.call(fileList).filter(function (f) { return /\.(geojson|json)$/i.test(f.name); });
+        if (gj.length && gj.length === fileList.length) { loadGeoJson(await gj[0].text()); toast(t("ws.upload.applied")); showFileList(fileList); return; }
         var res = await loadShapefileFiles(fileList, enc);
         var aoi = describeShp(res);
         aoi.buffers = res.buffers;
@@ -1098,6 +1108,7 @@
     drawLayer.clearLayers();
     var wrap = $("#map");
     wrap.classList.add("crosshair");
+    if (map && map.doubleClickZoom) map.doubleClickZoom.disable();
     syncDrawToolButtons();
     updateDrawState();
   }
@@ -1117,6 +1128,7 @@
     var d = state.drawing;
     state.drawing = null;
     $("#map").classList.remove("crosshair");
+    if (map && map.doubleClickZoom) map.doubleClickZoom.enable();
     syncDrawToolButtons();
     updateDrawState();
     if (!d) return;
@@ -1130,6 +1142,8 @@
     } else drawLayer.clearLayers();
   }
   function updateDrawState() {
+    var fb = $("#draw-finish");
+    if (fb) fb.hidden = !(state.drawing && state.drawing.mode === "poly" && state.drawing.points.length >= 3);
     var node = $("#draw-state"); if (!node) return;
     if (!state.drawing) { node.textContent = ""; return; }
     var mode = state.drawing.mode;
@@ -1180,16 +1194,20 @@
       }
     } else if (d.mode === "circle_preview") { /* handled by mousemove */ }
     else if (d.mode === "poly") {
+      // close when clicking NEAR the first corner (20px snap) — exact
+      // coordinate equality never happens from a mouse click, which left
+      // drawn polygons impossible to finish on any city
+      if (d.points.length >= 3 && map) {
+        var fp = map.latLngToContainerPoint([d.points[0][0], d.points[0][1]]);
+        var cp = map.latLngToContainerPoint(ev.latlng);
+        if (Math.hypot(fp.x - cp.x, fp.y - cp.y) <= 20) { endDrawing(true); return; }
+      }
       d.points.push([ev.latlng.lat, ev.latlng.lng]);
       L.circleMarker(ev.latlng, { radius: 5, color: "#151515", fillColor: "#c6f24e", fillOpacity: 1 }).addTo(drawLayer);
       if (d.points.length >= 2) {
         var pts = d.points.slice();
         if (d._line) drawLayer.removeLayer(d._line);
         d._line = L.polyline(pts.map(function (p) { return [p[0], p[1]]; }), { color: "#151515", weight: 2, dashArray: "6 6" }).addTo(drawLayer);
-      }
-      if (d.points.length >= 3) {
-        var first = d.points[0];
-        if (Math.abs(ev.latlng.lat - first[0]) < 1e-9 && Math.abs(ev.latlng.lng - first[1]) < 1e-9) { endDrawing(true); return; }
       }
       updateDrawState();
     } else if (d.mode === "rect") {
@@ -2076,10 +2094,11 @@
         if (cached) { finish(cached, true); return; }
       }
       showRunProgress();
-      runLive(input, opts.fresh).then(function (res) { finish(res, false); }, function (err) {
-        toast(errorText(err), true);
+      runLive(input, opts.fresh).then(function (res) { state.lastRunError = null; finish(res, false); }, function (err) {
+        state.lastRunError = errorText(err);
+        toast(state.lastRunError, true);
         state.results = null;
-        renderResults();
+        renderResults(); renderLegend();
         done();
       });
     } else {
@@ -2105,6 +2124,8 @@
     if (bakedOverlay) { map.removeLayer(bakedOverlay); bakedOverlay = null; }
     bakedCanvas = null; bakePromise = null; bakeSettled = true;   // a new run bakes a new raster
     if (!state.results) return;
+    var opEl = $("#overlay-opacity");
+    if (opEl && parseFloat(opEl.value) < 0.2) { opEl.value = "0.8"; opEl.dispatchEvent(new Event("input")); }
     if (state.results.tileUrl) {
       // live Earth Engine run: an instant z11 preview (a handful of tiles)
       // shows the classification right away while the z12 bake runs in the
@@ -3949,7 +3970,7 @@
       unit: val("#set-unit"), theme: val("#set-theme"), algo: val("#set-algo"),
       trees: Math.min(500, Math.max(10, parseInt(val("#set-trees"), 10) || 300)),
       cloud: Math.min(90, Math.max(0, parseInt(val("#set-cloud"), 10) || 60)),
-      basemap: val("#set-basemap"), opacity: parseFloat(val("#set-opacity")) || 0.85,
+      basemap: val("#set-basemap"), opacity: Math.max(0.2, parseFloat(val("#set-opacity")) || 0.85),
       n1: chk("#set-n1"), n2: chk("#set-n2"), n3: chk("#set-n3") };
     try { localStorage.setItem(KEY_SETTINGS, JSON.stringify(st)); } catch (e) { /* ignore */ }
     state.algorithm = st.algo; state.params.rfTrees = st.trees; state.params.cloudMax = st.cloud;
@@ -4058,6 +4079,8 @@
     $("#draw-poly").addEventListener("click", function () { startDrawing("poly"); });
     $("#draw-rect").addEventListener("click", function () { startDrawing("rect"); });
     $("#draw-clear").addEventListener("click", function () { endDrawing(false); drawLayer.clearLayers(); clearAoi(); });
+    var dfb = $("#draw-finish");
+    if (dfb) dfb.addEventListener("click", function () { if (state.drawing && state.drawing.points.length >= 3) endDrawing(true); });
     // map-toolbar draw tools: the same drawing engine as the study-area panel,
     // one click away from the map (polygon / rectangle / triangle / circle)
     $$("#draw-tools button").forEach(function (b) {
@@ -4142,10 +4165,10 @@
       if (fc) {
         fc.hidden = false;
         var fn = fc.querySelector("b");
-        if (fn) fn.textContent = state.aoi.kind === "sample" ? "Bourj_Elarab.rar" : (state.aoi.name || "");
+        if (fn) fn.textContent = state.aoi.kind === "sample" ? "Borg_El_Arab" : (state.aoi.name || "");
         var ext = (String(state.aoi.name || "").match(/\.([a-z0-9]+)$/i) || [])[1];
         var extEl = fc.querySelector(".tx2-file-ext");
-        if (extEl) extEl.textContent = state.aoi.kind === "sample" ? "RAR" : (ext ? ext.toUpperCase() : "AOI");
+        if (extEl) extEl.textContent = state.aoi.kind === "sample" ? "AOI" : (ext ? ext.toUpperCase() : "AOI");
       }
     }
     var per = currentPeriod();
@@ -4183,11 +4206,11 @@
         (r.scheme === "crops" ? t("tx2.workspace.cropType") : t("tx2.workspace.landCover")) +
         " · " + r.dateFrom + " \u2192 " + r.dateTo;
       var rf = $("#tx2-results-file");
-      if (rf) rf.textContent = t("tx2.workspace.resultsFile", { file: isSample ? "Bourj_Elarab.rar" : ((state.aoi && state.aoi.name) || "Bourj_Elarab.rar") });
+      if (rf) rf.textContent = t("tx2.workspace.resultsFile", { file: isSample ? "Borg_El_Arab" : ((state.aoi && state.aoi.name) || "Borg_El_Arab") });
       var ra = $("#tx2-results-area");
       if (ra) ra.textContent = areaName + " · " + fmt(G.m2ToKm2(totalM2), 2) + " km\u00B2";
       var rex = $("#tx2-results-ext");
-      if (rex) { var m2 = String((state.aoi && state.aoi.name) || "").match(/\.([a-z0-9]+)$/i); rex.textContent = isSample ? "RAR" : (m2 ? m2[1].toUpperCase() : "AOI"); }
+      if (rex) { var m2 = String((state.aoi && state.aoi.name) || "").match(/\.([a-z0-9]+)$/i); rex.textContent = isSample ? "AOI" : (m2 ? m2[1].toUpperCase() : "AOI"); }
       var peak = document.querySelector(".tx2-season-peak");
       if (peak) {
         var pd = new Date(r.dateFrom + "T00:00:00"); pd.setMonth(pd.getMonth() + 3);

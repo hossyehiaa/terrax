@@ -391,9 +391,9 @@
             <div class="dropzone tx2-dropzone" id="shp-drop">
               <svg class="icon tx2-upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"></path></svg>
               <b class="tx2-dropzone-title" data-i18n="tx2.workspace.uploadTitle">Upload your study area</b><small class="tx2-dropzone-sub" data-i18n="tx2.workspace.dragNote">Drag a file here — the map zooms to it automatically</small>
-              <span class="tx2-browse-btn"><svg class="icon tx2-browse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"></path><path d="M14 3v5h5"></path></svg><span data-i18n="tx2.workspace.browse">Browse files</span></span>              <div class="tx2-format-chips" aria-hidden="true"><span class="chip">.rar</span><span class="chip">.zip</span><span class="chip">.shp</span><span class="chip">.geojson</span><span class="chip">.kml</span><span class="chip">.csv</span><span class="chip">.xlsx</span></div>
+              <span class="tx2-browse-btn"><svg class="icon tx2-browse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"></path><path d="M14 3v5h5"></path></svg><span data-i18n="tx2.workspace.browse">Browse files</span></span>              <div class="tx2-format-chips" aria-hidden="true"><span class="chip">.zip</span><span class="chip">.shp</span><span class="chip">.geojson</span></div>
             <p class="tx2-shapefile-note" data-i18n="tx2.workspace.shapefileNote">Shapefiles: include .shp, .dbf, .prj (and .shx). Up to 50 MB.</p>
-              <input type="file" id="shp-input" multiple accept=".shp,.dbf,.prj,.cpg,.shx,.zip" aria-label="Shapefile">
+              <input type="file" id="shp-input" multiple accept=".shp,.dbf,.prj,.cpg,.shx,.zip,.geojson,.json,.rar,.7z" aria-label="Shapefile">
             </div>
             <details class="tx2-more"><summary data-i18n="tx2.workspace.formats">Accepted formats &amp; file options</summary><div class="tx2-more-body">
             <p class="hint" data-i18n="ws.upload.hint"></p>
@@ -427,6 +427,7 @@
               <button class="btn btn-ghost btn-sm" id="draw-poly" data-i18n="ws.draw.polygon"></button>
               <button class="btn btn-ghost btn-sm" id="draw-rect" data-i18n="ws.draw.rectangle"></button>
               <button class="btn btn-danger btn-sm" id="draw-clear" data-i18n="ws.draw.clear"></button>
+              <button class="btn btn-primary btn-sm" id="draw-finish" data-i18n="ws.draw.finish" hidden></button>
             </div>
             <p class="hint" id="draw-state"></p>
           </div>
@@ -460,7 +461,7 @@
         </section>
 
         <div class="tx2-config-cards" id="tx2-config-cards" hidden>
-          <div class="tx2-file-card" id="tx2-file-card"><span class="tx2-file-ext">RAR</span><span class="tx2-file-meta"><b class="tx2-file-name">Bourj_Elarab.rar</b><small>.shp · .shx · .dbf · .prj · .cpg — 21 KB</small></span><span class="tx2-file-ok" aria-hidden="true">✓</span></div>
+          <div class="tx2-file-card" id="tx2-file-card"><span class="tx2-file-ext">AOI</span><span class="tx2-file-meta"><b class="tx2-file-name">Borg_El_Arab</b><small>.shp · .shx · .dbf · .prj · .cpg — 21 KB</small></span><span class="tx2-file-ok" aria-hidden="true">✓</span></div>
           <div class="tx2-located-grid">
             <div class="tx2-located-card"><small data-i18n="tx2.workspace.located">Located</small><b id="tx2-located">Qesm Borg El Arab</b></div>
             <div class="tx2-located-card"><small data-i18n="tx2.workspace.governorate">Governorate</small><b id="tx2-gov">Alexandria</b></div>
@@ -614,13 +615,13 @@
           </div>
               </div>
           <div class="tx2-map-empty" id="tx2-map-empty"><span class="tx2-map-empty-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"></path></svg></span><span><b data-i18n="tx2.workspace.noAreaTitle">No study area yet</b><small data-i18n="tx2.workspace.noAreaText">Upload a file and the map will find it for you</small></span></div>
-          <div class="tx2-located-toast" id="tx2-located-toast" hidden><span class="tx2-file-ok" aria-hidden="true">✓</span><span><b>Bourj_Elarab.rar <span data-i18n="tx2.locatedToast">located</span></b><small data-i18n="tx2.locatedToastSub">Map zoomed to Borg El Arab, Alexandria</small></span></div>
+          <div class="tx2-located-toast" id="tx2-located-toast" hidden><span class="tx2-file-ok" aria-hidden="true">✓</span><span><b>Borg_El_Arab <span data-i18n="tx2.locatedToast">located</span></b><small data-i18n="tx2.locatedToastSub">Map zoomed to Borg El Arab, Alexandria</small></span></div>
           <div class="tx2-legend-card" id="tx2-legend-card">
             <h3 class="tx2-legend-title" data-i18n="tx2.legendTitle">LEGEND</h3>
             <div class="legend" id="legend"></div>
             <div class="tx2-opacity-row"><label class="opacity">
                 <span data-i18n="tx2.workspace.opacity">Overlay opacity</span>
-                <input type="range" id="overlay-opacity" min="0" max="1" step="0.05" value="0.8">
+                <input type="range" id="overlay-opacity" min="0.2" max="1" step="0.05" value="0.8">
               </label><span class="num tx2-opacity-value">80%</span></div>
           </div>
           <div class="map-toolbar tx2-map-toolbar">
@@ -679,7 +680,7 @@
       <section class="card ws-results tx2-results" id="results-card">
         <div class="report-head" id="report-head"></div>
         <div class="tx2-results-top" id="tx2-results-top" hidden>
-          <div class="tx2-file-card tx2-results-file"><span class="tx2-file-ext" id="tx2-results-ext">RAR</span><span class="tx2-file-meta"><b class="tx2-file-name" id="tx2-results-file">Results · Bourj_Elarab.rar</b><small class="num" id="tx2-results-area">Borg El Arab · 595.73 km²</small></span><button type="button" class="tx2-new-analysis" id="tx2-new-analysis" data-i18n="tx2.workspace.newAnalysisBtn">+ New analysis</button></div>
+          <div class="tx2-file-card tx2-results-file"><span class="tx2-file-ext" id="tx2-results-ext">AOI</span><span class="tx2-file-meta"><b class="tx2-file-name" id="tx2-results-file">Results · Borg_El_Arab</b><small class="num" id="tx2-results-area">Borg El Arab · 595.73 km²</small></span><button type="button" class="tx2-new-analysis" id="tx2-new-analysis" data-i18n="tx2.workspace.newAnalysisBtn">+ New analysis</button></div>
           <div class="tx2-level-toggle" id="tx2-level-toggle" role="tablist">
             <button type="button" data-tx2-level="general"><span data-i18n="tx2.workspace.landCover">Land cover</span><small class="num">4</small></button>
             <button type="button" data-tx2-level="crops"><span data-i18n="tx2.workspace.cropType">Crop type</span><small class="num" id="tx2-level-crop-meta">9 · winter</small></button>
@@ -798,7 +799,7 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"></path></svg>
           <b data-i18n="ws.upload.drop"></b>
           <small><span data-i18n="ws.upload.or"></span> <span class="dz-browse" data-i18n="ws.upload.browse"></span></small>
-          <input type="file" id="up-shp-input" multiple accept=".shp,.dbf,.prj,.cpg,.shx,.zip" aria-label="Shapefile">
+          <input type="file" id="up-shp-input" multiple accept=".shp,.dbf,.prj,.cpg,.shx,.zip,.geojson,.json,.rar,.7z" aria-label="Shapefile">
         </div>
         <p class="hint" data-i18n="ws.upload.hint"></p>
       </section>

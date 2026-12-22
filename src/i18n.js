@@ -340,7 +340,7 @@
         button: "Use the built-in study area (Borg El Arab)",
         text: "Borg El Arab: {area} feddan, {vertices} vertices, geodesic area."
       },
-      draw: { hint: "Click the map to add corners; click the first corner (or press Esc) to finish.", polygon: "Draw polygon", rectangle: "Draw rectangle", clear: "Cancel", first: "Click the first corner again to close the polygon." },
+      draw: { hint: "Click the map to add corners. To finish: click near the first corner, double-click, press Enter, or use Finish area. Esc cancels.", polygon: "Draw polygon", rectangle: "Draw rectangle", clear: "Cancel", finish: "Finish area", first: "Click near the first corner, double-click, or press Finish area to close the polygon." },
       circle: { hint: "Centre and radius in kilometres — a circular AOI is built geodesically.", lon: "Centre longitude", lat: "Centre latitude", radius: "Radius (km)", apply: "Build circle" },
       bbox: { hint: "Two corners of a box in degrees.", minLon: "West", minLat: "South", maxLon: "East", maxLat: "North", apply: "Build box" },
       aoi: {
@@ -459,7 +459,7 @@
     },
 
     errors: {
-      SHP_MISSING: "A .shp file is required.", DBF_MISSING: "A .dbf file is required (the attribute table).",
+      SHP_MISSING: "A .shp file is required (or a .zip containing one, or a .geojson).", ARCHIVE_UNSUPPORTED: "RAR/7z archives are not supported. Please re-pack the shapefile as .zip, or upload the .shp/.shx/.dbf files directly.", DBF_MISSING: "A .dbf file is required (the attribute table).",
       NO_POLYGONS: "No polygons found in that shapefile.", NOT_SHAPEFILE: "That file is not a shapefile.",
       BAD_SHP: "The shapefile could not be read.", BAD_PRJ: "The .prj could not be parsed.", BAD_GEOJSON: "The GeoJSON could not be read.",
       CSV_EMPTY: "The CSV file is empty.", CSV_COLUMNS: "The CSV needs longitude, latitude and class columns.",
@@ -1610,7 +1610,7 @@
         button: "استخدم منطقة الدراسة المدمجة (برج العرب)",
         text: "برج العرب: {area} فدان، {vertices} رأسًا، مساحة جيوديسية."
       },
-      draw: { hint: "انقر على الخريطة لإضافة الرؤوس؛ وانقر الرأس الأول (أو اضغط Esc) للإنهاء.", polygon: "رسم مضلع", rectangle: "رسم مستطيل", clear: "إلغاء", first: "انقر الرأس الأول مرة أخرى لإغلاق المضلع." },
+      draw: { hint: "انقر على الخريطة لإضافة الرؤوس. للإنهاء: انقر قرب الرأس الأول، أو انقر مرتين، أو اضغط Enter، أو زر إنهاء المنطقة. وEsc للإلغاء.", polygon: "رسم مضلع", rectangle: "رسم مستطيل", clear: "إلغاء", finish: "إنهاء المنطقة", first: "انقر قرب الرأس الأول، أو انقر مرتين، أو اضغط إنهاء المنطقة لإغلاق المضلع." },
       circle: { hint: "المركز ونصف القطر بالكيلومترات — تُبنى الدائرة جيوديسيًا.", lon: "خط طول المركز", lat: "دائرة عرض المركز", radius: "نصف القطر (كم)", apply: "بناء الدائرة" },
       bbox: { hint: "رأسان متقابلان للمربع بالدرجات.", minLon: "غربًا", minLat: "جنوبًا", maxLon: "شرقًا", maxLat: "شمالًا", apply: "بناء المربع" },
       aoi: {
@@ -1730,7 +1730,7 @@
     },
 
     errors: {
-      SHP_MISSING: "ملف .shp مطلوب.", DBF_MISSING: "ملف .dbf مطلوب (جدول الخصائص).",
+      SHP_MISSING: "ملف .shp مطلوب (أو .zip يحتويه، أو .geojson).", ARCHIVE_UNSUPPORTED: "أرشيفات RAR/7z غير مدعومة. أعد ضغط ملفات الشكل بصيغة .zip، أو ارفع ملفات .shp/.shx/.dbf مباشرة.", DBF_MISSING: "ملف .dbf مطلوب (جدول الخصائص).",
       NO_POLYGONS: "لا مضلعات في ملف الشكل هذا.", NOT_SHAPEFILE: "هذا الملف ليس ملف شكل.",
       BAD_SHP: "تعذّرت قراءة ملف الشكل.", BAD_PRJ: "تعذّر تحليل .prj.", BAD_GEOJSON: "تعذّرت قراءة GeoJSON.",
       CSV_EMPTY: "ملف CSV فارغ.", CSV_COLUMNS: "يحتاج CSV أعمدة خط الطول ودائرة العرض والفئة.",

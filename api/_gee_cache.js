@@ -12,14 +12,14 @@
 "use strict";
 const crypto = require("crypto");
 
-const TTL_MS = 10 * 60 * 1000;      // 10 minutes
-const MEMORY_MAX = 16;              // LRU bound per warm lambda
+const TTL_MS = 60 * 60 * 1000;      // 60 minutes (EE map/thumb URLs stay valid for hours; client falls back + re-runs fresh if a tile ever expires)
+const MEMORY_MAX = 32;              // LRU bound per warm lambda
 const memory = new Map();           // key → { at, result }
 
 /** canonical key of a normalized run body (see run.js normalize) */
 function runKey(body) {
   const parts = {
-    v: 5,   // feature-stack revision: v3 S1-SAR + S2-optical fusion — old cached rows miss once
+    v: 6,   // v6: overlayUrl in result + normalized key (no aoiName, rounded coords)   // feature-stack revision: v3 S1-SAR + S2-optical fusion — old cached rows miss once
     scheme: body.scheme,
     algorithm: body.algorithm,
     season: body.season,
@@ -32,8 +32,10 @@ function runKey(body) {
     knnK: body.knnK,
     mlpHidden: body.mlpHidden == null ? null : Number(body.mlpHidden),
     mlpEpochs: body.mlpEpochs == null ? null : Number(body.mlpEpochs),
-    aoiGeo: body.aoiGeo || null,
-    aoiName: body.aoiName || null,
+    // geometry is the AOI identity — display name must not split the cache,
+    // and coordinate noise beyond ~0.1 m must not either
+    aoiGeo: body.aoiGeo ? JSON.parse(JSON.stringify(body.aoiGeo, (k, v) =>
+      typeof v === "number" ? +v.toFixed(6) : v)) : null,
     samplePoints: (body.samplePoints || []).map((p) => [Number(p.classId), +p.lon.toFixed(6), +p.lat.toFixed(6)]).sort((a, b) => (a[1] - b[1]) || (a[2] - b[2])),
   };
   return crypto.createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 32);
@@ -66,7 +68,7 @@ async function get(pool, key) {
   if (!pool) return null;
   try {
     const r = await pool.query(
-      "SELECT result FROM gee_run_cache WHERE run_key = $1 AND created_at > now() - interval '10 minutes'",
+      "SELECT result FROM gee_run_cache WHERE run_key = $1 AND created_at > now() - interval '60 minutes'",
       [key]
     );
     if (r.rows && r.rows[0]) {

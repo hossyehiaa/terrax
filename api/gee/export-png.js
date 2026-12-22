@@ -14,7 +14,7 @@ const cache = require("../_gee_cache");
  * Engine render (~40-55 s). The Neon mirror matters because Vercel may
  * route the warm-up and the click to different lambda instances. */
 const { getPool } = require("../_db");
-const PNG_TTL_MS = 10 * 60 * 1000;
+const PNG_TTL_MS = 60 * 60 * 1000;
 const pngCache = new Map();     // key → { at, buf }
 const pngInflight = new Map();  // key → Promise<Buffer>
 function pngGet(key) {
@@ -31,7 +31,7 @@ async function pngFromNeon(key) {
       "CREATE TABLE IF NOT EXISTS gee_png_cache (run_key text PRIMARY KEY, png_base64 text NOT NULL, created_at timestamptz NOT NULL DEFAULT now())"
     );
     const r = await pool.query(
-      "SELECT png_base64 FROM gee_png_cache WHERE run_key = $1 AND created_at > now() - interval '10 minutes'",
+      "SELECT png_base64 FROM gee_png_cache WHERE run_key = $1 AND created_at > now() - interval '60 minutes'",
       [key]
     );
     if (r.rows && r.rows[0]) {
@@ -111,7 +111,7 @@ module.exports = async function (req, res) {
       thumbDim: 1400,
     };
     if (!input.algorithm) return json(res, { error: "unknown_algorithm" }, 400);
-    const key = cache.runKey(body);
+    const key = cache.runKey(input) + ':png';   // normalized input — same key family as /run (raw body split the cache)
     const warm = pngGet(key) || await pngFromNeon(key);
     const buf = warm || await renderPng(key, input);
     res.writeHead(200, {

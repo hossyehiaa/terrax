@@ -77,6 +77,7 @@ function normalize(body) {
     aoiGeo: aoiGeo && (aoiGeo.type === "Polygon" || aoiGeo.type === "MultiPolygon") ? aoiGeo : undefined,
     aoiName: body.aoiName ? String(body.aoiName) : undefined,
     fresh: body.fresh === true,
+    mapOnly: body.mapOnly === true,
   };
 }
 
@@ -105,10 +106,15 @@ module.exports = async function (req, res) {
     const key = cache.runKey(body);
     if (!body.fresh) {
       const cached = await cache.get(pool, key);
-      if (cached) return json(res, { ...cached, cached: true });
+      // a cached FULL result also answers a map-first request instantly
+      if (cached) return json(res, { ...cached, cached: true, aoiName: body.aoiName || cached.aoiName });
+      if (body.mapOnly) {
+        const cachedMap = await cache.get(pool, key + ":map");
+        if (cachedMap) return json(res, { ...cachedMap, cached: true });
+      }
     }
     const result = await E.runClassification({ ...body, kind: "run" });
-    cache.put(pool, key, result);
+    cache.put(pool, body.mapOnly ? key + ":map" : key, result);
     return json(res, result);
   } catch (e) {
     const code = e instanceof E.GEEError ? e.code : "run_failed";

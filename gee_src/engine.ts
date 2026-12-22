@@ -179,6 +179,10 @@ export interface RunInput extends PeriodInput {
   /** custom AOI (defaults to the built-in Borj El Arab polygon) */
   aoiGeo?: AoiGeoInput;
   aoiName?: string;
+  /** map-first phase: return tileUrl as soon as the classified graph exists,
+   *  skipping areas/accuracy/download so the client can start coloring
+   *  while the full run computes stats in parallel */
+  mapOnly?: boolean;
 }
 
 export interface ClassRow {
@@ -225,6 +229,13 @@ export interface RunResult {
   /** clean classified raster as a PNG (palette colours, AOI clipped, outside
    *  transparent) sized for publication-grade PNG export — no basemap */
   thumbUrl?: string | null;
+  /** single-image classified overlay (same model/palette, AOI-clipped PNG)
+   *  rendered server-side in parallel with the stats — the client mounts it
+   *  instantly instead of waiting for a storm of per-tile EE renders */
+  overlayUrl?: string | null;
+  overlayBounds?: [number, number, number, number] | null; // [west,south,east,north]
+  mapOnly?: boolean;
+  timings?: Record<string, number>;
   noteCode?: string; // no_accuracy | kmeans_no_accuracy | instant_estimate | samples_far
   /** all note codes of this run (superset of noteCode) */
   notes?: string[];
@@ -808,6 +819,46 @@ function tileTemplate(mapId: any): string {
   return url.replace(/\/tiles\/0\/0\/0$/, "/tiles/{z}/{x}/{y}");
 }
 
+
+/** AOI bounding box [west,south,east,north] from the request geometry
+ *  (built-in Borj El Arab when no custom AOI) — no EE round trip. */
+export function aoiBbox(aoiGeo?: AoiGeoInput): [number, number, number, number] {
+  let w = 180, so = 90, e = -180, n = -90;
+  const walk = (c: any): void => {
+    if (Array.isArray(c) && typeof c[0] === "number") {
+      w = Math.min(w, c[0]); e = Math.max(e, c[0]);
+      so = Math.min(so, c[1]); n = Math.max(n, c[1]);
+    } else if (Array.isArray(c)) c.forEach(walk);
+  };
+  walk(aoiGeo ? aoiGeo.coordinates : BORJ_COORDS);
+  return [w, so, e, n];
+}
+
+/** Render the classified image as ONE PNG thumbnail and verify it actually
+ *  serves (EE answers 400 when a heavy graph exceeds the synchronous thumb
+ *  memory budget — that is exactly why the 1400px export used to fail).
+ *  Steps down the dimension ladder until a render succeeds; returns the
+ *  verified URL (the fetch also warms EE's cache for the browser) or null. */
+async function verifiedThumbUrl(
+  classified: any, vis: any, aoi: any, dims: number[], timeoutMs = 45000
+): Promise<string | null> {
+  for (const dim of dims) {
+    try {
+      const url = await p<string>((cb) => classified.visualize(vis).getThumbURL({
+        region: aoi.bounds(), dimensions: dim, format: "png",
+      }, cb));
+      if (!url) continue;
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: ctl.signal });
+        if (res.ok) { await res.arrayBuffer().catch(() => null); return url; }
+      } finally { clearTimeout(timer); }
+    } catch (e) { /* try the next size down */ }
+  }
+  return null;
+}
+
 /* ------------------------------------------------------------------ */
 /* Light operations (sync routes)                                      */
 /* ------------------------------------------------------------------ */
@@ -832,6 +883,7 @@ export async function buildScene(params: PeriodInput & {
   if (process.env.DV_TRACE && timings.length) {
     console.error("DV_TRACE " + JSON.stringify(Object.fromEntries(timings)));
   }
+  const timingsObj = Object.fromEntries(timings);
   if (!nImages) throw new GEEError("no_images");
   const median = s2.median();
   const vis =
@@ -1591,13 +1643,38 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
     }
   }
 
+  // map-first phase: the classified graph exists — hand the client its tile
+  // URL immediately (getMapId is cheap; the expensive areas/accuracy graph
+  // evaluations belong to the parallel full run). Tiles start coloring
+  // ~seconds after the click instead of after the whole stats computation.
+  if (input.mapOnly) {
+    if (accP) accP.catch(() => { /* stats belong to the full run */ });
+    if (histP) histP.catch(() => { /* ditto */ });
+    const mapId = await p<any>((cb) => ee.data.getMapId({ image: classified, ...vis }, cb));
+    return {
+      mode: "live", algorithm: input.algorithm, season: input.season, scheme,
+      family, activeClassIds: active, excludedClassIds: excluded,
+      dateFrom: start, dateTo: end,
+      tileUrl: tileTemplate(mapId), oa: null, kappa: null, classes: [],
+      confusion: null, nImages: 0, nTrain: 0, nVal: 0,
+      durationMs: Date.now() - t0, downloadUrl: null, thumbUrl: null,
+      mapOnly: true, overlayBounds: aoiBbox(input.aoiGeo),
+      notes: notes.length ? notes : undefined,
+      areaKm2: +(aoiGeoAreaM2(input.aoiGeo) / 1e6).toFixed(2),
+      aoiName: input.aoiName ?? null, sampleSource,
+      nReferencePoints: trainingPoints.length,
+      featureStack: featureStackOf(0),
+      timings: { graphMs: Date.now() - t0 },
+    } as RunResult;
+  }
+
   // thumb-only mode (renderThumbUrl): stop once the classified image exists —
   // the publication PNG is rendered on demand, never during a normal run
   if ((input as any).thumbOnly) {
     if (accP) accP.catch(() => { /* not needed for the export */ });
-    const thumbUrl = await p<string>((cb) => (classified as any).visualize(vis).getThumbURL({
-      region: aoi.bounds(), dimensions: (input as any).thumbDim || 1400, format: "png",
-    }, cb)).catch(() => null);
+    const wantDim = (input as any).thumbDim || 1400;
+    const thumbUrl = await verifiedThumbUrl(classified, vis, aoi,
+      [wantDim, 1000, 720, 512].filter((d, i, a) => d <= wantDim && a.indexOf(d) === i));
     return {
       mode: "live", algorithm: input.algorithm, season: input.season, scheme,
       family, activeClassIds: active, excludedClassIds: excluded,
@@ -1623,14 +1700,18 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
   // percentages — it only bounds the pixel count.
   const aoiM2 = aoiGeoAreaM2(input.aoiGeo);
   const areaScaleM = aoiM2 <= 200e6 ? 20 : aoiM2 <= 5000e6 ? 60 : aoiM2 <= 50000e6 ? 150 : 300;
-  const timings: [string, number][] = [];
+  const timings: [string, number][] = [["graphMs", Date.now() - t0]];
   const trace = (label: string, pr: Promise<any>): Promise<any> => {
-    if (!process.env.DV_TRACE) return pr;
     const t1 = Date.now();
     return pr.then((v) => { timings.push([label, Date.now() - t1]); return v; },
       (e) => { timings.push([label, Date.now() - t1]); throw e; });
   };
   const mapIdP = p<any>((cb) => ee.data.getMapId({ image: classified, ...vis }, cb));
+  // single-image overlay rendered in parallel with stats: one distributed
+  // EE render instead of 9–25 per-tile renders in the browser (each tile
+  // recomputes the 72-band graph: measured 6–18 s/tile cold). Best-effort:
+  // null → the client falls back to the tile layer + bake.
+  const overlayP = verifiedThumbUrl(classified, vis, aoi, [900, 640]).catch(() => null);
   const areasP = p<any>((cb) => ee.Image.pixelArea().addBands(classified).reduceRegion({
     reducer: ee.Reducer.sum().group({ groupField: 1, groupName: "class" }),
     geometry: aoi, scale: areaScaleM, tileScale: 4, bestEffort: true, maxPixels: 1e13,
@@ -1654,6 +1735,7 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
   let downloadUrl: string | null = null;
   let downloadScaleM: number | undefined;
   let nImages = 0;
+  let overlayUrl: string | null = null;
   try {
     const settled = await Promise.all([
       trace("mapId", mapIdP),
@@ -1662,7 +1744,8 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
       trace("nImages", nImagesP),
       trace("acc", accP ?? Promise.resolve(null)),
       trace("hist", histP ?? Promise.resolve(null)),
-    ]) as [any, any, string | null, number, any, Record<string, number> | null];
+      trace("overlay", overlayP),
+    ]) as [any, any, string | null, number, any, Record<string, number> | null, string | null];
     mapId = settled[0];
     areaRes = settled[1];
     if (settled[2]) {
@@ -1674,6 +1757,7 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
       if (dl2) { downloadUrl = dl2; downloadScaleM = dl2Scale; }
     }
     nImages = settled[3];
+    overlayUrl = settled[6];
     if (settled[5]) {
       const counts = Object.values(settled[5] || {});
       const minCount = counts.length ? Math.min(...counts) : 0;
@@ -1795,6 +1879,7 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
     dateFrom: start,
     dateTo: end,
     tileUrl: tileTemplate(mapId),
+    overlayUrl, overlayBounds: aoiBbox(input.aoiGeo), timings: timingsObj,
     oa, kappa, classes,
     confusion,
     nImages, nTrain, nVal,

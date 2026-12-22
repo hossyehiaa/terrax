@@ -1742,6 +1742,9 @@
       state.gee.unsure = !!(h && (h.mode === "unreachable" || h.mode === "error"));
       state.gee.url = S.apiBase() + "/api/gee/run";
       renderGeeBadge();
+      if (state.gee.live && state.aoi) {
+        try { prewarm(buildRunInput(state.algorithm)); } catch (e) { /* best-effort */ }
+      }
       return state.gee.live;
     }, function () {
       state.gee.checked = true; state.gee.live = false; state.gee.unsure = true; renderGeeBadge();
@@ -1835,6 +1838,8 @@
       season: (input && input.season) || jr.season,
       dateFrom: jr.dateFrom || (input && input.dateFrom), dateTo: jr.dateTo || (input && input.dateTo),
       tileUrl: jr.tileUrl || null,
+      overlayUrl: jr.overlayUrl || null, overlayBounds: jr.overlayBounds || null,
+      timings: jr.timings || null,
       previewImage: null, grid: null,
       oa: typeof jr.oa === "number" ? jr.oa : null,
       kappa: typeof jr.kappa === "number" ? jr.kappa : null,
@@ -2043,15 +2048,13 @@
     if (progressTimer) { cancelAnimationFrame(progressTimer); progressTimer = null; }
   }
 
-  function runPreview(algorithmKey, opts) {
-    opts = opts || {};
-    if (!state.aoi) { toast(t("ws.needAoi"), true); return; }
-    var algo = I.algorithmByKey(algorithmKey || state.algorithm);
-    var btn = $("#run-btn");
+  /** the exact /api/gee/run input for the current workspace state */
+  function buildRunInput(algoKey, schemeOverride) {
+    var algo = I.algorithmByKey(algoKey || state.algorithm);
     var per = currentPeriod();
-    var input = {
+    return {
       kind: "run",
-      scheme: currentScheme(),
+      scheme: schemeOverride || currentScheme(),
       algorithm: algo.key,
       season: state.season,
       year: state.season === "custom" ? undefined : state.year,
@@ -2061,8 +2064,63 @@
       params: pickParams(algo),
       samplePoints: state.samples.map(function (s) { return { classId: s.classId, lon: s.lon, lat: s.lat }; }),
       aoiGeo: runAoiGeo(),
-      aoiName: state.aoi.name
+      aoiName: state.aoi ? state.aoi.name : undefined
     };
+  }
+  /* Background prewarm: compute a combination BEFORE the user asks for it
+   * (the default preset on workspace entry; the other classification level
+   * after a run), so the click lands on the client+server cache and EE's
+   * tile cache instead of a cold 15–60 s graph. Silent, one at a time,
+   * never blocks or toasts. */
+  var prewarmBusy = false, prewarmQueue = [];
+  function prewarm(input) {
+    if (!isLive() || !input) return;
+    var key = runCacheKey(input);
+    if (runCache.has(key)) return;
+    if (prewarmQueue.some(function (q) { return q.key === key; })) return;
+    prewarmQueue.push({ key: key, input: input });
+    pumpPrewarm();
+  }
+  function pumpPrewarm() {
+    if (prewarmBusy || !prewarmQueue.length) return;
+    var job = prewarmQueue.shift();
+    if (runCache.has(job.key)) { pumpPrewarm(); return; }
+    prewarmBusy = true;
+    setTimeout(function () {
+      runLive(job.input, false).then(function (res) {
+        runCache.set(job.key, res);
+        if (runCache.size > 24) runCache.delete(runCache.keys().next().value);
+        warmTiles(res);
+      }, function () { /* silent */ }).then(function () {
+        prewarmBusy = false; pumpPrewarm();
+      });
+    }, 1200);
+  }
+  /** fetch the preview-zoom tiles once so EE caches them server-side —
+   *  the user's first paint then comes from warm tiles (~0.5 s, measured)
+   *  instead of cold per-tile graph renders (6–18 s each, measured) */
+  function warmTiles(res) {
+    if (!res || !res.tileUrl || !state.aoi) return;
+    try {
+      var b = G.collectionBbox(state.aoi.fc);
+      var z = 11, grid = tileGridFor(b, z);
+      if (grid.nx * grid.ny > 16) { z = 10; grid = tileGridFor(b, z); }
+      for (var i = 0; i < grid.nx * grid.ny; i++) {
+        var img = new Image();
+        img.src = res.tileUrl.replace("{z}", z)
+          .replace("{x}", String(grid.x0 + (i % grid.nx)))
+          .replace("{y}", String(grid.y0 + Math.floor(i / grid.nx)));
+      }
+      if (res.overlayUrl) { var ov = new Image(); ov.src = res.overlayUrl; }
+    } catch (e) { /* best-effort */ }
+  }
+
+  function runPreview(algorithmKey, opts) {
+    opts = opts || {};
+    if (!state.aoi) { toast(t("ws.needAoi"), true); return; }
+    var algo = I.algorithmByKey(algorithmKey || state.algorithm);
+    var btn = $("#run-btn");
+    var input = buildRunInput(algo.key);
     var cacheKey = runCacheKey(input);
     btn.disabled = true; btn.dataset.running = "1"; var runLab = btn.querySelector("span"); if (runLab) runLab.textContent = t("ws.running");
     var done = function () { delete btn.dataset.running; btn.disabled = !state.aoi; var l2 = btn.querySelector("span"); if (l2) l2.textContent = t("tx2.workspace.run"); hideRunProgress(); };
@@ -2094,7 +2152,22 @@
         if (cached) { finish(cached, true); return; }
       }
       showRunProgress();
-      runLive(input, opts.fresh).then(function (res) { state.lastRunError = null; finish(res, false); }, function (err) {
+      // map-first phase in parallel: tileUrl arrives in seconds and the
+      // classification starts coloring while areas/accuracy still compute
+      var runToken = (state._runToken = (state._runToken || 0) + 1);
+      if (!opts.fresh) {
+        var mapBody = JSON.parse(JSON.stringify(input)); mapBody.mapOnly = true;
+        liveFetch(liveUrl(), mapBody, 120000).then(function (jr) {
+          if (state._runToken !== runToken || !jr || !jr.tileUrl || jr.classes && jr.classes.length) return;
+          showEarlyOverlay(jr.tileUrl);
+        }, function () { /* the full run is authoritative */ });
+      }
+      runLive(input, opts.fresh).then(function (res) {
+        state.lastRunError = null; finish(res, false);
+        // prewarm the other level for this AOI/season/algorithm — the
+        // Land cover ⇄ Crop type switch then answers from cache
+        prewarm(buildRunInput(algo.key, input.scheme === "crops" ? "general" : "crops"));
+      }, function (err) {
         state.lastRunError = errorText(err);
         toast(state.lastRunError, true);
         state.results = null;
@@ -2118,6 +2191,18 @@
     return out;
   }
 
+  /** mount the map-first tile layer while stats compute (replaced by
+   *  showOverlay when the full result lands) */
+  function showEarlyOverlay(tileUrl) {
+    if (!map || !tileUrl) return;
+    if (overlayPreviewLayer) { map.removeLayer(overlayPreviewLayer); overlayPreviewLayer = null; }
+    if (bakedOverlay) { map.removeLayer(bakedOverlay); bakedOverlay = null; }
+    var opEl = $("#overlay-opacity");
+    overlayPreviewLayer = L.tileLayer(tileUrl, geeTileOpts({ maxNativeZoom: 11, opacity: opEl ? parseFloat(opEl.value) : 0.8, zIndex: 400 }));
+    attachTileRetry(overlayPreviewLayer);
+    overlayLayer = overlayPreviewLayer;
+    if (state.layers.overlay !== false) overlayPreviewLayer.addTo(map);
+  }
   function showOverlay() {
     if (overlayLayer) { map.removeLayer(overlayLayer); overlayLayer = null; }
     if (overlayPreviewLayer) { map.removeLayer(overlayPreviewLayer); overlayPreviewLayer = null; }
@@ -2127,12 +2212,27 @@
     var opEl = $("#overlay-opacity");
     if (opEl && parseFloat(opEl.value) < 0.2) { opEl.value = "0.8"; opEl.dispatchEvent(new Event("input")); }
     if (state.results.tileUrl) {
-      // live Earth Engine run: an instant z11 preview (a handful of tiles)
-      // shows the classification right away while the z12 bake runs in the
-      // background; once the baked L.imageOverlay mounts, it replaces the
-      // preview completely and zooming never issues a tile request again
-      overlayPreviewLayer = L.tileLayer(state.results.tileUrl, geeTileOpts({ maxNativeZoom: 11, opacity: parseFloat($("#overlay-opacity").value), zIndex: 400 }));
-      attachTileRetry(overlayPreviewLayer);
+      // fastest paint first: the server-rendered single overlay image
+      // (already fetched/verified server-side) mounts instantly; without
+      // it, the z11 tile preview. Either way the z12 bake runs in the
+      // background and replaces the preview when ready.
+      var op = parseFloat($("#overlay-opacity").value);
+      if (state.results.overlayUrl && state.results.overlayBounds) {
+        var ob = state.results.overlayBounds;
+        overlayPreviewLayer = L.imageOverlay(state.results.overlayUrl, [[ob[1], ob[0]], [ob[3], ob[2]]],
+          { opacity: op, interactive: false, zIndex: 400, className: "dv-baked" });
+        overlayPreviewLayer.on("error", function () {
+          // expired overlay URL → tile preview takes over, never a blank map
+          if (overlayPreviewLayer) map.removeLayer(overlayPreviewLayer);
+          overlayPreviewLayer = L.tileLayer(state.results.tileUrl, geeTileOpts({ maxNativeZoom: 11, opacity: op, zIndex: 400 }));
+          attachTileRetry(overlayPreviewLayer);
+          overlayLayer = overlayPreviewLayer;
+          if (state.layers.overlay !== false) overlayPreviewLayer.addTo(map);
+        });
+      } else {
+        overlayPreviewLayer = L.tileLayer(state.results.tileUrl, geeTileOpts({ maxNativeZoom: 11, opacity: op, zIndex: 400 }));
+        attachTileRetry(overlayPreviewLayer);
+      }
       overlayLayer = overlayPreviewLayer;   // opacity/AB handlers target it while it lives
       if (state.layers.overlay !== false) overlayPreviewLayer.addTo(map);
       bakeOverlay(state.results).catch(function (e) {
@@ -2199,7 +2299,7 @@
         return true;
       };
       var next = function () {
-        while (idx < total && inFlight < 3 && !failed) {
+        while (idx < total && inFlight < 5 && !failed) {
           (function (i) {
             // rescan (after a cooldown): skip what is loaded or already in
             // flight — a duplicate fetch of an in-flight tile is a wasted
@@ -2243,7 +2343,7 @@
       };
       // start after a short delay: the z11 preview's own tile burst goes
       // first, so the two never stampede Earth Engine together
-      setTimeout(next, 1200);
+      setTimeout(next, 300);
       var stitch = function () {
         // hard gate before compositing: 100 % of the AOI-intersecting tiles
         // must actually be present. PNG export and the print report await

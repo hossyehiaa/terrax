@@ -236,6 +236,8 @@ export interface RunResult {
   overlayBounds?: [number, number, number, number] | null; // [west,south,east,north]
   mapOnly?: boolean;
   timings?: Record<string, number>;
+  /** pixel scale (m) class areas were aggregated at (coarser after a memory fallback) */
+  areaScaleM?: number;
   noteCode?: string; // no_accuracy | kmeans_no_accuracy | instant_estimate | samples_far
   /** all note codes of this run (superset of noteCode) */
   notes?: string[];
@@ -1638,6 +1640,9 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
         if (/covariance|singular/i.test(msg)) {
           throw new GEEError("mahalanobis_needs_samples", msg);
         }
+        // memory/capacity on the accuracy pass must not kill a run whose
+        // map + areas succeeded: report no accuracy figure, honestly
+        if (/memory limit|capacity|timed out/i.test(msg)) return null;
         throw err;
       });
     }
@@ -1699,7 +1704,7 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
   // exact geodesic total anyway, so a coarser ladder never biases the
   // percentages — it only bounds the pixel count.
   const aoiM2 = aoiGeoAreaM2(input.aoiGeo);
-  const areaScaleM = aoiM2 <= 200e6 ? 20 : aoiM2 <= 5000e6 ? 60 : aoiM2 <= 50000e6 ? 150 : 300;
+  let areaScaleM = aoiM2 <= 200e6 ? 20 : aoiM2 <= 5000e6 ? 60 : aoiM2 <= 50000e6 ? 150 : 500;
   const timings: [string, number][] = [["graphMs", Date.now() - t0]];
   const trace = (label: string, pr: Promise<any>): Promise<any> => {
     const t1 = Date.now();
@@ -1707,20 +1712,35 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
       (e) => { timings.push([label, Date.now() - t1]); throw e; });
   };
   const mapIdP = p<any>((cb) => ee.data.getMapId({ image: classified, ...vis }, cb));
-  // single-image overlay rendered in parallel with stats: one distributed
-  // EE render instead of 9–25 per-tile renders in the browser (each tile
-  // recomputes the 72-band graph: measured 6–18 s/tile cold). Best-effort:
-  // null → the client falls back to the tile layer + bake.
-  // hard cap: the overlay must never gate the stats response — if the
-  // single-image render is slower than the rest, tiles take over
-  const overlayP = Promise.race([
-    verifiedThumbUrl(classified, vis, aoi, [720], 20000).catch(() => null),
-    new Promise<null>((r) => setTimeout(() => r(null), 22000)),
-  ]);
-  const areasP = p<any>((cb) => ee.Image.pixelArea().addBands(classified).reduceRegion({
-    reducer: ee.Reducer.sum().group({ groupField: 1, groupName: "class" }),
-    geometry: aoi, scale: areaScaleM, tileScale: 4, bestEffort: true, maxPixels: 1e13,
-  }).getInfo(cb));
+  // NOTE: no single-image overlay render here — measured live, a parallel
+  // thumb render of the 72-band graph competes with areas/accuracy for
+  // EE's per-user memory and can fail the whole run ("User memory limit
+  // exceeded") while also slowing stats. Early coloring comes from the
+  // mapOnly phase + tile warming instead; overlayUrl stays null.
+  const overlayP = Promise.resolve(null);
+  // class areas with automatic memory fallback: if EE's per-user memory
+  // limit bites at the ladder scale, retry coarser (shares are rescaled to
+  // the exact geodesic total, so percentages stay honest; the coarser
+  // scale is reported in the result + a note) instead of failing the run
+  const areasAt = (scale: number, tileScale: number) => p<any>((cb) =>
+    ee.Image.pixelArea().addBands(classified).reduceRegion({
+      reducer: ee.Reducer.sum().group({ groupField: 1, groupName: "class" }),
+      geometry: aoi, scale, tileScale, bestEffort: true, maxPixels: 1e13,
+    }).getInfo(cb));
+  const areasP = (async () => {
+    let scale = areaScaleM;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const r = await areasAt(scale, attempt === 0 ? 4 : 8);
+        if (scale !== areaScaleM) { areaScaleM = scale; addNote("areas_coarse"); }
+        return r;
+      } catch (e) {
+        const msg = String((e as Error)?.message ?? e);
+        if (!/memory limit|computation timed out|capacity/i.test(msg) || attempt === 3) throw e;
+        scale *= 2;
+      }
+    }
+  })();
   // GeoTIFF: single-band uint8 clipped classification. 10 m exceeds the
   // synchronous download memory budget on large AOIs ("User memory limit
   // exceeded"), so the scale steps up automatically — 10 m ≤ 100 km²,
@@ -1772,6 +1792,7 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
       }
     }
     const acc = settled[4];
+    if (!acc && accP) { noteCode = "no_accuracy"; addNote("no_accuracy"); }
     if (acc) {
       nTrain = Number(acc.nTrain) || 0;
       nVal = Number(acc.nVal) || 0;
@@ -1884,7 +1905,7 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
     dateFrom: start,
     dateTo: end,
     tileUrl: tileTemplate(mapId),
-    overlayUrl, overlayBounds: aoiBbox(input.aoiGeo), timings: timingsObj,
+    overlayUrl, overlayBounds: aoiBbox(input.aoiGeo), timings: timingsObj, areaScaleM,
     oa, kappa, classes,
     confusion,
     nImages, nTrain, nVal,
@@ -1953,9 +1974,6 @@ async function compareAllOnce(input: PeriodInput & {
   const region = unionRegion(aoi, trainingPoints);
   const nImages = await p<number>((cb) =>
     rawCollection(aoi, start, end, cloud).size().getInfo(cb));
-  if (process.env.DV_TRACE && timings.length) {
-    console.error("DV_TRACE " + JSON.stringify(Object.fromEntries(timings)));
-  }
   if (!nImages) throw new GEEError("no_images");
   const stack = await buildRunStack(region, start, end, cloud);
   const { feats } = stack;

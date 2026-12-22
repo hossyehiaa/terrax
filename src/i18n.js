@@ -203,7 +203,7 @@
     units: { feddan: "feddan", km2: "km²", ha: "hectares", m2: "m²", ton: "t" },
     common: {
       back: "Back", cancel: "Cancel", apply: "Apply", clear: "Clear", remove: "Remove", replace: "Replace", download: "Download", print: "Print",
-      loading: "Loading…", preview: "Preview", close: "Close", optional: "optional", error: "Something went wrong", unknownError: "Unexpected error ({code}).",
+      loading: "Loading…", preview: "Preview", close: "Close", optional: "optional", error: "Something went wrong", retry: "Try again", unknownError: "Unexpected error ({code}).",
       pages: "Page {n} of {total}", of: "of", prev: "Previous", next: "Next",
       toasts: { signedUp: "Account created. Welcome, {name}!", welcomed: "Welcome back, {name}.", loggedOut: "You are logged out." }
     },
@@ -478,7 +478,11 @@
       samples_outside_aoi: "No sample point produced a valid pixel — check the period or the cloud limit.",
       unknown_algorithm: "Unknown algorithm.", all_algorithms_failed: "Every algorithm failed to train on this window.",
       scene_failed: "The scene layer could not be loaded.", ndvi_failed: "The NDVI series could not be loaded.",
-      no_active_classes: "No class is active for this period."
+      no_active_classes: "No class is active for this period.",
+      run_failed: "The classification could not be completed. Try again, or use a smaller area / shorter period.",
+      memory_limit: "This area is too large to process at full detail. Try a smaller area or a shorter period, then run again.",
+      gee_busy: "The satellite service is busy right now. Wait a moment and try again.",
+      thumb_failed: "The map image could not be rendered. Try again."
     },
     warns: {
       reprojected: "Reprojected from {src} to WGS84.", prjMissing: "No .prj — assumed WGS84.",
@@ -1473,7 +1477,7 @@
     units: { feddan: "فدان", km2: "كم²", ha: "هكتار", m2: "م²", ton: "طن" },
     common: {
       back: "رجوع", cancel: "إلغاء", apply: "تطبيق", clear: "مسح", remove: "إزالة", replace: "استبدال", download: "تنزيل", print: "طباعة",
-      loading: "جارٍ التحميل…", preview: "معاينة", close: "إغلاق", optional: "اختياري", error: "حدث خطأ ما", unknownError: "خطأ غير متوقع ({code}).",
+      loading: "جارٍ التحميل…", preview: "معاينة", close: "إغلاق", optional: "اختياري", error: "حدث خطأ ما", retry: "حاول مرة أخرى", unknownError: "خطأ غير متوقع ({code}).",
       pages: "شريحة {n} من {total}", of: "من", prev: "السابق", next: "التالي",
       toasts: { signedUp: "تم إنشاء الحساب. أهلًا بك يا {name}!", welcomed: "أهلًا بعودتك يا {name}.", loggedOut: "تم تسجيل خروجك." }
     },
@@ -1749,7 +1753,11 @@
       samples_outside_aoi: "لم تنتج أي نقطة عينة بكسلًا صالحًا — راجع الفترة أو حد الغيوم.",
       unknown_algorithm: "خوارزمية غير معروفة.", all_algorithms_failed: "فشلت كل الخوارزميات في التدريب على هذه النافذة.",
       scene_failed: "تعذّر تحميل طبقة المشهد.", ndvi_failed: "تعذّر تحميل سلسلة NDVI.",
-      no_active_classes: "لا فئة نشطة لهذه الفترة."
+      no_active_classes: "لا فئة نشطة لهذه الفترة.",
+      run_failed: "تعذّر إكمال التصنيف. حاول مرة أخرى، أو جرّب منطقة أصغر / فترة أقصر.",
+      memory_limit: "هذه المنطقة كبيرة جدًا للمعالجة بالتفصيل الكامل. جرّب منطقة أصغر أو فترة أقصر ثم شغّل من جديد.",
+      gee_busy: "خدمة الأقمار الصناعية مشغولة الآن. انتظر قليلًا وحاول مرة أخرى.",
+      thumb_failed: "تعذّر تجهيز صورة الخريطة. حاول مرة أخرى."
     },
     warns: {
       reprojected: "أُعيدت الإسقاط من {src} إلى WGS84.", prjMissing: "لا يوجد .prj — افتُرض WGS84.",

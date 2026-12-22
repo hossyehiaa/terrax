@@ -875,6 +875,12 @@
       var note = el("span", "fineprint", state.lastRunError || t("ws.map.outline"));
       if (state.lastRunError) note.style.color = "#f87171";
       lg.appendChild(note);
+      if (state.lastRunError && state.aoi) {
+        var retry = el("button", "chip", t("common.retry"));
+        retry.type = "button";
+        retry.addEventListener("click", function () { runPreview(state.algorithm, {}); });
+        lg.appendChild(retry);
+      }
       return;
     }
     var items = state.results.classes;
@@ -1051,12 +1057,17 @@
     return parts.join(" · ");
   }
   function errorText(err) {
+    // NEVER surface raw server text/JSON/codes to the user: translate the
+    // stable error code, log the technical detail to the console only
     var code = err && err.code ? err.code : null;
     if (code && /^BACKEND_/.test(code) && code !== "BACKEND_BAD") code = "BACKEND";
     var msg = code ? t("errors." + code) : null;
     var out = msg && msg !== ("errors." + code) ? msg : null;
-    if (!out && err && err.message && /^BACKEND_/.test(err.code || "")) out = t("errors.BACKEND");
-    return out || (err && err.message) || t("common.error");
+    if (!out) {
+      try { console.warn("dv error", code, err && err.message); } catch (e) { /* noop */ }
+      out = t("errors.run_failed");
+    }
+    return out;
   }
 
   // ---------------------------------------------------------------- AOI: sample / draw / circle / bbox

@@ -1711,7 +1711,12 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
   // EE render instead of 9–25 per-tile renders in the browser (each tile
   // recomputes the 72-band graph: measured 6–18 s/tile cold). Best-effort:
   // null → the client falls back to the tile layer + bake.
-  const overlayP = verifiedThumbUrl(classified, vis, aoi, [900, 640]).catch(() => null);
+  // hard cap: the overlay must never gate the stats response — if the
+  // single-image render is slower than the rest, tiles take over
+  const overlayP = Promise.race([
+    verifiedThumbUrl(classified, vis, aoi, [720], 20000).catch(() => null),
+    new Promise<null>((r) => setTimeout(() => r(null), 22000)),
+  ]);
   const areasP = p<any>((cb) => ee.Image.pixelArea().addBands(classified).reduceRegion({
     reducer: ee.Reducer.sum().group({ groupField: 1, groupName: "class" }),
     geometry: aoi, scale: areaScaleM, tileScale: 4, bestEffort: true, maxPixels: 1e13,

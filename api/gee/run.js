@@ -19,6 +19,10 @@
 const { json, readBody, getPool } = require("../_db");
 const E = require("../../engine/_gee_engine");
 const cache = require("../_gee_cache");
+// in-flight dedupe: identical concurrent runs (a whole team clicking the
+// same preset) share ONE Earth Engine computation instead of stampeding
+// EE's per-user concurrency/memory quota
+const inflight = new Map();
 
 function num(v, def) {
   const n = Number(v);
@@ -113,16 +117,23 @@ module.exports = async function (req, res) {
         if (cachedMap) return json(res, { ...cachedMap, cached: true });
       }
     }
-    const result = await E.runClassification({ ...body, kind: "run" });
-    cache.put(pool, body.mapOnly ? key + ":map" : key, result);
-    return json(res, result);
+    const flightKey = body.mapOnly ? key + ":map" : key;
+    let flight = body.fresh ? null : inflight.get(flightKey);
+    if (!flight) {
+      flight = E.runClassification({ ...body, kind: "run" })
+        .then((result) => { cache.put(pool, flightKey, result); return result; })
+        .finally(() => { if (inflight.get(flightKey) === flight) inflight.delete(flightKey); });
+      if (!body.fresh) inflight.set(flightKey, flight);
+    }
+    const result = await flight;
+    return json(res, { ...result, aoiName: body.aoiName || result.aoiName });
   } catch (e) {
     const raw = String((e && e.message) || e || "");
     // technical detail stays in server logs; the client gets a stable
     // friendly code it translates (never raw EE text / JSON in the UI)
     const code = e instanceof E.GEEError ? e.code
       : /memory limit/i.test(raw) ? "memory_limit"
-      : /capacity|timed out|timeout/i.test(raw) ? "gee_busy"
+      : /capacity|timed out|timeout|too many|quota|concurrent|overloaded|rate limit/i.test(raw) ? "gee_busy"
       : "run_failed";
     console.error("gee run error", code, raw.slice(0, 400));
     return json(res, { error: code }, e instanceof E.GEEError ? 400 : 500);

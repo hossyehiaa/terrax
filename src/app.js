@@ -1754,7 +1754,14 @@
       state.gee.url = S.apiBase() + "/api/gee/run";
       renderGeeBadge();
       if (state.gee.live && state.aoi) {
-        try { prewarm(buildRunInput(state.algorithm)); } catch (e) { /* best-effort */ }
+        // once per browser session — every visitor prewarming on every
+        // load would stampede Earth Engine's per-user quota
+        try {
+          if (!sessionStorage.getItem("tx_prewarm")) {
+            sessionStorage.setItem("tx_prewarm", "1");
+            prewarm(buildRunInput(state.algorithm));
+          }
+        } catch (e) { /* best-effort */ }
       }
       return state.gee.live;
     }, function () {

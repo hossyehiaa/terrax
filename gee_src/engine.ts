@@ -882,10 +882,6 @@ export async function buildScene(params: PeriodInput & {
     ? getRgbScenes(aoi, start, end, cloud)
     : getS2(aoi, start, end, cloud);
   const nImages = await p<number>((cb) => rawCollection(aoi, start, end, cloud).size().getInfo(cb));
-  if (process.env.DV_TRACE && timings.length) {
-    console.error("DV_TRACE " + JSON.stringify(Object.fromEntries(timings)));
-  }
-  const timingsObj = Object.fromEntries(timings);
   if (!nImages) throw new GEEError("no_images");
   const median = s2.median();
   const vis =
@@ -1844,6 +1840,7 @@ async function runClassificationOnce(input: RunInput): Promise<RunResult> {
   }
   if (!nImages) throw new GEEError("no_images");
 
+  const timingsObj = Object.fromEntries(timings);
   const groups: { class: number; sum: number }[] = areaRes.groups || [];
   const totalM2 = groups.reduce((s, g) => s + g.sum, 0);
   // Single source of truth for the TOTAL area: the exact geodesic polygon
